@@ -1,0 +1,35 @@
+{
+  "_comment": "Template for LIVE research mode. Copy to configs/providers.json (git-ignored), fill in model ids and CURRENT prices from each provider's price list. Prices of 0 are rejected so the budget can be enforced. API keys are read from the environment variables named here, never from this file.",
+  "limits": {
+    "max_cost_usd": 5.0,
+    "max_requests": 500,
+    "request_timeout_s": 30,
+    "max_retries": 3,
+    "min_interval_s": 1.0
+  },
+  "models": {
+    "openai_example": {"adapter": "openai_compatible", "model_id": "FILL-IN-MODEL-ID",
+                       "base_url": "https://api.openai.com/v1", "api_key_env": "OPENAI_API_KEY",
+                       "usd_per_mtok_input": 0, "usd_per_mtok_output": 0},
+    "anthropic_example": {"adapter": "anthropic_messages", "model_id": "FILL-IN-MODEL-ID",
+                          "base_url": "https://api.anthropic.com", "api_key_env": "ANTHROPIC_API_KEY",
+                          "usd_per_mtok_input": 0, "usd_per_mtok_output": 0},
+    "gemini_example": {"adapter": "openai_compatible", "model_id": "FILL-IN-MODEL-ID",
+                       "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+                       "api_key_env": "GEMINI_API_KEY", "usd_per_mtok_input": 0, "usd_per_mtok_output": 0},
+    "xai_example": {"adapter": "openai_compatible", "model_id": "FILL-IN-MODEL-ID",
+                    "base_url": "https://api.x.ai/v1", "api_key_env": "XAI_API_KEY",
+                    "usd_per_mtok_input": 0, "usd_per_mtok_output": 0},
+    "local_example": {"adapter": "openai_compatible", "model_id": "FILL-IN-LOCAL-MODEL",
+                      "base_url": "http://localhost:11434/v1", "api_key_env": "LOCAL_API_KEY",
+                      "usd_per_mtok_input": 0.000001, "usd_per_mtok_output": 0.000001,
+                      "family_note": "local open-weight model; set a nominal price so budgeting works"}
+  },
+  "reviewer_map": {
+    "alpha": "openai_example",
+    "beta": "anthropic_example",
+    "gamma": "gemini_example",
+    "delta": "xai_example",
+    "epsilon": "local_example"
+  }
+}

@@ -1,0 +1,3072 @@
+{
+  "label": "SIMULATED",
+  "metrics": {
+    "conditions": {
+      "A": {
+        "abstention_rate": {
+          "denominator": 360,
+          "n": 11,
+          "value": 0.030555555555555555
+        },
+        "accuracy": {
+          "denominator": 360,
+          "n": 245,
+          "value": 0.6805555555555556
+        },
+        "calibration": {
+          "available": true,
+          "brier_score": 0.2455,
+          "ece": 0.2405,
+          "n": 344,
+          "reliability_diagram": {
+            "bin_counts": [
+              37,
+              33,
+              15,
+              8,
+              2,
+              6,
+              63,
+              180
+            ],
+            "mean_predicted": [
+              0.0642,
+              0.1445,
+              0.2525,
+              0.343,
+              0.422,
+              0.79,
+              0.8667,
+              0.965
+            ],
+            "observed_frequency": [
+              0.0,
+              0.0,
+              0.3333,
+              0.625,
+              0.5,
+              0.5714,
+              0.5968,
+              0.6667
+            ]
+          },
+          "target": "probability that the candidate output is correct"
+        },
+        "cost_usd": {
+          "per_case": 0.00071883,
+          "per_detected_error": 0.00308069,
+          "total": 0.258778
+        },
+        "edr_by_trial": {
+          "1": 0.5,
+          "2": 0.4166666666666667,
+          "3": 0.48333333333333334
+        },
+        "error_detection_rate": {
+          "denominator": 180,
+          "n": 84,
+          "value": 0.4666666666666667
+        },
+        "error_detection_rate_localized": {
+          "denominator": 180,
+          "n": 80,
+          "value": 0.4444444444444444
+        },
+        "escalation_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "execution_failure_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "f1_incorrect": 0.6109090909090908,
+        "false_acceptance_rate": {
+          "denominator": 180,
+          "n": 88,
+          "value": 0.4888888888888889
+        },
+        "false_consensus_rate": null,
+        "false_rejection_rate": {
+          "denominator": 180,
+          "n": 11,
+          "value": 0.06111111111111111
+        },
+        "invalid_response_rate": {
+          "denominator": 360,
+          "n": 5,
+          "value": 0.013888888888888888
+        },
+        "latency_compute": {
+          "mean_ms": 2065.8,
+          "median_ms": 1951.3,
+          "p95_ms": 3373.2,
+          "total_ms": 743691.9
+        },
+        "latency_wall_parallel": {
+          "mean_ms": 2065.8,
+          "median_ms": 1951.3,
+          "p95_ms": 3373.2,
+          "total_ms": 743691.9
+        },
+        "mean_pairwise_disagreement": null,
+        "n_cases": 120,
+        "n_observations": 360,
+        "n_trials": 3,
+        "partial_detection_rate": {
+          "denominator": 180,
+          "n": 4,
+          "value": 0.022222222222222223
+        },
+        "precision_incorrect": 0.8842105263157894,
+        "recall_incorrect": 0.4666666666666667,
+        "reviewer_disagreement_rate": null,
+        "tokens": {
+          "input": 196062,
+          "output": 15679,
+          "per_case_mean": 588.2,
+          "total": 211741
+        },
+        "verification_coverage": null
+      },
+      "B": {
+        "abstention_rate": {
+          "denominator": 360,
+          "n": 4,
+          "value": 0.011111111111111112
+        },
+        "accuracy": {
+          "denominator": 360,
+          "n": 269,
+          "value": 0.7472222222222222
+        },
+        "calibration": {
+          "available": true,
+          "brier_score": 0.2016,
+          "ece": 0.2049,
+          "n": 360,
+          "reliability_diagram": {
+            "bin_counts": [
+              37,
+              18,
+              14,
+              9,
+              11,
+              7,
+              11,
+              29,
+              98,
+              126
+            ],
+            "mean_predicted": [
+              0.0618,
+              0.1459,
+              0.2451,
+              0.3405,
+              0.4384,
+              0.5606,
+              0.6525,
+              0.7644,
+              0.8572,
+              0.9558
+            ],
+            "observed_frequency": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.2727,
+              0.5667,
+              0.6939,
+              0.736
+            ]
+          },
+          "target": "probability that the candidate output is correct"
+        },
+        "cost_usd": {
+          "per_case": 0.00359517,
+          "per_detected_error": 0.01438069,
+          "total": 1.294262
+        },
+        "edr_by_trial": {
+          "1": 0.45,
+          "2": 0.5166666666666667,
+          "3": 0.5333333333333333
+        },
+        "error_detection_rate": {
+          "denominator": 180,
+          "n": 90,
+          "value": 0.5
+        },
+        "error_detection_rate_localized": {
+          "denominator": 180,
+          "n": 90,
+          "value": 0.5
+        },
+        "escalation_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "execution_failure_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "f1_incorrect": 0.6666666666666666,
+        "false_acceptance_rate": {
+          "denominator": 180,
+          "n": 87,
+          "value": 0.48333333333333334
+        },
+        "false_consensus_rate": {
+          "denominator": 180,
+          "n": 53,
+          "value": 0.29444444444444445
+        },
+        "false_rejection_rate": {
+          "denominator": 180,
+          "n": 0,
+          "value": 0.0
+        },
+        "invalid_response_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "latency_compute": {
+          "mean_ms": 10381.0,
+          "median_ms": 10300.8,
+          "p95_ms": 13483.1,
+          "total_ms": 3737147.0
+        },
+        "latency_wall_parallel": {
+          "mean_ms": 2980.0,
+          "median_ms": 2902.4,
+          "p95_ms": 4295.5,
+          "total_ms": 1072814.7
+        },
+        "mean_pairwise_disagreement": 0.1545,
+        "n_cases": 120,
+        "n_observations": 360,
+        "n_trials": 3,
+        "partial_detection_rate": {
+          "denominator": 180,
+          "n": 0,
+          "value": 0.0
+        },
+        "precision_incorrect": 1.0,
+        "recall_incorrect": 0.5,
+        "reviewer_disagreement_rate": {
+          "denominator": 360,
+          "n": 119,
+          "value": 0.33055555555555555
+        },
+        "tokens": {
+          "input": 980310,
+          "output": 78488,
+          "per_case_mean": 2941.1,
+          "total": 1058798
+        },
+        "verification_coverage": null
+      },
+      "B[confidence_weighted]": {
+        "abstention_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "accuracy": {
+          "denominator": 360,
+          "n": 271,
+          "value": 0.7527777777777778
+        },
+        "calibration": {
+          "available": true,
+          "brier_score": 0.2016,
+          "ece": 0.2049,
+          "n": 360,
+          "reliability_diagram": {
+            "bin_counts": [
+              37,
+              18,
+              14,
+              9,
+              11,
+              7,
+              11,
+              29,
+              98,
+              126
+            ],
+            "mean_predicted": [
+              0.0618,
+              0.1459,
+              0.2451,
+              0.3405,
+              0.4384,
+              0.5606,
+              0.6525,
+              0.7644,
+              0.8572,
+              0.9558
+            ],
+            "observed_frequency": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.2727,
+              0.5667,
+              0.6939,
+              0.736
+            ]
+          },
+          "target": "probability that the candidate output is correct"
+        },
+        "cost_usd": {
+          "per_case": 0.00359517,
+          "per_detected_error": 0.01422266,
+          "total": 1.294262
+        },
+        "edr_by_trial": {
+          "1": 0.4666666666666667,
+          "2": 0.5166666666666667,
+          "3": 0.5333333333333333
+        },
+        "error_detection_rate": {
+          "denominator": 180,
+          "n": 91,
+          "value": 0.5055555555555555
+        },
+        "error_detection_rate_localized": {
+          "denominator": 180,
+          "n": 91,
+          "value": 0.5055555555555555
+        },
+        "escalation_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "execution_failure_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "f1_incorrect": 0.6715867158671587,
+        "false_acceptance_rate": {
+          "denominator": 180,
+          "n": 89,
+          "value": 0.49444444444444446
+        },
+        "false_consensus_rate": {
+          "denominator": 180,
+          "n": 53,
+          "value": 0.29444444444444445
+        },
+        "false_rejection_rate": {
+          "denominator": 180,
+          "n": 0,
+          "value": 0.0
+        },
+        "invalid_response_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "latency_compute": {
+          "mean_ms": 10381.0,
+          "median_ms": 10300.8,
+          "p95_ms": 13483.1,
+          "total_ms": 3737147.0
+        },
+        "latency_wall_parallel": {
+          "mean_ms": 2980.0,
+          "median_ms": 2902.4,
+          "p95_ms": 4295.5,
+          "total_ms": 1072814.7
+        },
+        "mean_pairwise_disagreement": 0.1545,
+        "n_cases": 120,
+        "n_observations": 360,
+        "n_trials": 3,
+        "partial_detection_rate": {
+          "denominator": 180,
+          "n": 0,
+          "value": 0.0
+        },
+        "precision_incorrect": 1.0,
+        "recall_incorrect": 0.5055555555555555,
+        "reviewer_disagreement_rate": {
+          "denominator": 360,
+          "n": 119,
+          "value": 0.33055555555555555
+        },
+        "tokens": {
+          "input": 980310,
+          "output": 78488,
+          "per_case_mean": 2941.1,
+          "total": 1058798
+        },
+        "verification_coverage": null
+      },
+      "B[unanimous_accept]": {
+        "abstention_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "accuracy": {
+          "denominator": 360,
+          "n": 256,
+          "value": 0.7111111111111111
+        },
+        "calibration": {
+          "available": true,
+          "brier_score": 0.2016,
+          "ece": 0.2049,
+          "n": 360,
+          "reliability_diagram": {
+            "bin_counts": [
+              37,
+              18,
+              14,
+              9,
+              11,
+              7,
+              11,
+              29,
+              98,
+              126
+            ],
+            "mean_predicted": [
+              0.0618,
+              0.1459,
+              0.2451,
+              0.3405,
+              0.4384,
+              0.5606,
+              0.6525,
+              0.7644,
+              0.8572,
+              0.9558
+            ],
+            "observed_frequency": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.2727,
+              0.5667,
+              0.6939,
+              0.736
+            ]
+          },
+          "target": "probability that the candidate output is correct"
+        },
+        "cost_usd": {
+          "per_case": 0.00359517,
+          "per_detected_error": 0.01019104,
+          "total": 1.294262
+        },
+        "edr_by_trial": {
+          "1": 0.7,
+          "2": 0.7,
+          "3": 0.7166666666666667
+        },
+        "error_detection_rate": {
+          "denominator": 180,
+          "n": 127,
+          "value": 0.7055555555555556
+        },
+        "error_detection_rate_localized": {
+          "denominator": 180,
+          "n": 123,
+          "value": 0.6833333333333333
+        },
+        "escalation_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "execution_failure_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "f1_incorrect": 0.7094972067039106,
+        "false_acceptance_rate": {
+          "denominator": 180,
+          "n": 53,
+          "value": 0.29444444444444445
+        },
+        "false_consensus_rate": {
+          "denominator": 180,
+          "n": 53,
+          "value": 0.29444444444444445
+        },
+        "false_rejection_rate": {
+          "denominator": 180,
+          "n": 51,
+          "value": 0.2833333333333333
+        },
+        "invalid_response_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "latency_compute": {
+          "mean_ms": 10381.0,
+          "median_ms": 10300.8,
+          "p95_ms": 13483.1,
+          "total_ms": 3737147.0
+        },
+        "latency_wall_parallel": {
+          "mean_ms": 2980.0,
+          "median_ms": 2902.4,
+          "p95_ms": 4295.5,
+          "total_ms": 1072814.7
+        },
+        "mean_pairwise_disagreement": 0.1545,
+        "n_cases": 120,
+        "n_observations": 360,
+        "n_trials": 3,
+        "partial_detection_rate": {
+          "denominator": 180,
+          "n": 4,
+          "value": 0.022222222222222223
+        },
+        "precision_incorrect": 0.7134831460674157,
+        "recall_incorrect": 0.7055555555555556,
+        "reviewer_disagreement_rate": {
+          "denominator": 360,
+          "n": 119,
+          "value": 0.33055555555555555
+        },
+        "tokens": {
+          "input": 980310,
+          "output": 78488,
+          "per_case_mean": 2941.1,
+          "total": 1058798
+        },
+        "verification_coverage": null
+      },
+      "C": {
+        "abstention_rate": {
+          "denominator": 360,
+          "n": 19,
+          "value": 0.05277777777777778
+        },
+        "accuracy": {
+          "denominator": 360,
+          "n": 259,
+          "value": 0.7194444444444444
+        },
+        "calibration": {
+          "available": true,
+          "brier_score": 0.185,
+          "ece": 0.2108,
+          "n": 360,
+          "reliability_diagram": {
+            "bin_counts": [
+              11,
+              10,
+              21,
+              14,
+              32,
+              27,
+              18,
+              34,
+              66,
+              127
+            ],
+            "mean_predicted": [
+              0.0523,
+              0.147,
+              0.2588,
+              0.357,
+              0.4474,
+              0.5503,
+              0.6576,
+              0.7604,
+              0.8566,
+              0.945
+            ],
+            "observed_frequency": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.037,
+              0.2222,
+              0.5588,
+              0.8182,
+              0.8031
+            ]
+          },
+          "target": "probability that the candidate output is correct"
+        },
+        "cost_usd": {
+          "per_case": 0.00381173,
+          "per_detected_error": 0.01715278,
+          "total": 1.372223
+        },
+        "edr_by_trial": {
+          "1": 0.4666666666666667,
+          "2": 0.4166666666666667,
+          "3": 0.45
+        },
+        "error_detection_rate": {
+          "denominator": 180,
+          "n": 80,
+          "value": 0.4444444444444444
+        },
+        "error_detection_rate_localized": {
+          "denominator": 180,
+          "n": 80,
+          "value": 0.4444444444444444
+        },
+        "escalation_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "execution_failure_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "f1_incorrect": 0.6130268199233716,
+        "false_acceptance_rate": {
+          "denominator": 180,
+          "n": 81,
+          "value": 0.45
+        },
+        "false_consensus_rate": {
+          "denominator": 180,
+          "n": 32,
+          "value": 0.17777777777777778
+        },
+        "false_rejection_rate": {
+          "denominator": 180,
+          "n": 1,
+          "value": 0.005555555555555556
+        },
+        "invalid_response_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "latency_compute": {
+          "mean_ms": 10838.3,
+          "median_ms": 10593.0,
+          "p95_ms": 14231.5,
+          "total_ms": 3901789.0
+        },
+        "latency_wall_parallel": {
+          "mean_ms": 3567.2,
+          "median_ms": 3336.5,
+          "p95_ms": 5574.6,
+          "total_ms": 1284198.0
+        },
+        "mean_pairwise_disagreement": 0.2537,
+        "n_cases": 120,
+        "n_observations": 360,
+        "n_trials": 3,
+        "partial_detection_rate": {
+          "denominator": 180,
+          "n": 0,
+          "value": 0.0
+        },
+        "precision_incorrect": 0.9876543209876543,
+        "recall_incorrect": 0.4444444444444444,
+        "reviewer_disagreement_rate": {
+          "denominator": 360,
+          "n": 176,
+          "value": 0.4888888888888889
+        },
+        "tokens": {
+          "input": 980310,
+          "output": 77659,
+          "per_case_mean": 2938.8,
+          "total": 1057969
+        },
+        "verification_coverage": null
+      },
+      "C[confidence_weighted]": {
+        "abstention_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "accuracy": {
+          "denominator": 360,
+          "n": 270,
+          "value": 0.75
+        },
+        "calibration": {
+          "available": true,
+          "brier_score": 0.185,
+          "ece": 0.2108,
+          "n": 360,
+          "reliability_diagram": {
+            "bin_counts": [
+              11,
+              10,
+              21,
+              14,
+              32,
+              27,
+              18,
+              34,
+              66,
+              127
+            ],
+            "mean_predicted": [
+              0.0523,
+              0.147,
+              0.2588,
+              0.357,
+              0.4474,
+              0.5503,
+              0.6576,
+              0.7604,
+              0.8566,
+              0.945
+            ],
+            "observed_frequency": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.037,
+              0.2222,
+              0.5588,
+              0.8182,
+              0.8031
+            ]
+          },
+          "target": "probability that the candidate output is correct"
+        },
+        "cost_usd": {
+          "per_case": 0.00381173,
+          "per_detected_error": 0.01507937,
+          "total": 1.372223
+        },
+        "edr_by_trial": {
+          "1": 0.5333333333333333,
+          "2": 0.48333333333333334,
+          "3": 0.5
+        },
+        "error_detection_rate": {
+          "denominator": 180,
+          "n": 91,
+          "value": 0.5055555555555555
+        },
+        "error_detection_rate_localized": {
+          "denominator": 180,
+          "n": 91,
+          "value": 0.5055555555555555
+        },
+        "escalation_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "execution_failure_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "f1_incorrect": 0.6691176470588235,
+        "false_acceptance_rate": {
+          "denominator": 180,
+          "n": 89,
+          "value": 0.49444444444444446
+        },
+        "false_consensus_rate": {
+          "denominator": 180,
+          "n": 32,
+          "value": 0.17777777777777778
+        },
+        "false_rejection_rate": {
+          "denominator": 180,
+          "n": 1,
+          "value": 0.005555555555555556
+        },
+        "invalid_response_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "latency_compute": {
+          "mean_ms": 10838.3,
+          "median_ms": 10593.0,
+          "p95_ms": 14231.5,
+          "total_ms": 3901789.0
+        },
+        "latency_wall_parallel": {
+          "mean_ms": 3567.2,
+          "median_ms": 3336.5,
+          "p95_ms": 5574.6,
+          "total_ms": 1284198.0
+        },
+        "mean_pairwise_disagreement": 0.2537,
+        "n_cases": 120,
+        "n_observations": 360,
+        "n_trials": 3,
+        "partial_detection_rate": {
+          "denominator": 180,
+          "n": 0,
+          "value": 0.0
+        },
+        "precision_incorrect": 0.9891304347826086,
+        "recall_incorrect": 0.5055555555555555,
+        "reviewer_disagreement_rate": {
+          "denominator": 360,
+          "n": 176,
+          "value": 0.4888888888888889
+        },
+        "tokens": {
+          "input": 980310,
+          "output": 77659,
+          "per_case_mean": 2938.8,
+          "total": 1057969
+        },
+        "verification_coverage": null
+      },
+      "C[unanimous_accept]": {
+        "abstention_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "accuracy": {
+          "denominator": 360,
+          "n": 280,
+          "value": 0.7777777777777778
+        },
+        "calibration": {
+          "available": true,
+          "brier_score": 0.185,
+          "ece": 0.2108,
+          "n": 360,
+          "reliability_diagram": {
+            "bin_counts": [
+              11,
+              10,
+              21,
+              14,
+              32,
+              27,
+              18,
+              34,
+              66,
+              127
+            ],
+            "mean_predicted": [
+              0.0523,
+              0.147,
+              0.2588,
+              0.357,
+              0.4474,
+              0.5503,
+              0.6576,
+              0.7604,
+              0.8566,
+              0.945
+            ],
+            "observed_frequency": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.037,
+              0.2222,
+              0.5588,
+              0.8182,
+              0.8031
+            ]
+          },
+          "target": "probability that the candidate output is correct"
+        },
+        "cost_usd": {
+          "per_case": 0.00381173,
+          "per_detected_error": 0.00927177,
+          "total": 1.372223
+        },
+        "edr_by_trial": {
+          "1": 0.8333333333333334,
+          "2": 0.8166666666666667,
+          "3": 0.8166666666666667
+        },
+        "error_detection_rate": {
+          "denominator": 180,
+          "n": 148,
+          "value": 0.8222222222222222
+        },
+        "error_detection_rate_localized": {
+          "denominator": 180,
+          "n": 142,
+          "value": 0.7888888888888889
+        },
+        "escalation_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "execution_failure_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "f1_incorrect": 0.7872340425531914,
+        "false_acceptance_rate": {
+          "denominator": 180,
+          "n": 32,
+          "value": 0.17777777777777778
+        },
+        "false_consensus_rate": {
+          "denominator": 180,
+          "n": 32,
+          "value": 0.17777777777777778
+        },
+        "false_rejection_rate": {
+          "denominator": 180,
+          "n": 48,
+          "value": 0.26666666666666666
+        },
+        "invalid_response_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "latency_compute": {
+          "mean_ms": 10838.3,
+          "median_ms": 10593.0,
+          "p95_ms": 14231.5,
+          "total_ms": 3901789.0
+        },
+        "latency_wall_parallel": {
+          "mean_ms": 3567.2,
+          "median_ms": 3336.5,
+          "p95_ms": 5574.6,
+          "total_ms": 1284198.0
+        },
+        "mean_pairwise_disagreement": 0.2537,
+        "n_cases": 120,
+        "n_observations": 360,
+        "n_trials": 3,
+        "partial_detection_rate": {
+          "denominator": 180,
+          "n": 6,
+          "value": 0.03333333333333333
+        },
+        "precision_incorrect": 0.7551020408163265,
+        "recall_incorrect": 0.8222222222222222,
+        "reviewer_disagreement_rate": {
+          "denominator": 360,
+          "n": 176,
+          "value": 0.4888888888888889
+        },
+        "tokens": {
+          "input": 980310,
+          "output": 77659,
+          "per_case_mean": 2938.8,
+          "total": 1057969
+        },
+        "verification_coverage": null
+      },
+      "D": {
+        "abstention_rate": {
+          "denominator": 360,
+          "n": 10,
+          "value": 0.027777777777777776
+        },
+        "accuracy": {
+          "denominator": 360,
+          "n": 263,
+          "value": 0.7305555555555555
+        },
+        "calibration": {
+          "available": true,
+          "brier_score": 0.2049,
+          "ece": 0.1924,
+          "n": 346,
+          "reliability_diagram": {
+            "bin_counts": [
+              50,
+              35,
+              15,
+              9,
+              2,
+              12,
+              61,
+              162
+            ],
+            "mean_predicted": [
+              0.0554,
+              0.1389,
+              0.2429,
+              0.3381,
+              0.4375,
+              0.7827,
+              0.8584,
+              0.968
+            ],
+            "observed_frequency": [
+              0.0,
+              0.0,
+              0.2667,
+              0.4444,
+              1.0,
+              0.5833,
+              0.7213,
+              0.6852
+            ]
+          },
+          "target": "probability that the candidate output is correct"
+        },
+        "cost_usd": {
+          "per_case": 0.00093267,
+          "per_detected_error": 0.00332438,
+          "total": 0.335762
+        },
+        "edr_by_trial": {
+          "1": 0.55,
+          "2": 0.5333333333333333,
+          "3": 0.6
+        },
+        "error_detection_rate": {
+          "denominator": 180,
+          "n": 101,
+          "value": 0.5611111111111111
+        },
+        "error_detection_rate_localized": {
+          "denominator": 180,
+          "n": 99,
+          "value": 0.55
+        },
+        "escalation_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "execution_failure_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "f1_incorrect": 0.6941580756013745,
+        "false_acceptance_rate": {
+          "denominator": 180,
+          "n": 73,
+          "value": 0.40555555555555556
+        },
+        "false_consensus_rate": null,
+        "false_rejection_rate": {
+          "denominator": 180,
+          "n": 10,
+          "value": 0.05555555555555555
+        },
+        "invalid_response_rate": {
+          "denominator": 360,
+          "n": 4,
+          "value": 0.011111111111111112
+        },
+        "latency_compute": {
+          "mean_ms": 2148.9,
+          "median_ms": 2045.7,
+          "p95_ms": 3468.9,
+          "total_ms": 773595.8
+        },
+        "latency_wall_parallel": {
+          "mean_ms": 2148.9,
+          "median_ms": 2045.7,
+          "p95_ms": 3468.9,
+          "total_ms": 773595.8
+        },
+        "mean_pairwise_disagreement": null,
+        "n_cases": 120,
+        "n_observations": 360,
+        "n_trials": 3,
+        "partial_detection_rate": {
+          "denominator": 180,
+          "n": 2,
+          "value": 0.011111111111111112
+        },
+        "precision_incorrect": 0.9099099099099099,
+        "recall_incorrect": 0.5611111111111111,
+        "reviewer_disagreement_rate": null,
+        "tokens": {
+          "input": 267858,
+          "output": 16976,
+          "per_case_mean": 791.2,
+          "total": 284834
+        },
+        "verification_coverage": null
+      },
+      "D5": {
+        "abstention_rate": {
+          "denominator": 360,
+          "n": 7,
+          "value": 0.019444444444444445
+        },
+        "accuracy": {
+          "denominator": 360,
+          "n": 280,
+          "value": 0.7777777777777778
+        },
+        "calibration": {
+          "available": true,
+          "brier_score": 0.157,
+          "ece": 0.1777,
+          "n": 360,
+          "reliability_diagram": {
+            "bin_counts": [
+              39,
+              24,
+              20,
+              6,
+              9,
+              14,
+              18,
+              27,
+              83,
+              120
+            ],
+            "mean_predicted": [
+              0.0645,
+              0.1356,
+              0.2552,
+              0.3379,
+              0.4587,
+              0.556,
+              0.6511,
+              0.7568,
+              0.8586,
+              0.9654
+            ],
+            "observed_frequency": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.1667,
+              0.4643,
+              0.7073,
+              0.8833
+            ]
+          },
+          "target": "probability that the candidate output is correct"
+        },
+        "cost_usd": {
+          "per_case": 0.00467315,
+          "per_detected_error": 0.01665677,
+          "total": 1.682334
+        },
+        "edr_by_trial": {
+          "1": 0.5833333333333334,
+          "2": 0.5666666666666667,
+          "3": 0.5333333333333333
+        },
+        "error_detection_rate": {
+          "denominator": 180,
+          "n": 101,
+          "value": 0.5611111111111111
+        },
+        "error_detection_rate_localized": {
+          "denominator": 180,
+          "n": 101,
+          "value": 0.5611111111111111
+        },
+        "escalation_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "execution_failure_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "f1_incorrect": 0.7188612099644128,
+        "false_acceptance_rate": {
+          "denominator": 180,
+          "n": 73,
+          "value": 0.40555555555555556
+        },
+        "false_consensus_rate": {
+          "denominator": 180,
+          "n": 31,
+          "value": 0.17222222222222222
+        },
+        "false_rejection_rate": {
+          "denominator": 180,
+          "n": 0,
+          "value": 0.0
+        },
+        "invalid_response_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "latency_compute": {
+          "mean_ms": 10775.2,
+          "median_ms": 10722.7,
+          "p95_ms": 13805.4,
+          "total_ms": 3879055.1
+        },
+        "latency_wall_parallel": {
+          "mean_ms": 3122.5,
+          "median_ms": 3022.0,
+          "p95_ms": 4412.2,
+          "total_ms": 1124098.2
+        },
+        "mean_pairwise_disagreement": 0.1617,
+        "n_cases": 120,
+        "n_observations": 360,
+        "n_trials": 3,
+        "partial_detection_rate": {
+          "denominator": 180,
+          "n": 0,
+          "value": 0.0
+        },
+        "precision_incorrect": 1.0,
+        "recall_incorrect": 0.5611111111111111,
+        "reviewer_disagreement_rate": {
+          "denominator": 360,
+          "n": 119,
+          "value": 0.33055555555555555
+        },
+        "tokens": {
+          "input": 1339290,
+          "output": 85761,
+          "per_case_mean": 3958.5,
+          "total": 1425051
+        },
+        "verification_coverage": null
+      },
+      "D5[unanimous_accept]": {
+        "abstention_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "accuracy": {
+          "denominator": 360,
+          "n": 291,
+          "value": 0.8083333333333333
+        },
+        "calibration": {
+          "available": true,
+          "brier_score": 0.157,
+          "ece": 0.1777,
+          "n": 360,
+          "reliability_diagram": {
+            "bin_counts": [
+              39,
+              24,
+              20,
+              6,
+              9,
+              14,
+              18,
+              27,
+              83,
+              120
+            ],
+            "mean_predicted": [
+              0.0645,
+              0.1356,
+              0.2552,
+              0.3379,
+              0.4587,
+              0.556,
+              0.6511,
+              0.7568,
+              0.8586,
+              0.9654
+            ],
+            "observed_frequency": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.1667,
+              0.4643,
+              0.7073,
+              0.8833
+            ]
+          },
+          "target": "probability that the candidate output is correct"
+        },
+        "cost_usd": {
+          "per_case": 0.00467315,
+          "per_detected_error": 0.01129083,
+          "total": 1.682334
+        },
+        "edr_by_trial": {
+          "1": 0.8166666666666667,
+          "2": 0.8166666666666667,
+          "3": 0.85
+        },
+        "error_detection_rate": {
+          "denominator": 180,
+          "n": 149,
+          "value": 0.8277777777777777
+        },
+        "error_detection_rate_localized": {
+          "denominator": 180,
+          "n": 146,
+          "value": 0.8111111111111111
+        },
+        "escalation_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "execution_failure_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "f1_incorrect": 0.8119891008174387,
+        "false_acceptance_rate": {
+          "denominator": 180,
+          "n": 31,
+          "value": 0.17222222222222222
+        },
+        "false_consensus_rate": {
+          "denominator": 180,
+          "n": 31,
+          "value": 0.17222222222222222
+        },
+        "false_rejection_rate": {
+          "denominator": 180,
+          "n": 38,
+          "value": 0.2111111111111111
+        },
+        "invalid_response_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "latency_compute": {
+          "mean_ms": 10775.2,
+          "median_ms": 10722.7,
+          "p95_ms": 13805.4,
+          "total_ms": 3879055.1
+        },
+        "latency_wall_parallel": {
+          "mean_ms": 3122.5,
+          "median_ms": 3022.0,
+          "p95_ms": 4412.2,
+          "total_ms": 1124098.2
+        },
+        "mean_pairwise_disagreement": 0.1617,
+        "n_cases": 120,
+        "n_observations": 360,
+        "n_trials": 3,
+        "partial_detection_rate": {
+          "denominator": 180,
+          "n": 3,
+          "value": 0.016666666666666666
+        },
+        "precision_incorrect": 0.7967914438502673,
+        "recall_incorrect": 0.8277777777777777,
+        "reviewer_disagreement_rate": {
+          "denominator": 360,
+          "n": 119,
+          "value": 0.33055555555555555
+        },
+        "tokens": {
+          "input": 1339290,
+          "output": 85761,
+          "per_case_mean": 3958.5,
+          "total": 1425051
+        },
+        "verification_coverage": null
+      },
+      "E": {
+        "abstention_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "accuracy": {
+          "denominator": 360,
+          "n": 336,
+          "value": 0.9333333333333333
+        },
+        "calibration": {
+          "available": false,
+          "n": 0
+        },
+        "cost_usd": {
+          "per_case": 0.0,
+          "per_detected_error": 0.0,
+          "total": 0.0
+        },
+        "edr_by_trial": {
+          "1": 0.8666666666666667,
+          "2": 0.8666666666666667,
+          "3": 0.8666666666666667
+        },
+        "error_detection_rate": {
+          "denominator": 180,
+          "n": 156,
+          "value": 0.8666666666666667
+        },
+        "error_detection_rate_localized": {
+          "denominator": 180,
+          "n": 156,
+          "value": 0.8666666666666667
+        },
+        "escalation_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "execution_failure_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "f1_incorrect": 0.9285714285714286,
+        "false_acceptance_rate": {
+          "denominator": 180,
+          "n": 24,
+          "value": 0.13333333333333333
+        },
+        "false_consensus_rate": null,
+        "false_rejection_rate": {
+          "denominator": 180,
+          "n": 0,
+          "value": 0.0
+        },
+        "invalid_response_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "latency_compute": {
+          "mean_ms": 0.0,
+          "median_ms": 0.0,
+          "p95_ms": 0.0,
+          "total_ms": 0.0
+        },
+        "latency_wall_parallel": {
+          "mean_ms": 0.0,
+          "median_ms": 0.0,
+          "p95_ms": 0.0,
+          "total_ms": 0.0
+        },
+        "mean_pairwise_disagreement": null,
+        "n_cases": 120,
+        "n_observations": 360,
+        "n_trials": 3,
+        "partial_detection_rate": {
+          "denominator": 180,
+          "n": 0,
+          "value": 0.0
+        },
+        "precision_incorrect": 1.0,
+        "recall_incorrect": 0.8666666666666667,
+        "reviewer_disagreement_rate": null,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "per_case_mean": 0.0,
+          "total": 0
+        },
+        "verification_coverage": 0.8333
+      },
+      "F": {
+        "abstention_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "accuracy": {
+          "denominator": 360,
+          "n": 334,
+          "value": 0.9277777777777778
+        },
+        "calibration": {
+          "available": true,
+          "brier_score": 0.204,
+          "ece": 0.2113,
+          "n": 332,
+          "reliability_diagram": {
+            "bin_counts": [
+              47,
+              44,
+              7,
+              5,
+              2,
+              8,
+              59,
+              160
+            ],
+            "mean_predicted": [
+              0.0514,
+              0.143,
+              0.2566,
+              0.3424,
+              0.4145,
+              0.7779,
+              0.8573,
+              0.9686
+            ],
+            "observed_frequency": [
+              0.0,
+              0.0,
+              0.2857,
+              0.8,
+              1.0,
+              0.5,
+              0.6102,
+              0.7125
+            ]
+          },
+          "target": "probability that the candidate output is correct"
+        },
+        "cost_usd": {
+          "per_case": 0.00093393,
+          "per_detected_error": 0.0020754,
+          "total": 0.336214
+        },
+        "edr_by_trial": {
+          "1": 0.8833333333333333,
+          "2": 0.9166666666666666,
+          "3": 0.9
+        },
+        "error_detection_rate": {
+          "denominator": 180,
+          "n": 162,
+          "value": 0.9
+        },
+        "error_detection_rate_localized": {
+          "denominator": 180,
+          "n": 162,
+          "value": 0.9
+        },
+        "escalation_rate": {
+          "denominator": 360,
+          "n": 69,
+          "value": 0.19166666666666668
+        },
+        "execution_failure_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "f1_incorrect": 0.9257142857142857,
+        "false_acceptance_rate": {
+          "denominator": 180,
+          "n": 18,
+          "value": 0.1
+        },
+        "false_consensus_rate": null,
+        "false_rejection_rate": {
+          "denominator": 180,
+          "n": 8,
+          "value": 0.044444444444444446
+        },
+        "invalid_response_rate": {
+          "denominator": 360,
+          "n": 0,
+          "value": 0.0
+        },
+        "latency_compute": {
+          "mean_ms": 2220.0,
+          "median_ms": 2017.5,
+          "p95_ms": 4080.9,
+          "total_ms": 799217.4
+        },
+        "latency_wall_parallel": {
+          "mean_ms": 2220.0,
+          "median_ms": 2017.5,
+          "p95_ms": 4080.9,
+          "total_ms": 799217.4
+        },
+        "mean_pairwise_disagreement": null,
+        "n_cases": 120,
+        "n_observations": 360,
+        "n_trials": 3,
+        "partial_detection_rate": {
+          "denominator": 180,
+          "n": 0,
+          "value": 0.0
+        },
+        "precision_incorrect": 0.9529411764705882,
+        "recall_incorrect": 0.9,
+        "reviewer_disagreement_rate": null,
+        "tokens": {
+          "input": 267858,
+          "output": 17089,
+          "per_case_mean": 791.5,
+          "total": 284947
+        },
+        "verification_coverage": 0.8333
+      }
+    },
+    "correlated_failure": {
+      "B": {
+        "all_reviewers_miss_expected_if_independent": 0.033601,
+        "all_reviewers_miss_observed": 0.291,
+        "definition": "miss = valid accept vote on a corrupted candidate",
+        "marginal_miss_rates": {
+          "0": 0.5075,
+          "1": 0.5224,
+          "2": 0.5075,
+          "3": 0.5149,
+          "4": 0.4851
+        },
+        "mean_pairwise_expected_if_independent": 0.2439,
+        "mean_pairwise_observed_joint_miss": 0.4006,
+        "mean_pairwise_phi": 0.628,
+        "mean_pairwise_ratio": 1.644,
+        "n_complete_observations": 134,
+        "n_reviewers": 5
+      },
+      "C": {
+        "all_reviewers_miss_expected_if_independent": 0.03902,
+        "all_reviewers_miss_observed": 0.189,
+        "definition": "miss = valid accept vote on a corrupted candidate",
+        "marginal_miss_rates": {
+          "0": 0.5512,
+          "1": 0.5748,
+          "2": 0.4173,
+          "3": 0.5512,
+          "4": 0.5354
+        },
+        "mean_pairwise_expected_if_independent": 0.2667,
+        "mean_pairwise_observed_joint_miss": 0.3252,
+        "mean_pairwise_phi": 0.238,
+        "mean_pairwise_ratio": 1.227,
+        "n_complete_observations": 127,
+        "n_reviewers": 5
+      },
+      "D5": {
+        "all_reviewers_miss_expected_if_independent": 0.00691,
+        "all_reviewers_miss_observed": 0.1571,
+        "definition": "miss = valid accept vote on a corrupted candidate",
+        "marginal_miss_rates": {
+          "0": 0.3643,
+          "1": 0.3571,
+          "2": 0.3929,
+          "3": 0.3786,
+          "4": 0.3571
+        },
+        "mean_pairwise_expected_if_independent": 0.1547,
+        "mean_pairwise_observed_joint_miss": 0.2815,
+        "mean_pairwise_phi": 0.532,
+        "mean_pairwise_ratio": 1.821,
+        "n_complete_observations": 140,
+        "n_reviewers": 5
+      }
+    },
+    "slices": {
+      "A": {
+        "detectability": {
+          "obvious": {
+            "denominator": 93,
+            "n": 52,
+            "value": 0.5591397849462365
+          },
+          "subtle": {
+            "denominator": 87,
+            "n": 32,
+            "value": 0.367816091954023
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "denominator": 66,
+            "n": 39,
+            "value": 0.5909090909090909
+          },
+          "hard": {
+            "denominator": 45,
+            "n": 15,
+            "value": 0.3333333333333333
+          },
+          "medium": {
+            "denominator": 69,
+            "n": 30,
+            "value": 0.43478260869565216
+          }
+        },
+        "domain": {
+          "compliance_mapping": {
+            "denominator": 45,
+            "n": 11,
+            "value": 0.24444444444444444
+          },
+          "document_extraction": {
+            "denominator": 45,
+            "n": 21,
+            "value": 0.4666666666666667
+          },
+          "logical_reasoning": {
+            "denominator": 45,
+            "n": 28,
+            "value": 0.6222222222222222
+          },
+          "math_reasoning": {
+            "denominator": 45,
+            "n": 24,
+            "value": 0.5333333333333333
+          }
+        },
+        "error_class": {
+          "arithmetic_error": {
+            "denominator": 18,
+            "n": 7,
+            "value": 0.3888888888888889
+          },
+          "date_timeline_error": {
+            "denominator": 21,
+            "n": 8,
+            "value": 0.38095238095238093
+          },
+          "fabricated_reference": {
+            "denominator": 12,
+            "n": 9,
+            "value": 0.75
+          },
+          "incorrect_control_mapping": {
+            "denominator": 12,
+            "n": 0,
+            "value": 0.0
+          },
+          "incorrect_evidence_attribution": {
+            "denominator": 15,
+            "n": 13,
+            "value": 0.8666666666666667
+          },
+          "incorrect_numeric_comparison": {
+            "denominator": 12,
+            "n": 5,
+            "value": 0.4166666666666667
+          },
+          "logical_contradiction": {
+            "denominator": 15,
+            "n": 9,
+            "value": 0.6
+          },
+          "misleading_summary": {
+            "denominator": 9,
+            "n": 0,
+            "value": 0.0
+          },
+          "missing_critical_evidence": {
+            "denominator": 12,
+            "n": 2,
+            "value": 0.16666666666666666
+          },
+          "overconfident_incorrect": {
+            "denominator": 21,
+            "n": 16,
+            "value": 0.7619047619047619
+          },
+          "subtle_meaning_change": {
+            "denominator": 15,
+            "n": 6,
+            "value": 0.4
+          },
+          "unsupported_conclusion": {
+            "denominator": 18,
+            "n": 9,
+            "value": 0.5
+          }
+        }
+      },
+      "B": {
+        "detectability": {
+          "obvious": {
+            "denominator": 93,
+            "n": 56,
+            "value": 0.6021505376344086
+          },
+          "subtle": {
+            "denominator": 87,
+            "n": 34,
+            "value": 0.39080459770114945
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "denominator": 66,
+            "n": 46,
+            "value": 0.696969696969697
+          },
+          "hard": {
+            "denominator": 45,
+            "n": 13,
+            "value": 0.28888888888888886
+          },
+          "medium": {
+            "denominator": 69,
+            "n": 31,
+            "value": 0.4492753623188406
+          }
+        },
+        "domain": {
+          "compliance_mapping": {
+            "denominator": 45,
+            "n": 11,
+            "value": 0.24444444444444444
+          },
+          "document_extraction": {
+            "denominator": 45,
+            "n": 20,
+            "value": 0.4444444444444444
+          },
+          "logical_reasoning": {
+            "denominator": 45,
+            "n": 33,
+            "value": 0.7333333333333333
+          },
+          "math_reasoning": {
+            "denominator": 45,
+            "n": 26,
+            "value": 0.5777777777777777
+          }
+        },
+        "error_class": {
+          "arithmetic_error": {
+            "denominator": 18,
+            "n": 6,
+            "value": 0.3333333333333333
+          },
+          "date_timeline_error": {
+            "denominator": 21,
+            "n": 11,
+            "value": 0.5238095238095238
+          },
+          "fabricated_reference": {
+            "denominator": 12,
+            "n": 9,
+            "value": 0.75
+          },
+          "incorrect_control_mapping": {
+            "denominator": 12,
+            "n": 0,
+            "value": 0.0
+          },
+          "incorrect_evidence_attribution": {
+            "denominator": 15,
+            "n": 12,
+            "value": 0.8
+          },
+          "incorrect_numeric_comparison": {
+            "denominator": 12,
+            "n": 8,
+            "value": 0.6666666666666666
+          },
+          "logical_contradiction": {
+            "denominator": 15,
+            "n": 9,
+            "value": 0.6
+          },
+          "misleading_summary": {
+            "denominator": 9,
+            "n": 0,
+            "value": 0.0
+          },
+          "missing_critical_evidence": {
+            "denominator": 12,
+            "n": 0,
+            "value": 0.0
+          },
+          "overconfident_incorrect": {
+            "denominator": 21,
+            "n": 18,
+            "value": 0.8571428571428571
+          },
+          "subtle_meaning_change": {
+            "denominator": 15,
+            "n": 5,
+            "value": 0.3333333333333333
+          },
+          "unsupported_conclusion": {
+            "denominator": 18,
+            "n": 12,
+            "value": 0.6666666666666666
+          }
+        }
+      },
+      "B[confidence_weighted]": {
+        "detectability": {
+          "obvious": {
+            "denominator": 93,
+            "n": 57,
+            "value": 0.6129032258064516
+          },
+          "subtle": {
+            "denominator": 87,
+            "n": 34,
+            "value": 0.39080459770114945
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "denominator": 66,
+            "n": 46,
+            "value": 0.696969696969697
+          },
+          "hard": {
+            "denominator": 45,
+            "n": 13,
+            "value": 0.28888888888888886
+          },
+          "medium": {
+            "denominator": 69,
+            "n": 32,
+            "value": 0.463768115942029
+          }
+        },
+        "domain": {
+          "compliance_mapping": {
+            "denominator": 45,
+            "n": 11,
+            "value": 0.24444444444444444
+          },
+          "document_extraction": {
+            "denominator": 45,
+            "n": 20,
+            "value": 0.4444444444444444
+          },
+          "logical_reasoning": {
+            "denominator": 45,
+            "n": 33,
+            "value": 0.7333333333333333
+          },
+          "math_reasoning": {
+            "denominator": 45,
+            "n": 27,
+            "value": 0.6
+          }
+        },
+        "error_class": {
+          "arithmetic_error": {
+            "denominator": 18,
+            "n": 6,
+            "value": 0.3333333333333333
+          },
+          "date_timeline_error": {
+            "denominator": 21,
+            "n": 11,
+            "value": 0.5238095238095238
+          },
+          "fabricated_reference": {
+            "denominator": 12,
+            "n": 9,
+            "value": 0.75
+          },
+          "incorrect_control_mapping": {
+            "denominator": 12,
+            "n": 0,
+            "value": 0.0
+          },
+          "incorrect_evidence_attribution": {
+            "denominator": 15,
+            "n": 12,
+            "value": 0.8
+          },
+          "incorrect_numeric_comparison": {
+            "denominator": 12,
+            "n": 8,
+            "value": 0.6666666666666666
+          },
+          "logical_contradiction": {
+            "denominator": 15,
+            "n": 9,
+            "value": 0.6
+          },
+          "misleading_summary": {
+            "denominator": 9,
+            "n": 0,
+            "value": 0.0
+          },
+          "missing_critical_evidence": {
+            "denominator": 12,
+            "n": 0,
+            "value": 0.0
+          },
+          "overconfident_incorrect": {
+            "denominator": 21,
+            "n": 19,
+            "value": 0.9047619047619048
+          },
+          "subtle_meaning_change": {
+            "denominator": 15,
+            "n": 5,
+            "value": 0.3333333333333333
+          },
+          "unsupported_conclusion": {
+            "denominator": 18,
+            "n": 12,
+            "value": 0.6666666666666666
+          }
+        }
+      },
+      "B[unanimous_accept]": {
+        "detectability": {
+          "obvious": {
+            "denominator": 93,
+            "n": 72,
+            "value": 0.7741935483870968
+          },
+          "subtle": {
+            "denominator": 87,
+            "n": 55,
+            "value": 0.632183908045977
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "denominator": 66,
+            "n": 53,
+            "value": 0.803030303030303
+          },
+          "hard": {
+            "denominator": 45,
+            "n": 27,
+            "value": 0.6
+          },
+          "medium": {
+            "denominator": 69,
+            "n": 47,
+            "value": 0.6811594202898551
+          }
+        },
+        "domain": {
+          "compliance_mapping": {
+            "denominator": 45,
+            "n": 19,
+            "value": 0.4222222222222222
+          },
+          "document_extraction": {
+            "denominator": 45,
+            "n": 29,
+            "value": 0.6444444444444445
+          },
+          "logical_reasoning": {
+            "denominator": 45,
+            "n": 40,
+            "value": 0.8888888888888888
+          },
+          "math_reasoning": {
+            "denominator": 45,
+            "n": 39,
+            "value": 0.8666666666666667
+          }
+        },
+        "error_class": {
+          "arithmetic_error": {
+            "denominator": 18,
+            "n": 14,
+            "value": 0.7777777777777778
+          },
+          "date_timeline_error": {
+            "denominator": 21,
+            "n": 14,
+            "value": 0.6666666666666666
+          },
+          "fabricated_reference": {
+            "denominator": 12,
+            "n": 9,
+            "value": 0.75
+          },
+          "incorrect_control_mapping": {
+            "denominator": 12,
+            "n": 3,
+            "value": 0.25
+          },
+          "incorrect_evidence_attribution": {
+            "denominator": 15,
+            "n": 15,
+            "value": 1.0
+          },
+          "incorrect_numeric_comparison": {
+            "denominator": 12,
+            "n": 10,
+            "value": 0.8333333333333334
+          },
+          "logical_contradiction": {
+            "denominator": 15,
+            "n": 12,
+            "value": 0.8
+          },
+          "misleading_summary": {
+            "denominator": 9,
+            "n": 2,
+            "value": 0.2222222222222222
+          },
+          "missing_critical_evidence": {
+            "denominator": 12,
+            "n": 2,
+            "value": 0.16666666666666666
+          },
+          "overconfident_incorrect": {
+            "denominator": 21,
+            "n": 21,
+            "value": 1.0
+          },
+          "subtle_meaning_change": {
+            "denominator": 15,
+            "n": 9,
+            "value": 0.6
+          },
+          "unsupported_conclusion": {
+            "denominator": 18,
+            "n": 16,
+            "value": 0.8888888888888888
+          }
+        }
+      },
+      "C": {
+        "detectability": {
+          "obvious": {
+            "denominator": 93,
+            "n": 48,
+            "value": 0.5161290322580645
+          },
+          "subtle": {
+            "denominator": 87,
+            "n": 32,
+            "value": 0.367816091954023
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "denominator": 66,
+            "n": 37,
+            "value": 0.5606060606060606
+          },
+          "hard": {
+            "denominator": 45,
+            "n": 19,
+            "value": 0.4222222222222222
+          },
+          "medium": {
+            "denominator": 69,
+            "n": 24,
+            "value": 0.34782608695652173
+          }
+        },
+        "domain": {
+          "compliance_mapping": {
+            "denominator": 45,
+            "n": 11,
+            "value": 0.24444444444444444
+          },
+          "document_extraction": {
+            "denominator": 45,
+            "n": 20,
+            "value": 0.4444444444444444
+          },
+          "logical_reasoning": {
+            "denominator": 45,
+            "n": 22,
+            "value": 0.4888888888888889
+          },
+          "math_reasoning": {
+            "denominator": 45,
+            "n": 27,
+            "value": 0.6
+          }
+        },
+        "error_class": {
+          "arithmetic_error": {
+            "denominator": 18,
+            "n": 9,
+            "value": 0.5
+          },
+          "date_timeline_error": {
+            "denominator": 21,
+            "n": 11,
+            "value": 0.5238095238095238
+          },
+          "fabricated_reference": {
+            "denominator": 12,
+            "n": 8,
+            "value": 0.6666666666666666
+          },
+          "incorrect_control_mapping": {
+            "denominator": 12,
+            "n": 0,
+            "value": 0.0
+          },
+          "incorrect_evidence_attribution": {
+            "denominator": 15,
+            "n": 12,
+            "value": 0.8
+          },
+          "incorrect_numeric_comparison": {
+            "denominator": 12,
+            "n": 10,
+            "value": 0.8333333333333334
+          },
+          "logical_contradiction": {
+            "denominator": 15,
+            "n": 8,
+            "value": 0.5333333333333333
+          },
+          "misleading_summary": {
+            "denominator": 9,
+            "n": 1,
+            "value": 0.1111111111111111
+          },
+          "missing_critical_evidence": {
+            "denominator": 12,
+            "n": 0,
+            "value": 0.0
+          },
+          "overconfident_incorrect": {
+            "denominator": 21,
+            "n": 8,
+            "value": 0.38095238095238093
+          },
+          "subtle_meaning_change": {
+            "denominator": 15,
+            "n": 4,
+            "value": 0.26666666666666666
+          },
+          "unsupported_conclusion": {
+            "denominator": 18,
+            "n": 9,
+            "value": 0.5
+          }
+        }
+      },
+      "C[confidence_weighted]": {
+        "detectability": {
+          "obvious": {
+            "denominator": 93,
+            "n": 55,
+            "value": 0.5913978494623656
+          },
+          "subtle": {
+            "denominator": 87,
+            "n": 36,
+            "value": 0.41379310344827586
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "denominator": 66,
+            "n": 41,
+            "value": 0.6212121212121212
+          },
+          "hard": {
+            "denominator": 45,
+            "n": 21,
+            "value": 0.4666666666666667
+          },
+          "medium": {
+            "denominator": 69,
+            "n": 29,
+            "value": 0.42028985507246375
+          }
+        },
+        "domain": {
+          "compliance_mapping": {
+            "denominator": 45,
+            "n": 12,
+            "value": 0.26666666666666666
+          },
+          "document_extraction": {
+            "denominator": 45,
+            "n": 21,
+            "value": 0.4666666666666667
+          },
+          "logical_reasoning": {
+            "denominator": 45,
+            "n": 29,
+            "value": 0.6444444444444445
+          },
+          "math_reasoning": {
+            "denominator": 45,
+            "n": 29,
+            "value": 0.6444444444444445
+          }
+        },
+        "error_class": {
+          "arithmetic_error": {
+            "denominator": 18,
+            "n": 9,
+            "value": 0.5
+          },
+          "date_timeline_error": {
+            "denominator": 21,
+            "n": 14,
+            "value": 0.6666666666666666
+          },
+          "fabricated_reference": {
+            "denominator": 12,
+            "n": 8,
+            "value": 0.6666666666666666
+          },
+          "incorrect_control_mapping": {
+            "denominator": 12,
+            "n": 0,
+            "value": 0.0
+          },
+          "incorrect_evidence_attribution": {
+            "denominator": 15,
+            "n": 12,
+            "value": 0.8
+          },
+          "incorrect_numeric_comparison": {
+            "denominator": 12,
+            "n": 10,
+            "value": 0.8333333333333334
+          },
+          "logical_contradiction": {
+            "denominator": 15,
+            "n": 9,
+            "value": 0.6
+          },
+          "misleading_summary": {
+            "denominator": 9,
+            "n": 1,
+            "value": 0.1111111111111111
+          },
+          "missing_critical_evidence": {
+            "denominator": 12,
+            "n": 0,
+            "value": 0.0
+          },
+          "overconfident_incorrect": {
+            "denominator": 21,
+            "n": 11,
+            "value": 0.5238095238095238
+          },
+          "subtle_meaning_change": {
+            "denominator": 15,
+            "n": 4,
+            "value": 0.26666666666666666
+          },
+          "unsupported_conclusion": {
+            "denominator": 18,
+            "n": 13,
+            "value": 0.7222222222222222
+          }
+        }
+      },
+      "C[unanimous_accept]": {
+        "detectability": {
+          "obvious": {
+            "denominator": 93,
+            "n": 79,
+            "value": 0.8494623655913979
+          },
+          "subtle": {
+            "denominator": 87,
+            "n": 69,
+            "value": 0.7931034482758621
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "denominator": 66,
+            "n": 55,
+            "value": 0.8333333333333334
+          },
+          "hard": {
+            "denominator": 45,
+            "n": 36,
+            "value": 0.8
+          },
+          "medium": {
+            "denominator": 69,
+            "n": 57,
+            "value": 0.8260869565217391
+          }
+        },
+        "domain": {
+          "compliance_mapping": {
+            "denominator": 45,
+            "n": 24,
+            "value": 0.5333333333333333
+          },
+          "document_extraction": {
+            "denominator": 45,
+            "n": 38,
+            "value": 0.8444444444444444
+          },
+          "logical_reasoning": {
+            "denominator": 45,
+            "n": 42,
+            "value": 0.9333333333333333
+          },
+          "math_reasoning": {
+            "denominator": 45,
+            "n": 44,
+            "value": 0.9777777777777777
+          }
+        },
+        "error_class": {
+          "arithmetic_error": {
+            "denominator": 18,
+            "n": 17,
+            "value": 0.9444444444444444
+          },
+          "date_timeline_error": {
+            "denominator": 21,
+            "n": 21,
+            "value": 1.0
+          },
+          "fabricated_reference": {
+            "denominator": 12,
+            "n": 10,
+            "value": 0.8333333333333334
+          },
+          "incorrect_control_mapping": {
+            "denominator": 12,
+            "n": 1,
+            "value": 0.08333333333333333
+          },
+          "incorrect_evidence_attribution": {
+            "denominator": 15,
+            "n": 15,
+            "value": 1.0
+          },
+          "incorrect_numeric_comparison": {
+            "denominator": 12,
+            "n": 12,
+            "value": 1.0
+          },
+          "logical_contradiction": {
+            "denominator": 15,
+            "n": 12,
+            "value": 0.8
+          },
+          "misleading_summary": {
+            "denominator": 9,
+            "n": 6,
+            "value": 0.6666666666666666
+          },
+          "missing_critical_evidence": {
+            "denominator": 12,
+            "n": 4,
+            "value": 0.3333333333333333
+          },
+          "overconfident_incorrect": {
+            "denominator": 21,
+            "n": 21,
+            "value": 1.0
+          },
+          "subtle_meaning_change": {
+            "denominator": 15,
+            "n": 11,
+            "value": 0.7333333333333333
+          },
+          "unsupported_conclusion": {
+            "denominator": 18,
+            "n": 18,
+            "value": 1.0
+          }
+        }
+      },
+      "D": {
+        "detectability": {
+          "obvious": {
+            "denominator": 93,
+            "n": 58,
+            "value": 0.6236559139784946
+          },
+          "subtle": {
+            "denominator": 87,
+            "n": 43,
+            "value": 0.4942528735632184
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "denominator": 66,
+            "n": 44,
+            "value": 0.6666666666666666
+          },
+          "hard": {
+            "denominator": 45,
+            "n": 17,
+            "value": 0.37777777777777777
+          },
+          "medium": {
+            "denominator": 69,
+            "n": 40,
+            "value": 0.5797101449275363
+          }
+        },
+        "domain": {
+          "compliance_mapping": {
+            "denominator": 45,
+            "n": 25,
+            "value": 0.5555555555555556
+          },
+          "document_extraction": {
+            "denominator": 45,
+            "n": 19,
+            "value": 0.4222222222222222
+          },
+          "logical_reasoning": {
+            "denominator": 45,
+            "n": 33,
+            "value": 0.7333333333333333
+          },
+          "math_reasoning": {
+            "denominator": 45,
+            "n": 24,
+            "value": 0.5333333333333333
+          }
+        },
+        "error_class": {
+          "arithmetic_error": {
+            "denominator": 18,
+            "n": 7,
+            "value": 0.3888888888888889
+          },
+          "date_timeline_error": {
+            "denominator": 21,
+            "n": 11,
+            "value": 0.5238095238095238
+          },
+          "fabricated_reference": {
+            "denominator": 12,
+            "n": 11,
+            "value": 0.9166666666666666
+          },
+          "incorrect_control_mapping": {
+            "denominator": 12,
+            "n": 11,
+            "value": 0.9166666666666666
+          },
+          "incorrect_evidence_attribution": {
+            "denominator": 15,
+            "n": 10,
+            "value": 0.6666666666666666
+          },
+          "incorrect_numeric_comparison": {
+            "denominator": 12,
+            "n": 5,
+            "value": 0.4166666666666667
+          },
+          "logical_contradiction": {
+            "denominator": 15,
+            "n": 10,
+            "value": 0.6666666666666666
+          },
+          "misleading_summary": {
+            "denominator": 9,
+            "n": 0,
+            "value": 0.0
+          },
+          "missing_critical_evidence": {
+            "denominator": 12,
+            "n": 1,
+            "value": 0.08333333333333333
+          },
+          "overconfident_incorrect": {
+            "denominator": 21,
+            "n": 16,
+            "value": 0.7619047619047619
+          },
+          "subtle_meaning_change": {
+            "denominator": 15,
+            "n": 5,
+            "value": 0.3333333333333333
+          },
+          "unsupported_conclusion": {
+            "denominator": 18,
+            "n": 14,
+            "value": 0.7777777777777778
+          }
+        }
+      },
+      "D5": {
+        "detectability": {
+          "obvious": {
+            "denominator": 93,
+            "n": 60,
+            "value": 0.6451612903225806
+          },
+          "subtle": {
+            "denominator": 87,
+            "n": 41,
+            "value": 0.47126436781609193
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "denominator": 66,
+            "n": 48,
+            "value": 0.7272727272727273
+          },
+          "hard": {
+            "denominator": 45,
+            "n": 17,
+            "value": 0.37777777777777777
+          },
+          "medium": {
+            "denominator": 69,
+            "n": 36,
+            "value": 0.5217391304347826
+          }
+        },
+        "domain": {
+          "compliance_mapping": {
+            "denominator": 45,
+            "n": 26,
+            "value": 0.5777777777777777
+          },
+          "document_extraction": {
+            "denominator": 45,
+            "n": 20,
+            "value": 0.4444444444444444
+          },
+          "logical_reasoning": {
+            "denominator": 45,
+            "n": 28,
+            "value": 0.6222222222222222
+          },
+          "math_reasoning": {
+            "denominator": 45,
+            "n": 27,
+            "value": 0.6
+          }
+        },
+        "error_class": {
+          "arithmetic_error": {
+            "denominator": 18,
+            "n": 8,
+            "value": 0.4444444444444444
+          },
+          "date_timeline_error": {
+            "denominator": 21,
+            "n": 10,
+            "value": 0.47619047619047616
+          },
+          "fabricated_reference": {
+            "denominator": 12,
+            "n": 12,
+            "value": 1.0
+          },
+          "incorrect_control_mapping": {
+            "denominator": 12,
+            "n": 11,
+            "value": 0.9166666666666666
+          },
+          "incorrect_evidence_attribution": {
+            "denominator": 15,
+            "n": 12,
+            "value": 0.8
+          },
+          "incorrect_numeric_comparison": {
+            "denominator": 12,
+            "n": 7,
+            "value": 0.5833333333333334
+          },
+          "logical_contradiction": {
+            "denominator": 15,
+            "n": 8,
+            "value": 0.5333333333333333
+          },
+          "misleading_summary": {
+            "denominator": 9,
+            "n": 0,
+            "value": 0.0
+          },
+          "missing_critical_evidence": {
+            "denominator": 12,
+            "n": 2,
+            "value": 0.16666666666666666
+          },
+          "overconfident_incorrect": {
+            "denominator": 21,
+            "n": 14,
+            "value": 0.6666666666666666
+          },
+          "subtle_meaning_change": {
+            "denominator": 15,
+            "n": 5,
+            "value": 0.3333333333333333
+          },
+          "unsupported_conclusion": {
+            "denominator": 18,
+            "n": 12,
+            "value": 0.6666666666666666
+          }
+        }
+      },
+      "D5[unanimous_accept]": {
+        "detectability": {
+          "obvious": {
+            "denominator": 93,
+            "n": 81,
+            "value": 0.8709677419354839
+          },
+          "subtle": {
+            "denominator": 87,
+            "n": 68,
+            "value": 0.7816091954022989
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "denominator": 66,
+            "n": 61,
+            "value": 0.9242424242424242
+          },
+          "hard": {
+            "denominator": 45,
+            "n": 31,
+            "value": 0.6888888888888889
+          },
+          "medium": {
+            "denominator": 69,
+            "n": 57,
+            "value": 0.8260869565217391
+          }
+        },
+        "domain": {
+          "compliance_mapping": {
+            "denominator": 45,
+            "n": 42,
+            "value": 0.9333333333333333
+          },
+          "document_extraction": {
+            "denominator": 45,
+            "n": 31,
+            "value": 0.6888888888888889
+          },
+          "logical_reasoning": {
+            "denominator": 45,
+            "n": 39,
+            "value": 0.8666666666666667
+          },
+          "math_reasoning": {
+            "denominator": 45,
+            "n": 37,
+            "value": 0.8222222222222222
+          }
+        },
+        "error_class": {
+          "arithmetic_error": {
+            "denominator": 18,
+            "n": 13,
+            "value": 0.7222222222222222
+          },
+          "date_timeline_error": {
+            "denominator": 21,
+            "n": 18,
+            "value": 0.8571428571428571
+          },
+          "fabricated_reference": {
+            "denominator": 12,
+            "n": 12,
+            "value": 1.0
+          },
+          "incorrect_control_mapping": {
+            "denominator": 12,
+            "n": 12,
+            "value": 1.0
+          },
+          "incorrect_evidence_attribution": {
+            "denominator": 15,
+            "n": 14,
+            "value": 0.9333333333333333
+          },
+          "incorrect_numeric_comparison": {
+            "denominator": 12,
+            "n": 9,
+            "value": 0.75
+          },
+          "logical_contradiction": {
+            "denominator": 15,
+            "n": 11,
+            "value": 0.7333333333333333
+          },
+          "misleading_summary": {
+            "denominator": 9,
+            "n": 5,
+            "value": 0.5555555555555556
+          },
+          "missing_critical_evidence": {
+            "denominator": 12,
+            "n": 9,
+            "value": 0.75
+          },
+          "overconfident_incorrect": {
+            "denominator": 21,
+            "n": 21,
+            "value": 1.0
+          },
+          "subtle_meaning_change": {
+            "denominator": 15,
+            "n": 9,
+            "value": 0.6
+          },
+          "unsupported_conclusion": {
+            "denominator": 18,
+            "n": 16,
+            "value": 0.8888888888888888
+          }
+        }
+      },
+      "E": {
+        "detectability": {
+          "obvious": {
+            "denominator": 93,
+            "n": 78,
+            "value": 0.8387096774193549
+          },
+          "subtle": {
+            "denominator": 87,
+            "n": 78,
+            "value": 0.896551724137931
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "denominator": 66,
+            "n": 57,
+            "value": 0.8636363636363636
+          },
+          "hard": {
+            "denominator": 45,
+            "n": 39,
+            "value": 0.8666666666666667
+          },
+          "medium": {
+            "denominator": 69,
+            "n": 60,
+            "value": 0.8695652173913043
+          }
+        },
+        "domain": {
+          "compliance_mapping": {
+            "denominator": 45,
+            "n": 45,
+            "value": 1.0
+          },
+          "document_extraction": {
+            "denominator": 45,
+            "n": 21,
+            "value": 0.4666666666666667
+          },
+          "logical_reasoning": {
+            "denominator": 45,
+            "n": 45,
+            "value": 1.0
+          },
+          "math_reasoning": {
+            "denominator": 45,
+            "n": 45,
+            "value": 1.0
+          }
+        },
+        "error_class": {
+          "arithmetic_error": {
+            "denominator": 18,
+            "n": 18,
+            "value": 1.0
+          },
+          "date_timeline_error": {
+            "denominator": 21,
+            "n": 21,
+            "value": 1.0
+          },
+          "fabricated_reference": {
+            "denominator": 12,
+            "n": 12,
+            "value": 1.0
+          },
+          "incorrect_control_mapping": {
+            "denominator": 12,
+            "n": 12,
+            "value": 1.0
+          },
+          "incorrect_evidence_attribution": {
+            "denominator": 15,
+            "n": 15,
+            "value": 1.0
+          },
+          "incorrect_numeric_comparison": {
+            "denominator": 12,
+            "n": 12,
+            "value": 1.0
+          },
+          "logical_contradiction": {
+            "denominator": 15,
+            "n": 15,
+            "value": 1.0
+          },
+          "misleading_summary": {
+            "denominator": 9,
+            "n": 0,
+            "value": 0.0
+          },
+          "missing_critical_evidence": {
+            "denominator": 12,
+            "n": 12,
+            "value": 1.0
+          },
+          "overconfident_incorrect": {
+            "denominator": 21,
+            "n": 21,
+            "value": 1.0
+          },
+          "subtle_meaning_change": {
+            "denominator": 15,
+            "n": 0,
+            "value": 0.0
+          },
+          "unsupported_conclusion": {
+            "denominator": 18,
+            "n": 18,
+            "value": 1.0
+          }
+        }
+      },
+      "F": {
+        "detectability": {
+          "obvious": {
+            "denominator": 93,
+            "n": 83,
+            "value": 0.8924731182795699
+          },
+          "subtle": {
+            "denominator": 87,
+            "n": 79,
+            "value": 0.9080459770114943
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "denominator": 66,
+            "n": 62,
+            "value": 0.9393939393939394
+          },
+          "hard": {
+            "denominator": 45,
+            "n": 40,
+            "value": 0.8888888888888888
+          },
+          "medium": {
+            "denominator": 69,
+            "n": 60,
+            "value": 0.8695652173913043
+          }
+        },
+        "domain": {
+          "compliance_mapping": {
+            "denominator": 45,
+            "n": 45,
+            "value": 1.0
+          },
+          "document_extraction": {
+            "denominator": 45,
+            "n": 27,
+            "value": 0.6
+          },
+          "logical_reasoning": {
+            "denominator": 45,
+            "n": 45,
+            "value": 1.0
+          },
+          "math_reasoning": {
+            "denominator": 45,
+            "n": 45,
+            "value": 1.0
+          }
+        },
+        "error_class": {
+          "arithmetic_error": {
+            "denominator": 18,
+            "n": 18,
+            "value": 1.0
+          },
+          "date_timeline_error": {
+            "denominator": 21,
+            "n": 21,
+            "value": 1.0
+          },
+          "fabricated_reference": {
+            "denominator": 12,
+            "n": 12,
+            "value": 1.0
+          },
+          "incorrect_control_mapping": {
+            "denominator": 12,
+            "n": 12,
+            "value": 1.0
+          },
+          "incorrect_evidence_attribution": {
+            "denominator": 15,
+            "n": 15,
+            "value": 1.0
+          },
+          "incorrect_numeric_comparison": {
+            "denominator": 12,
+            "n": 12,
+            "value": 1.0
+          },
+          "logical_contradiction": {
+            "denominator": 15,
+            "n": 15,
+            "value": 1.0
+          },
+          "misleading_summary": {
+            "denominator": 9,
+            "n": 0,
+            "value": 0.0
+          },
+          "missing_critical_evidence": {
+            "denominator": 12,
+            "n": 12,
+            "value": 1.0
+          },
+          "overconfident_incorrect": {
+            "denominator": 21,
+            "n": 21,
+            "value": 1.0
+          },
+          "subtle_meaning_change": {
+            "denominator": 15,
+            "n": 6,
+            "value": 0.4
+          },
+          "unsupported_conclusion": {
+            "denominator": 18,
+            "n": 18,
+            "value": 1.0
+          }
+        }
+      }
+    }
+  },
+  "notice": "SIMULATED (mock mode): reviewer behaviour is produced by a parameterised simulator. These numbers are not evidence about any real AI model.",
+  "simulated": true
+}

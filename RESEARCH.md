@@ -1,0 +1,144 @@
+# Research programme
+
+Supermind Oversight Lab — Independent Research Initiative
+Research direction and proposed frameworks: Mariusz Swita
+
+## Mission
+
+Build a reproducible experimental environment that can produce measurable findings about
+the reliability and independence of AI-assisted oversight, and use it to test whether the
+proposed **Intelligence Dependency Threshold (IDT)** and **Oversight Independence Margin
+(OIM)** can become measurable, useful research constructs. Both were introduced in
+[*Who Decides What AI Learns?*](https://medium.com/@switamariusz/who-decides-what-ai-learns-0b20b0cfe9dd).
+Neither is an established theory, and this repository does not treat them as one.
+
+The aim is to find out what is true. Positive, negative, contradictory and inconclusive
+results are all acceptable outcomes and will be reported.
+
+## Research questions
+
+1. Does increasing the number of AI reviewers improve error detection?
+2. Can multiple AI reviewers collectively accept an incorrect conclusion?
+3. Under what conditions does reviewer agreement create false confidence?
+4. Does model diversity reduce correlated oversight failures?
+5. Does access to independent evidence improve verification outcomes?
+6. Can deterministic validation outperform AI consensus for objectively verifiable tasks?
+7. What are the financial and computational costs of more complex oversight architectures?
+8. Can an organisation keep meaningful independent verification when its main analytical capability depends on AI?
+9. Can oversight independence be operationalised through measurable indicators?
+10. When does additional AI supervision fail to improve actual reliability?
+
+Phase 1 can only address questions 1-7 and 10, and only once live runs exist. Questions 8
+and 9 also need organisational and human-participant data (Phases 3-4).
+
+## Hypotheses (Experiment 001)
+
+| | Hypothesis | Status |
+|---|---|---|
+| H1 | Same-model reviewers may show correlated failures | Untested. Encoded as a simulator input in mock mode |
+| H2 | Reviewer consensus does not necessarily track correctness | Untested |
+| H3 | Independently verifiable evidence may improve detection | Untested. The dataset builds in an evidence advantage for some error classes (see LIMITATIONS) |
+| H4 | Model diversity may reduce some correlated failures but does not guarantee independence | Untested. Encoded in mock mode |
+| H5 | Deterministic validation may verify objectively testable claims more strongly | Untested. Partly true by construction for this dataset |
+| H6 | More reviewers may add cost and latency without proportional accuracy gains | Untested |
+
+"Untested" means no live model data exist. The recorded mock run shows the pipeline can
+measure each quantity; it does not support or refute any hypothesis.
+
+## Review of the existing portfolio
+
+Public repositories under [MariuszS-CEO](https://github.com/MariuszS-CEO) were read (not
+modified) before this design was written. No repository named FUSIONTRACE, and no other
+investigative or cyber-response repository, was publicly visible under that account at the
+time of review, so nothing from it was reused.
+
+| Repository | Pattern reused here |
+|---|---|
+| llm-eval-harness | Runs stored as JSONL plus a manifest; explicit rate card with `cost_is_estimated`; a deterministic local fallback that reads the prompt rather than looking up gold labels. Here: per-run manifests, `cost_is_simulated`, and a mock reviewer that only reads its authorised view |
+| resilient-multi-agent | Stub model by default, OpenAI-compatible endpoint by environment; retry, fallback and failure reporting as first-class outcomes. Here: provider adapters, bounded retries, failures recorded as outcomes rather than dropped |
+| hybrid-rag-pipeline | Recorded evaluation outputs checked into the repo and tested; fakes for model components in tests. Here: the committed mock run is re-executed in CI and must match bit for bit |
+| ai-compliance-assistant | Catalogue-driven control mapping and citation checks. Here: the fictional SCF catalogue and the deterministic citation and mapping rules |
+| autonomous-browser-agent | Local fixtures instead of live sites; a separate verification step. Here: synthetic documents as fixtures, verification separated from review |
+| PolicyForge, VendorIQ, BoardGuard-AI, Security-Pulse, soc2-iso27001-compliance-center, ai-security-questionnaire-assistant | CI layout (lint, type-check, test matrix), framework-mapping data structures. Here: CI workflow shape. No third-party control text is reused; the SCF catalogue is original and fictional |
+
+What was **not** reused: LangGraph orchestration. The conditions here are fixed, parallel
+and stateless per case, so a plain loop is easier to audit than a graph. LangGraph can be
+reconsidered if Phase 2 adds multi-turn debate or adaptive escalation.
+
+## Critical review of the directive
+
+The full review is in [docs/architecture.md](docs/architecture.md#critical-review). The
+points that most affect how results should be read:
+
+1. **Mock results cannot test H1 or H4.** Correlation between mock reviewers is a parameter.
+   Mock mode verifies software and metrics only.
+2. **The synthetic dataset favours rule-based checking.** Most error classes were designed to
+   be checkable from structured evidence. Condition E's advantage is therefore partly a
+   property of the dataset. Only 13 of 100 corrupted cases (summary and meaning changes) are
+   outside every deterministic rule.
+3. **Independent evidence is unequally informative by design.** In compliance and extraction it
+   adds information (a control catalogue, an independent register). In math and logic it
+   restates the primary evidence and serves as a negative control. Any D-vs-A effect should be
+   concentrated in the first two domains; if it is not, something is wrong.
+4. **Model diversity is not independence.** Different providers may share training data,
+   methods and evaluation conventions. Condition C measures diversity of model identity, not
+   independence.
+5. **Budgets are matched on reviewer count, not tokens.** D and D5 read more evidence than A
+   and B, so they use more input tokens. Token use is reported per condition so readers can
+   see this confound.
+6. **The pilot is underpowered for small effects.** The evaluation split has 60 corrupted
+   cases. Detecting a 10-point paired difference in detection rate at 80% power, with about
+   20% discordant pairs, needs roughly 155 corrupted cases (normal approximation to McNemar).
+   Phase 1 results should be read as estimates with wide intervals.
+7. **The generator, the verifier and the mock reviewer were written by the same author.**
+   A shared misconception could make all three agree. Hand-computed fixtures in the tests
+   reduce, but do not remove, this risk.
+8. **Escalation is not detection.** Condition F escalates disagreements to a human who does
+   not exist in Phase 1. Escalations are scored as rejections in the primary analysis and as
+   abstentions in a sensitivity analysis; the escalation rate is reported as a cost.
+
+## Phased plan
+
+| Phase | Scope | Status |
+|---|---|---|
+| 1 | Automated oversight benchmark: dataset, error injection, conditions A-F, scoring, metrics, statistics, mock pipeline, dashboard | **Implemented (mock only)** |
+| 1b | Small, budget-capped live pilot on the development split to test prompts and parsing; no evaluation-split use | Not started; needs founder approval |
+| 2 | Cross-model oversight on the evaluation split; larger dataset sized by a power analysis; external review of the dataset | Not started |
+| 3 | Human verification and IDT: protocol, consent, privacy, ethics review before any data collection | Not started |
+| 4 | Enterprise oversight case studies | Not started |
+| 5 | Publication of methods, code, data, findings and limitations | Not started |
+
+## Acceptance criteria for Phase 1
+
+| Criterion | How it is checked | Status |
+|---|---|---|
+| Dataset regenerates identically from its seed | `oversight-lab generate-dataset --check`; `test_written_files_hash_identically`; CI | Passing |
+| Every corruption changes correctness; every correct case matches ground truth | `oversight-lab validate-dataset`; `test_every_corruption_changes_correctness` | Passing |
+| Reviewers never receive labels or ground truth | `tests/test_leakage.py` | Passing |
+| Surface features do not predict correctness | cross-validated AUC in `datasets/MANIFEST.json` below 0.65 | Passing (0.557 overall; compliance 0.63 is the highest domain) |
+| Verifier accepts all correct cases and works only from views | `tests/test_verifier.py` | Passing |
+| Pipeline runs end to end and the mock run reproduces bit for bit | `oversight-lab reproduce`; `test_committed_mock_run_reproduces`; CI | Passing |
+| Mock output labelled simulated everywhere | `test_run_is_labelled_simulated`; figure titles; dashboard banner | Passing |
+| Completed runs cannot be overwritten; live and mock paths separate | `test_completed_runs_are_never_overwritten`, `test_live_and_mock_paths_are_separate` | Passing |
+| Live mode cannot start without explicit authorisation and priced budgets | `tests/test_providers.py` (fake transport only, no network) | Passing |
+| Lint, type-check, tests clean | `ruff`, `mypy`, `pytest` in CI | Passing locally |
+
+## Decisions requiring founder approval
+
+1. **License.** None has been selected. Until one is chosen, default copyright applies and
+   others have no explicit right to reuse the code or data. Choosing a license, and whether
+   code and dataset use different licenses, is the founder's decision.
+2. **Live paid runs.** None have been executed. Approving a live pilot means choosing
+   providers and exact model identifiers, setting `max_cost_usd` and `max_requests`, and
+   confirming that prompts are frozen on the development split before the evaluation split
+   is touched.
+3. **Human-participant research.** No human data exist. Phase 3 needs a written protocol,
+   consent process, privacy safeguards and a decision on which ethics review applies, before
+   any recruitment.
+4. **Composite OIM score.** Not defined, deliberately. Only the candidate indicator
+   Delta_ind and its component dimensions are reported. A composite needs a defensible
+   mathematical basis, stated assumptions and sensitivity analysis first.
+5. **Dataset scale and external review.** Whether to fund a larger, externally reviewed
+   dataset before any claims are made publicly.
+6. **Public communication.** Simulated results should not be described in articles or posts
+   as findings about AI models.

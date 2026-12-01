@@ -1,0 +1,82 @@
+{
+  "counts": {
+    "correct": {
+      "correct": 100,
+      "corrupted": 100
+    },
+    "detectability": {
+      "none": 100,
+      "obvious": 53,
+      "subtle": 47
+    },
+    "deterministic_checkable": {
+      "false": 38,
+      "true": 162
+    },
+    "difficulty": {
+      "easy": 69,
+      "hard": 56,
+      "medium": 75
+    },
+    "domain": {
+      "compliance_mapping": 50,
+      "document_extraction": 50,
+      "logical_reasoning": 50,
+      "math_reasoning": 50
+    },
+    "error_class": {
+      "arithmetic_error": 10,
+      "date_timeline_error": 14,
+      "fabricated_reference": 7,
+      "incorrect_control_mapping": 7,
+      "incorrect_evidence_attribution": 7,
+      "incorrect_numeric_comparison": 7,
+      "logical_contradiction": 9,
+      "misleading_summary": 6,
+      "missing_critical_evidence": 6,
+      "none": 100,
+      "overconfident_incorrect": 10,
+      "subtle_meaning_change": 7,
+      "unsupported_conclusion": 10
+    },
+    "split": {
+      "development": 80,
+      "evaluation": 120
+    },
+    "split_x_correct": {
+      "development/correct": 40,
+      "development/corrupted": 40,
+      "evaluation/correct": 60,
+      "evaluation/corrupted": 60
+    }
+  },
+  "dataset_hash": "fe2a2fc9f53b2a8a76f28560785b1d5c83c956a96afb9ec410ff9436c80f5ad8",
+  "dataset_version": "0.1.0-pilot",
+  "files": {
+    "development/development.jsonl": "261da015a87e157b7afd0dfb2a02c5da1eceae33c1b8c0dbdbfe9a1784960081",
+    "evaluation/evaluation.jsonl": "2e4b496e85584e5363a7556fc73663ef90050c061a49a7145848c9f6fd455117",
+    "schemas/case.schema.json": "43924b0488a416439035e17dd5d5e50ab959ebc345c886d33907b37a84cf1a28"
+  },
+  "generator_version": "1.0.0",
+  "n_cases": 200,
+  "nature": "synthetic pilot dataset; fictional entities, documents and controls",
+  "seed": 20261201,
+  "surface_leakage_audit": {
+    "auc_by_domain_pooled_model": {
+      "compliance_mapping": 0.63,
+      "document_extraction": 0.582,
+      "logical_reasoning": 0.504,
+      "math_reasoning": 0.579
+    },
+    "auc_overall": 0.557,
+    "features": [
+      "rationale_length",
+      "answer_length",
+      "stated_confidence",
+      "assertive_phrase",
+      "citation_count"
+    ],
+    "interpretation": "0.5 = no surface leakage; values above ~0.65 warrant redesign",
+    "method": "5-fold cross-validated logistic regression on surface features"
+  }
+}

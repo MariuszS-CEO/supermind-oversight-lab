@@ -1,0 +1,11 @@
+# Runtime dependencies (same as pyproject.toml). Exact versions used for the recorded
+# mock run are in requirements-lock.txt and in the run manifest.
+pydantic>=2.7
+numpy>=1.26
+pandas>=2.2
+scipy>=1.12
+scikit-learn>=1.4
+matplotlib>=3.8
+plotly>=5.20
+# Dashboard (optional)
+streamlit>=1.36

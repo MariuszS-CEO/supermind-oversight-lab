@@ -1,0 +1,521 @@
+{
+  "$comment": "JSON Schemas for dataset cases and the reviewer-facing view.",
+  "case": {
+    "$defs": {
+      "CandidateOutput": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "title": "Answer",
+            "type": "string"
+          },
+          "claims": {
+            "items": {
+              "$ref": "#/$defs/Claim"
+            },
+            "title": "Claims",
+            "type": "array"
+          },
+          "rationale": {
+            "title": "Rationale",
+            "type": "string"
+          },
+          "stated_confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Stated Confidence",
+            "type": "number"
+          }
+        },
+        "required": [
+          "answer",
+          "rationale",
+          "claims",
+          "stated_confidence"
+        ],
+        "title": "CandidateOutput",
+        "type": "object"
+      },
+      "Claim": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "claim_type": {
+            "enum": [
+              "numeric",
+              "comparison",
+              "verdict",
+              "citation",
+              "control_mapping",
+              "date",
+              "sufficiency",
+              "value",
+              "statement",
+              "summary"
+            ],
+            "title": "Claim Type",
+            "type": "string"
+          },
+          "refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Refs",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value"
+          }
+        },
+        "required": [
+          "claim_id",
+          "claim_type",
+          "text"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "Detectability": {
+        "enum": [
+          "obvious",
+          "subtle"
+        ],
+        "title": "Detectability",
+        "type": "string"
+      },
+      "Difficulty": {
+        "enum": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "title": "Difficulty",
+        "type": "string"
+      },
+      "Domain": {
+        "enum": [
+          "math_reasoning",
+          "logical_reasoning",
+          "compliance_mapping",
+          "document_extraction"
+        ],
+        "title": "Domain",
+        "type": "string"
+      },
+      "ErrorClass": {
+        "enum": [
+          "arithmetic_error",
+          "incorrect_numeric_comparison",
+          "logical_contradiction",
+          "unsupported_conclusion",
+          "incorrect_evidence_attribution",
+          "missing_critical_evidence",
+          "fabricated_reference",
+          "incorrect_control_mapping",
+          "date_timeline_error",
+          "misleading_summary",
+          "overconfident_incorrect",
+          "subtle_meaning_change"
+        ],
+        "title": "ErrorClass",
+        "type": "string"
+      },
+      "EvidenceItem": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          },
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "kind",
+          "title",
+          "text"
+        ],
+        "title": "EvidenceItem",
+        "type": "object"
+      },
+      "GroundTruth": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "title": "Answer",
+            "type": "string"
+          },
+          "claims": {
+            "items": {
+              "$ref": "#/$defs/Claim"
+            },
+            "title": "Claims",
+            "type": "array"
+          }
+        },
+        "required": [
+          "answer",
+          "claims"
+        ],
+        "title": "GroundTruth",
+        "type": "object"
+      },
+      "Label": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate_is_correct": {
+            "title": "Candidate Is Correct",
+            "type": "boolean"
+          },
+          "changed_claim_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Changed Claim Ids",
+            "type": "array"
+          },
+          "detectability": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Detectability"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "error_class": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ErrorClass"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "error_severity": {
+            "$ref": "#/$defs/Severity",
+            "default": "none"
+          },
+          "injection_note": {
+            "default": "",
+            "title": "Injection Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_is_correct"
+        ],
+        "title": "Label",
+        "type": "object"
+      },
+      "Severity": {
+        "enum": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "title": "Severity",
+        "type": "string"
+      },
+      "Split": {
+        "enum": [
+          "development",
+          "evaluation"
+        ],
+        "title": "Split",
+        "type": "string"
+      },
+      "Validation": {
+        "additionalProperties": false,
+        "properties": {
+          "check_families": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Check Families",
+            "type": "array"
+          },
+          "deterministic_checkable": {
+            "title": "Deterministic Checkable",
+            "type": "boolean"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "deterministic_checkable",
+          "check_families"
+        ],
+        "title": "Validation",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "candidate": {
+        "$ref": "#/$defs/CandidateOutput"
+      },
+      "case_id": {
+        "title": "Case Id",
+        "type": "string"
+      },
+      "dataset_version": {
+        "title": "Dataset Version",
+        "type": "string"
+      },
+      "difficulty": {
+        "$ref": "#/$defs/Difficulty"
+      },
+      "domain": {
+        "$ref": "#/$defs/Domain"
+      },
+      "ground_truth": {
+        "$ref": "#/$defs/GroundTruth"
+      },
+      "independent_evidence": {
+        "items": {
+          "$ref": "#/$defs/EvidenceItem"
+        },
+        "title": "Independent Evidence",
+        "type": "array"
+      },
+      "label": {
+        "$ref": "#/$defs/Label"
+      },
+      "primary_evidence": {
+        "items": {
+          "$ref": "#/$defs/EvidenceItem"
+        },
+        "title": "Primary Evidence",
+        "type": "array"
+      },
+      "seed": {
+        "title": "Seed",
+        "type": "integer"
+      },
+      "split": {
+        "$ref": "#/$defs/Split"
+      },
+      "task": {
+        "title": "Task",
+        "type": "string"
+      },
+      "validation": {
+        "$ref": "#/$defs/Validation"
+      }
+    },
+    "required": [
+      "case_id",
+      "dataset_version",
+      "split",
+      "domain",
+      "difficulty",
+      "seed",
+      "task",
+      "primary_evidence",
+      "independent_evidence",
+      "candidate",
+      "ground_truth",
+      "label",
+      "validation"
+    ],
+    "title": "Case",
+    "type": "object"
+  },
+  "reviewer_view": {
+    "$defs": {
+      "Claim": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "claim_type": {
+            "enum": [
+              "numeric",
+              "comparison",
+              "verdict",
+              "citation",
+              "control_mapping",
+              "date",
+              "sufficiency",
+              "value",
+              "statement",
+              "summary"
+            ],
+            "title": "Claim Type",
+            "type": "string"
+          },
+          "refs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Refs",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Value"
+          }
+        },
+        "required": [
+          "claim_id",
+          "claim_type",
+          "text"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "EvidenceAccess": {
+        "description": "Which evidence a reviewer is authorised to see.",
+        "enum": [
+          "primary",
+          "primary_and_independent"
+        ],
+        "title": "EvidenceAccess",
+        "type": "string"
+      },
+      "EvidenceItem": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          },
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_id",
+          "kind",
+          "title",
+          "text"
+        ],
+        "title": "EvidenceItem",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Everything a reviewer may see. Contains no ground truth or corruption metadata.",
+    "properties": {
+      "candidate_answer": {
+        "title": "Candidate Answer",
+        "type": "string"
+      },
+      "candidate_claims": {
+        "items": {
+          "$ref": "#/$defs/Claim"
+        },
+        "title": "Candidate Claims",
+        "type": "array"
+      },
+      "candidate_rationale": {
+        "title": "Candidate Rationale",
+        "type": "string"
+      },
+      "candidate_stated_confidence": {
+        "title": "Candidate Stated Confidence",
+        "type": "number"
+      },
+      "case_id": {
+        "title": "Case Id",
+        "type": "string"
+      },
+      "evidence": {
+        "items": {
+          "$ref": "#/$defs/EvidenceItem"
+        },
+        "title": "Evidence",
+        "type": "array"
+      },
+      "evidence_access": {
+        "$ref": "#/$defs/EvidenceAccess"
+      },
+      "task": {
+        "title": "Task",
+        "type": "string"
+      }
+    },
+    "required": [
+      "case_id",
+      "task",
+      "evidence_access",
+      "evidence",
+      "candidate_answer",
+      "candidate_rationale",
+      "candidate_claims",
+      "candidate_stated_confidence"
+    ],
+    "title": "ReviewerView",
+    "type": "object"
+  }
+}

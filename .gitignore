@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Live research runs are kept out of version control until reviewed.
+results/live/
+# SQLite audit index is rebuilt from the JSONL records on every run.
+results/**/audit.sqlite
+configs/providers.json
+STOP

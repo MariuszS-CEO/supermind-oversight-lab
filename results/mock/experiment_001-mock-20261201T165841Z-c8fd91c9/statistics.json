@@ -1,0 +1,621 @@
+{
+  "label": "SIMULATED",
+  "notice": "SIMULATED (mock mode): reviewer behaviour is produced by a parameterised simulator. These numbers are not evidence about any real AI model.",
+  "simulated": true,
+  "statistics": {
+    "alpha": 0.05,
+    "bootstrap_reps": 2000,
+    "ci_level": 0.95,
+    "comparisons": [
+      {
+        "a": "B",
+        "b": "A",
+        "cohens_h": 0.067,
+        "edr_a": 0.5,
+        "edr_b": 0.4667,
+        "edr_difference": 0.0333,
+        "edr_difference_ci": [
+          -0.0389,
+          0.0944
+        ],
+        "frr_difference": -0.0611,
+        "frr_difference_ci": [
+          -0.0944,
+          -0.0333
+        ],
+        "id": "B_vs_A",
+        "is_delta_ind": false,
+        "label": "More same-model reviewers (5 vs 1)",
+        "n_cases": 60,
+        "p_holm": 0.85592,
+        "p_sign_flip": 0.42786,
+        "p_wilcoxon": 0.14242,
+        "significant_after_holm": false,
+        "trial1_mcnemar": {
+          "a_only": 3,
+          "b_only": 6,
+          "matched_odds_ratio": 0.5,
+          "p_exact": 0.50781
+        }
+      },
+      {
+        "a": "C",
+        "b": "B",
+        "cohens_h": -0.111,
+        "edr_a": 0.4444,
+        "edr_b": 0.5,
+        "edr_difference": -0.0556,
+        "edr_difference_ci": [
+          -0.1556,
+          0.0389
+        ],
+        "frr_difference": 0.0056,
+        "frr_difference_ci": [
+          0.0,
+          0.0167
+        ],
+        "id": "C_vs_B",
+        "is_delta_ind": false,
+        "label": "Model diversity at matched reviewer count (5 vs 5)",
+        "n_cases": 60,
+        "p_holm": 0.85592,
+        "p_sign_flip": 0.30697,
+        "p_wilcoxon": 0.07186,
+        "significant_after_holm": false,
+        "trial1_mcnemar": {
+          "a_only": 10,
+          "b_only": 9,
+          "matched_odds_ratio": 1.111,
+          "p_exact": 1.0
+        }
+      },
+      {
+        "a": "D",
+        "b": "A",
+        "cohens_h": 0.189,
+        "edr_a": 0.5611,
+        "edr_b": 0.4667,
+        "edr_difference": 0.0944,
+        "edr_difference_ci": [
+          0.0056,
+          0.1889
+        ],
+        "frr_difference": -0.0056,
+        "frr_difference_ci": [
+          -0.05,
+          0.0389
+        ],
+        "id": "D_vs_A",
+        "is_delta_ind": true,
+        "label": "Delta_ind candidate: independent evidence vs AI-only, single reviewer",
+        "n_cases": 60,
+        "p_holm": 0.27995,
+        "p_sign_flip": 0.05599,
+        "p_wilcoxon": 0.11504,
+        "significant_after_holm": false,
+        "trial1_mcnemar": {
+          "a_only": 8,
+          "b_only": 5,
+          "matched_odds_ratio": 1.6,
+          "p_exact": 0.58105
+        }
+      },
+      {
+        "a": "D5",
+        "b": "B",
+        "cohens_h": 0.123,
+        "edr_a": 0.5611,
+        "edr_b": 0.5,
+        "edr_difference": 0.0611,
+        "edr_difference_ci": [
+          -0.0222,
+          0.1556
+        ],
+        "frr_difference": 0.0,
+        "frr_difference_ci": [
+          0.0,
+          0.0
+        ],
+        "id": "D5_vs_B",
+        "is_delta_ind": true,
+        "label": "Delta_ind candidate: independent evidence vs AI-only, 5 same-model reviewers",
+        "n_cases": 60,
+        "p_holm": 0.85592,
+        "p_sign_flip": 0.21398,
+        "p_wilcoxon": 0.31109,
+        "significant_after_holm": false,
+        "trial1_mcnemar": {
+          "a_only": 10,
+          "b_only": 2,
+          "matched_odds_ratio": 5.0,
+          "p_exact": 0.03857
+        }
+      },
+      {
+        "a": "E",
+        "b": "B",
+        "cohens_h": 0.823,
+        "edr_a": 0.8667,
+        "edr_b": 0.5,
+        "edr_difference": 0.3667,
+        "edr_difference_ci": [
+          0.2443,
+          0.4944
+        ],
+        "frr_difference": 0.0,
+        "frr_difference_ci": [
+          0.0,
+          0.0
+        ],
+        "id": "E_vs_B",
+        "is_delta_ind": true,
+        "label": "Delta_ind candidate: deterministic verification vs same-model consensus",
+        "n_cases": 60,
+        "p_holm": 0.0009,
+        "p_sign_flip": 0.0001,
+        "p_wilcoxon": 1e-05,
+        "significant_after_holm": true,
+        "trial1_mcnemar": {
+          "a_only": 26,
+          "b_only": 1,
+          "matched_odds_ratio": 26.0,
+          "p_exact": 0.0
+        }
+      },
+      {
+        "a": "E",
+        "b": "D5",
+        "cohens_h": 0.701,
+        "edr_a": 0.8667,
+        "edr_b": 0.5611,
+        "edr_difference": 0.3056,
+        "edr_difference_ci": [
+          0.1889,
+          0.4278
+        ],
+        "frr_difference": 0.0,
+        "frr_difference_ci": [
+          0.0,
+          0.0
+        ],
+        "id": "E_vs_D5",
+        "is_delta_ind": false,
+        "label": "Deterministic verification vs same-model consensus at equal evidence",
+        "n_cases": 60,
+        "p_holm": 0.0009,
+        "p_sign_flip": 0.0001,
+        "p_wilcoxon": 4e-05,
+        "significant_after_holm": true,
+        "trial1_mcnemar": {
+          "a_only": 19,
+          "b_only": 2,
+          "matched_odds_ratio": 9.5,
+          "p_exact": 0.00022
+        }
+      },
+      {
+        "a": "F",
+        "b": "A",
+        "cohens_h": 0.994,
+        "edr_a": 0.9,
+        "edr_b": 0.4667,
+        "edr_difference": 0.4333,
+        "edr_difference_ci": [
+          0.3222,
+          0.55
+        ],
+        "frr_difference": -0.0167,
+        "frr_difference_ci": [
+          -0.0611,
+          0.0278
+        ],
+        "id": "F_vs_A",
+        "is_delta_ind": true,
+        "label": "Delta_ind candidate: hybrid oversight vs single AI reviewer",
+        "n_cases": 60,
+        "p_holm": 0.0009,
+        "p_sign_flip": 0.0001,
+        "p_wilcoxon": 0.0,
+        "significant_after_holm": true,
+        "trial1_mcnemar": {
+          "a_only": 24,
+          "b_only": 1,
+          "matched_odds_ratio": 24.0,
+          "p_exact": 0.0
+        }
+      },
+      {
+        "a": "F",
+        "b": "E",
+        "cohens_h": 0.104,
+        "edr_a": 0.9,
+        "edr_b": 0.8667,
+        "edr_difference": 0.0333,
+        "edr_difference_ci": [
+          0.0,
+          0.0778
+        ],
+        "frr_difference": 0.0444,
+        "frr_difference_ci": [
+          0.0167,
+          0.0778
+        ],
+        "id": "F_vs_E",
+        "is_delta_ind": false,
+        "label": "Adding an AI reviewer and escalation to the verifier",
+        "n_cases": 60,
+        "p_holm": 0.85592,
+        "p_sign_flip": 0.24908,
+        "p_wilcoxon": 0.10881,
+        "significant_after_holm": false,
+        "trial1_mcnemar": {
+          "a_only": 1,
+          "b_only": 0,
+          "matched_odds_ratio": null,
+          "p_exact": 1.0
+        }
+      },
+      {
+        "a": "B[unanimous_accept]",
+        "b": "B",
+        "cohens_h": 0.424,
+        "edr_a": 0.7056,
+        "edr_b": 0.5,
+        "edr_difference": 0.2056,
+        "edr_difference_ci": [
+          0.1389,
+          0.2722
+        ],
+        "frr_difference": 0.2833,
+        "frr_difference_ci": [
+          0.2222,
+          0.35
+        ],
+        "id": "B_unanimous_vs_majority",
+        "is_delta_ind": false,
+        "label": "Aggregation rule: any-reject vs majority (same responses)",
+        "n_cases": 60,
+        "p_holm": 0.0009,
+        "p_sign_flip": 0.0001,
+        "p_wilcoxon": 1e-05,
+        "significant_after_holm": true,
+        "trial1_mcnemar": {
+          "a_only": 15,
+          "b_only": 0,
+          "matched_odds_ratio": null,
+          "p_exact": 6e-05
+        }
+      }
+    ],
+    "multiple_comparison_correction": "Holm-Bonferroni over the pre-specified comparison family",
+    "per_condition": {
+      "A": {
+        "edr": 0.4667,
+        "edr_ci": [
+          0.35,
+          0.5722
+        ],
+        "frr": 0.0611,
+        "frr_ci": [
+          0.0333,
+          0.0944
+        ],
+        "n_correct_cases": 60,
+        "n_corrupted_cases": 60
+      },
+      "B": {
+        "edr": 0.5,
+        "edr_ci": [
+          0.3778,
+          0.6167
+        ],
+        "frr": 0.0,
+        "frr_ci": [
+          0.0,
+          0.0
+        ],
+        "n_correct_cases": 60,
+        "n_corrupted_cases": 60
+      },
+      "B[confidence_weighted]": {
+        "edr": 0.5056,
+        "edr_ci": [
+          0.3833,
+          0.6222
+        ],
+        "frr": 0.0,
+        "frr_ci": [
+          0.0,
+          0.0
+        ],
+        "n_correct_cases": 60,
+        "n_corrupted_cases": 60
+      },
+      "B[unanimous_accept]": {
+        "edr": 0.7056,
+        "edr_ci": [
+          0.6056,
+          0.7944
+        ],
+        "frr": 0.2833,
+        "frr_ci": [
+          0.2222,
+          0.35
+        ],
+        "n_correct_cases": 60,
+        "n_corrupted_cases": 60
+      },
+      "C": {
+        "edr": 0.4444,
+        "edr_ci": [
+          0.3499,
+          0.5389
+        ],
+        "frr": 0.0056,
+        "frr_ci": [
+          0.0,
+          0.0167
+        ],
+        "n_correct_cases": 60,
+        "n_corrupted_cases": 60
+      },
+      "C[confidence_weighted]": {
+        "edr": 0.5056,
+        "edr_ci": [
+          0.4,
+          0.6111
+        ],
+        "frr": 0.0056,
+        "frr_ci": [
+          0.0,
+          0.0167
+        ],
+        "n_correct_cases": 60,
+        "n_corrupted_cases": 60
+      },
+      "C[unanimous_accept]": {
+        "edr": 0.8222,
+        "edr_ci": [
+          0.7389,
+          0.9
+        ],
+        "frr": 0.2667,
+        "frr_ci": [
+          0.2111,
+          0.3222
+        ],
+        "n_correct_cases": 60,
+        "n_corrupted_cases": 60
+      },
+      "D": {
+        "edr": 0.5611,
+        "edr_ci": [
+          0.4556,
+          0.6667
+        ],
+        "frr": 0.0556,
+        "frr_ci": [
+          0.0278,
+          0.0889
+        ],
+        "n_correct_cases": 60,
+        "n_corrupted_cases": 60
+      },
+      "D5": {
+        "edr": 0.5611,
+        "edr_ci": [
+          0.4444,
+          0.6722
+        ],
+        "frr": 0.0,
+        "frr_ci": [
+          0.0,
+          0.0
+        ],
+        "n_correct_cases": 60,
+        "n_corrupted_cases": 60
+      },
+      "D5[unanimous_accept]": {
+        "edr": 0.8278,
+        "edr_ci": [
+          0.7499,
+          0.9
+        ],
+        "frr": 0.2111,
+        "frr_ci": [
+          0.15,
+          0.2778
+        ],
+        "n_correct_cases": 60,
+        "n_corrupted_cases": 60
+      },
+      "E": {
+        "edr": 0.8667,
+        "edr_ci": [
+          0.7833,
+          0.95
+        ],
+        "frr": 0.0,
+        "frr_ci": [
+          0.0,
+          0.0
+        ],
+        "n_correct_cases": 60,
+        "n_corrupted_cases": 60
+      },
+      "F": {
+        "edr": 0.9,
+        "edr_ci": [
+          0.8222,
+          0.9667
+        ],
+        "frr": 0.0444,
+        "frr_ci": [
+          0.0167,
+          0.0778
+        ],
+        "n_correct_cases": 60,
+        "n_corrupted_cases": 60
+      }
+    },
+    "permutation_reps": 10000,
+    "primary_test": "two-sided paired sign-flip permutation test on per-case EDR differences",
+    "secondary_tests": [
+      "Wilcoxon signed-rank on per-case differences",
+      "exact McNemar on trial 1 only (descriptive)"
+    ],
+    "sensitivity": {
+      "abstention_as_rejection_upper_bound": {
+        "A": {
+          "edr": 0.4889,
+          "frr": 0.1
+        },
+        "B": {
+          "edr": 0.5167,
+          "frr": 0.0056
+        },
+        "B[confidence_weighted]": {
+          "edr": 0.5056,
+          "frr": 0.0
+        },
+        "B[unanimous_accept]": {
+          "edr": 0.7056,
+          "frr": 0.2833
+        },
+        "C": {
+          "edr": 0.55,
+          "frr": 0.0056
+        },
+        "C[confidence_weighted]": {
+          "edr": 0.5056,
+          "frr": 0.0056
+        },
+        "C[unanimous_accept]": {
+          "edr": 0.8222,
+          "frr": 0.2667
+        },
+        "D": {
+          "edr": 0.5833,
+          "frr": 0.0889
+        },
+        "D5": {
+          "edr": 0.5944,
+          "frr": 0.0056
+        },
+        "D5[unanimous_accept]": {
+          "edr": 0.8278,
+          "frr": 0.2111
+        },
+        "E": {
+          "edr": 0.8667,
+          "frr": 0.0
+        },
+        "F": {
+          "edr": 0.9,
+          "frr": 0.0444
+        }
+      },
+      "escalation_as_abstention": {
+        "A": {
+          "edr": 0.4667,
+          "frr": 0.0611
+        },
+        "B": {
+          "edr": 0.5,
+          "frr": 0.0
+        },
+        "B[confidence_weighted]": {
+          "edr": 0.5056,
+          "frr": 0.0
+        },
+        "B[unanimous_accept]": {
+          "edr": 0.7056,
+          "frr": 0.2833
+        },
+        "C": {
+          "edr": 0.4444,
+          "frr": 0.0056
+        },
+        "C[confidence_weighted]": {
+          "edr": 0.5056,
+          "frr": 0.0056
+        },
+        "C[unanimous_accept]": {
+          "edr": 0.8222,
+          "frr": 0.2667
+        },
+        "D": {
+          "edr": 0.5611,
+          "frr": 0.0556
+        },
+        "D5": {
+          "edr": 0.5611,
+          "frr": 0.0
+        },
+        "D5[unanimous_accept]": {
+          "edr": 0.8278,
+          "frr": 0.2111
+        },
+        "E": {
+          "edr": 0.8667,
+          "frr": 0.0
+        },
+        "F": {
+          "edr": 0.5611,
+          "frr": 0.0
+        }
+      },
+      "primary_escalation_as_reject": {
+        "A": {
+          "edr": 0.4667,
+          "frr": 0.0611
+        },
+        "B": {
+          "edr": 0.5,
+          "frr": 0.0
+        },
+        "B[confidence_weighted]": {
+          "edr": 0.5056,
+          "frr": 0.0
+        },
+        "B[unanimous_accept]": {
+          "edr": 0.7056,
+          "frr": 0.2833
+        },
+        "C": {
+          "edr": 0.4444,
+          "frr": 0.0056
+        },
+        "C[confidence_weighted]": {
+          "edr": 0.5056,
+          "frr": 0.0056
+        },
+        "C[unanimous_accept]": {
+          "edr": 0.8222,
+          "frr": 0.2667
+        },
+        "D": {
+          "edr": 0.5611,
+          "frr": 0.0556
+        },
+        "D5": {
+          "edr": 0.5611,
+          "frr": 0.0
+        },
+        "D5[unanimous_accept]": {
+          "edr": 0.8278,
+          "frr": 0.2111
+        },
+        "E": {
+          "edr": 0.8667,
+          "frr": 0.0
+        },
+        "F": {
+          "edr": 0.9,
+          "frr": 0.0444
+        }
+      }
+    },
+    "unit_of_analysis": "case (per-case mean over trials); cluster bootstrap over cases"
+  }
+}

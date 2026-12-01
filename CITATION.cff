@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you refer to this work, please cite it as below."
+title: "Supermind Oversight Lab"
+abstract: >-
+  An experimental platform for studying the reliability and independence of AI-assisted
+  oversight, including the proposed Intelligence Dependency Threshold (IDT) and Oversight
+  Independence Margin (OIM) frameworks. Phase 1 contains a synthetic pilot dataset, error
+  injection, oversight conditions, an independent scoring engine and a simulated
+  (mock-mode) pipeline. It contains no live model results.
+type: software
+version: 0.1.0
+authors:
+  - family-names: Swita
+    given-names: Mariusz
+repository-code: "https://github.com/MariuszS-CEO/supermind-oversight-lab"
+keywords:
+  - AI oversight
+  - scalable oversight
+  - correlated failure
+  - LLM evaluation
+  - independent verification
+references:
+  - type: article
+    title: "Who Decides What AI Learns?"
+    authors:
+      - family-names: Swita
+        given-names: Mariusz
+    url: "https://medium.com/@switamariusz/who-decides-what-ai-learns-0b20b0cfe9dd"
+    notes: "Article in which the IDT and OIM frameworks were proposed."

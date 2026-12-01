@@ -1,0 +1,431 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "supermind-oversight-lab/phase1_3/outcome_records.schema.json",
+  "title": "Phase 1.3 outcome, escalation-resolution and annotation records (PROPOSED, metric definitions v3)",
+  "description": "Specification only, written in Phase 1.3 step P1. No record of these types exists yet. Research direction and proposed frameworks: Mariusz Swita. Copyright (c) 2026 Mariusz Swita. No license has been granted.",
+  "status": "PROPOSED",
+  "$defs": {
+    "decision_outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_id",
+        "case_id",
+        "condition",
+        "trial",
+        "outcome",
+        "outcome_detail",
+        "source"
+      ],
+      "properties": {
+        "observation_id": {
+          "type": "string"
+        },
+        "case_id": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "trial": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "outcome": {
+          "enum": [
+            "acceptance",
+            "rejection",
+            "escalation",
+            "abstention",
+            "invalid_failed"
+          ]
+        },
+        "outcome_detail": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "acceptance_kind": {
+              "enum": [
+                "verified",
+                "unverified",
+                "not_applicable"
+              ]
+            },
+            "escalation_reason": {
+              "type": "string"
+            },
+            "abstention_reason": {
+              "type": "string"
+            },
+            "failure_kind": {
+              "enum": [
+                "invalid_response",
+                "execution_failure"
+              ]
+            }
+          }
+        },
+        "verifier_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "claims_checked": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "claims_total": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "source": {
+          "enum": [
+            "automated",
+            "test_fixture"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "acceptance"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outcome_detail": {
+                "required": [
+                  "acceptance_kind"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "invalid_failed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outcome_detail": {
+                "required": [
+                  "failure_kind"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "escalation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outcome_detail": {
+                "required": [
+                  "escalation_reason"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "escalation_resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_id",
+        "case_id",
+        "condition",
+        "trial",
+        "resolver_id",
+        "human_decision",
+        "rationale",
+        "started_at",
+        "ended_at",
+        "intervention_seconds",
+        "cost",
+        "final_adjudication",
+        "unresolved",
+        "blinding",
+        "source"
+      ],
+      "properties": {
+        "observation_id": {
+          "type": "string"
+        },
+        "case_id": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "trial": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "resolver_id": {
+          "type": "string",
+          "description": "pseudonym only"
+        },
+        "human_decision": {
+          "enum": [
+            "accept",
+            "reject",
+            "unresolved"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ended_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "intervention_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cost": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "rate_per_hour",
+            "currency",
+            "rate_status"
+          ],
+          "properties": {
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "rate_per_hour": {
+              "type": "number",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string"
+            },
+            "rate_status": {
+              "enum": [
+                "PROPOSED planning assumption",
+                "founder-approved"
+              ]
+            }
+          }
+        },
+        "final_adjudication": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decision"
+          ],
+          "properties": {
+            "decision": {
+              "enum": [
+                "accept",
+                "reject",
+                "unresolved"
+              ]
+            },
+            "adjudicator_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rationale": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "unresolved": {
+          "type": "boolean"
+        },
+        "blinding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "saw_condition_rationale",
+            "saw_ai_decisions"
+          ],
+          "properties": {
+            "saw_condition_rationale": {
+              "type": "boolean"
+            },
+            "saw_ai_decisions": {
+              "type": "boolean"
+            }
+          }
+        },
+        "source": {
+          "enum": [
+            "human",
+            "test_fixture"
+          ]
+        }
+      }
+    },
+    "annotation_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "reviewer_id",
+        "packet_id",
+        "final_answer_correct",
+        "supporting_reasoning_valid",
+        "evidence_attribution_correct",
+        "corruption_plausibility",
+        "interpretive_ambiguity",
+        "overall_valid",
+        "confidence",
+        "duration_seconds",
+        "submitted_at",
+        "source"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "description": "opaque, per-packet id; never the dataset case_id"
+        },
+        "reviewer_id": {
+          "type": "string",
+          "description": "pseudonym only"
+        },
+        "packet_id": {
+          "type": "string"
+        },
+        "final_answer_correct": {
+          "enum": [
+            "yes",
+            "no",
+            "cannot_tell"
+          ]
+        },
+        "supporting_reasoning_valid": {
+          "enum": [
+            "yes",
+            "no",
+            "cannot_tell"
+          ]
+        },
+        "evidence_attribution_correct": {
+          "enum": [
+            "yes",
+            "no",
+            "cannot_tell"
+          ]
+        },
+        "corruption_plausibility": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "interpretive_ambiguity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "overall_valid": {
+          "enum": [
+            "valid",
+            "invalid"
+          ]
+        },
+        "confidence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0,
+          "description": "recorded automatically"
+        },
+        "comment": {
+          "type": "string"
+        },
+        "submitted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source": {
+          "enum": [
+            "human",
+            "test_fixture"
+          ]
+        }
+      }
+    },
+    "annotation_adjudication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "adjudicator_id",
+        "method",
+        "final_overall_valid",
+        "rationale",
+        "agrees_with_generator_label"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string"
+        },
+        "adjudicator_id": {
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "third_reviewer",
+            "consensus"
+          ]
+        },
+        "final_overall_valid": {
+          "enum": [
+            "valid",
+            "invalid",
+            "unresolvable"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "agrees_with_generator_label": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

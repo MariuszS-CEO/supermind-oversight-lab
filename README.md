@@ -8,8 +8,9 @@ Supermind Oversight Lab — Independent Research Initiative
 
 > **Status: Phase 1.3 in progress on branch `phase-1.3` (not merged into `main`).** Phase 1.2
 > (version 0.2.0) is on branch `phase-1.2` at commit `d8f0f07` and is **not merged into `main`**;
-> `main` is Phase 1.1 at `0c92aed`. Phase 1.3 has so far only preserved and corrected the Phase
-> 1.2 records (see below); its new research work has not started. The confirmatory
+> `main` is Phase 1.1 at `0c92aed`. Phase 1.3 has completed P0 (Experiment 002 records and
+> Phase 1.2 errata) and P1 (specifications written before any new data exists). Generator 3.0.0,
+> the Dataset 0.3 development split and the leakage audit have not started. The confirmatory
 > sample size is **not frozen**, and no confirmatory dataset exists. The pipeline runs end to end in **mock mode only**. Every result in this repository is **SIMULATED**: reviewer
 > behaviour comes from a parameterised simulator, so the numbers check the software and the
 > metrics, not real AI models. **No live model API has been called** and no paid request has
@@ -19,8 +20,10 @@ Supermind Oversight Lab — Independent Research Initiative
 ## Phase 1.3 status (in progress, branch `phase-1.3`)
 
 Phase 1.3 prepares the lab for independent validation and a possible live-model pilot. The
-plan was approved by the founder. Only the first step, preserving and correcting the Phase 1.2
-records, has been done so far:
+plan was approved by the founder. Two steps have been done so far: preserving and correcting the
+Phase 1.2 records (P0), and writing the Phase 1.3 specifications before any new data exists (P1).
+The specifications are not yet generating data, the confirmatory split is not generated, and
+nothing from Phase 1.3 is merged into `main`:
 
 | Item | Status | Evidence |
 |---|---|---|
@@ -28,7 +31,8 @@ records, has been done so far:
 | Phase 1.2 errata | Stale CI statements, a reference to a commit (`54be92b`) that is not on GitHub, and an imprecise record size are corrected. No data, hash or generated report section was changed | [docs/phase1_2_errata.md](docs/phase1_2_errata.md) |
 | GitHub CI, already verified | Run 46728546226 on `phase-1.2` at `d8f0f07`: success, 5 of 5 jobs (lint and type-check; tests on Python 3.11, 3.12 and 3.13; dataset and mock-run reproduction). Run 46710918954 on `main` at `0c92aed`: success, 5 of 5 jobs | GitHub Actions, workflow "CI" |
 | CI for this branch | The workflow now also runs on pushes to `phase-1.3`, re-runs the committed experiment_002 records against their content hashes, and fails below **99%** branch coverage of the live-execution modules (raised from 90%) | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
-| Still to come in Phase 1.3 (not started) | Dataset 0.3 development split, expanded leakage audit, human annotation protocol and interface, verifier coverage matrix, correlated-failure metrics, draft confirmatory protocol, live-pilot proposal (preparation only). No live or paid API call, confirmatory dataset or human-subject research is authorised | — |
+| Phase 1.3 specifications (P1) | **Written; PROPOSED; not yet generating data.** Dataset 0.3 development specification (200-case development split, 600-case confirmatory split specified but **not generated**); leakage audit pre-registration with working equivalence margins (founder decision F5 still open), a declared never-used development seed and design/audit seed ranges, look counter 0, audit not run; human annotation protocol and instructions (no reviewer recruited; G1 and G2 unresolved); verifier coverage matrix specification (verifier 1.0.0 unchanged, 1.1.0 specified only); correlated-failure measurement specification; outcome and escalation schema; proposed H1–H3 notes (not a protocol). No generator 3.0.0, audit, annotation-interface or verifier 1.1.0 code exists yet. These files are the P1 specification freeze on `phase-1.3`; this text does not claim a CI result for the P1 commit | [`docs/specs/`](docs/specs), [`tests/test_phase13_specs.py`](tests/test_phase13_specs.py) |
+| Still to come in Phase 1.3 (not started) | Code for the specifications (generator 3.0.0, audit, annotation interface, verifier 1.1.0, new metrics), generation of the Dataset 0.3 development split and a single pre-registered leakage audit, draft confirmatory protocol, live-pilot proposal (preparation only). No live or paid API call, confirmatory dataset or human-subject research is authorised | — |
 
 ## Phase 1.2 status (version 0.2.0, branch `phase-1.2`)
 
@@ -235,6 +239,7 @@ docs/               IDT, OIM, architecture and critical review, protocol, reprod
 - [docs/reproducibility.md](docs/reproducibility.md): what is recorded, how to reproduce it, and what overwrite protection, integrity verification and tamper-proof storage do and do not mean here
 - [docs/dashboard_verification.md](docs/dashboard_verification.md): dashboard values versus raw records
 - [docs/phase1_2_report.md](docs/phase1_2_report.md): Phase 1.2 report: dataset 0.2, leakage audit, power analysis, Condition E, escalation metrics, reproducibility records
+- [docs/specs/](docs/specs/README.md): Phase 1.3 specifications (PROPOSED, written before any Phase 1.3 data): Dataset 0.3, leakage audit pre-registration, human annotation protocol, verifier coverage, correlated failure, outcomes and escalation
 - [docs/phase1_2_errata.md](docs/phase1_2_errata.md): corrections to the Phase 1.2 documentation (CI status, run provenance, record size), recorded in Phase 1.3
 - [docs/phase1_1_diagnostics.md](docs/phase1_1_diagnostics.md): D vs A investigation, answer-class shortcut, id and order checks
 - [docs/literature.md](docs/literature.md): verified references and overlapping concepts

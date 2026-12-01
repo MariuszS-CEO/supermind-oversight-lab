@@ -32,6 +32,8 @@
 | `schemas.py` | Pydantic models; the `Case` / `ReviewerView` boundary |
 | `dataset_generator.py` | Fictional scenarios, quotas, splits, I/O, manifest, leakage audit |
 | `error_injection.py` | Shared renderers, 12 corruption operators, ground-truth validation |
+| `dataset_v2.py` | Dataset 0.2 generator (Phase 1.2): balanced answer classes, three corruption families, matched pairs |
+| `label_audit.py` | Answer-class purity, independent evidence-only judge, label-blind surface classifiers, pooled probe |
 | `independent_verifier.py` | Condition E rules; operates on `ReviewerView` only; does not import the generator |
 | `reviewers.py` | Prompt (`reviewer-v1`), response contract and parser, bounded retries |
 | `providers/base.py` | Provider protocol; the core depends only on this |

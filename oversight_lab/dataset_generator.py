@@ -38,6 +38,7 @@ from .schemas import (
     ReviewerView,
     Split,
     Validation,
+    parse_case,
 )
 
 GENERATOR_VERSION = "1.0.0"
@@ -1015,8 +1016,9 @@ def sha256_file(path: Path) -> str:
 
 
 def load_cases(path: Path) -> list[Case]:
+    """Load a split file. 0.1.x lines parse as :class:`Case`, 0.2.x lines as :class:`CaseV2`."""
     with path.open(encoding="utf-8") as fh:
-        return [Case.model_validate_json(line) for line in fh if line.strip()]
+        return [parse_case(line) for line in fh if line.strip()]
 
 
 def surface_leakage_audit(cases: list[Case], seed: int = 0) -> dict[str, Any]:

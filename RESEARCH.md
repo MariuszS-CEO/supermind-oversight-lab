@@ -101,14 +101,16 @@ points that most affect how results should be read:
    A shared misconception could make all three agree. Hand-computed fixtures in the tests
    reduce, but do not remove, this risk.
 8. **Escalation is not detection.** Condition F escalates disagreements to a human who does
-   not exist in Phase 1. Escalations are scored as rejections in the primary analysis and as
-   abstentions in a sensitivity analysis; the escalation rate is reported as a cost.
+   not exist in Phase 1. In experiment_001 (metric definitions v1) escalations are scored as
+   rejections in the primary analysis and as abstentions in a sensitivity analysis. From Phase
+   1.2 (metric definitions v2) escalation is a separate outcome and never counts as detection.
 
 ## Phased plan
 
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Automated oversight benchmark: dataset, error injection, conditions A-F, scoring, metrics, statistics, mock pipeline, dashboard | **Implemented (mock only)**; Phase 1.1 (0.1.1) stabilised cross-version reproducibility, live-execution controls, integrity checks and the dashboard |
+| 1.2 | Dataset 0.2 without answer-class shortcuts, label-blind leakage audit, independent label validation, escalation separated from detection, power analysis, Condition E fairness analysis | **Implemented on branch `phase-1.2` (0.2.0), mock only; awaiting founder review, not merged.** See [docs/phase1_2_report.md](docs/phase1_2_report.md) |
 | 1b | Small, budget-capped live pilot on the development split to test prompts and parsing; no evaluation-split use | Not started; needs founder approval |
 | 2 | Cross-model oversight on the evaluation split; larger dataset sized by a power analysis; external review of the dataset | Not started |
 | 3 | Human verification and IDT: protocol, consent, privacy, ethics review before any data collection | Not started |
@@ -122,7 +124,9 @@ points that most affect how results should be read:
 | Dataset regenerates identically from its seed | `oversight-lab generate-dataset --check`; `test_written_files_hash_identically`; CI | Passing |
 | Every corruption changes correctness; every correct case matches ground truth | `oversight-lab validate-dataset`; `test_every_corruption_changes_correctness` | Passing |
 | Reviewers never receive labels or ground truth | `tests/test_leakage.py`, `tests/test_integrity.py` (every condition and aggregation, label-flip counterfactual, provider request bodies) | Passing |
-| No answer class identifies the label | `test_no_answer_class_identifies_the_label` (strict expected failure) | **Failing (known)**: compliance and logic answer-class shortcut; needs a dataset revision |
+| No answer class identifies the label | `test_no_answer_class_identifies_the_label` (strict expected failure, 0.1.0); `test_no_answer_class_identifies_the_label_v2` (0.2) | 0.1.0: **failing (known, kept as the historical baseline)**. 0.2: passing |
+| Surface features do not predict correctness (Phase 1.2) | label-blind classifiers, dev-to-eval and pooled probe (`tests/test_integrity.py`, report section 5) | 0.2: no CI excludes 0.5 (a leak of about AUC 0.55 cannot be excluded). 0.1.0: answer class 0.669, vocabulary up to 0.85 |
+| Labels confirmed by an independent evidence-only judge (Phase 1.2) | `validate-dataset --independent`; `tests/test_dataset.py` | 0.2: 240/240; 0.1.0: 200/200 (same author as generator) |
 | Surface features do not predict correctness | cross-validated AUC in `datasets/MANIFEST.json` below 0.65 | Passing (0.557 overall; compliance 0.63 is the highest domain) |
 | Verifier accepts all correct cases and works only from views | `tests/test_verifier.py` | Passing |
 | Pipeline runs end to end and the mock run reproduces bit for bit | `oversight-lab reproduce`; `test_committed_mock_run_reproduces`; CI | Passing locally on CPython 3.11, 3.12 and 3.13 (Phase 1 failed on 3.11; fixed in 0.1.1) |
@@ -149,7 +153,13 @@ points that most affect how results should be read:
    mathematical basis, stated assumptions and sensitivity analysis first.
 5. **Dataset scale and external review.** Whether to fund a larger, externally reviewed
    dataset before any claims are made publicly.
-6. **Dataset revision for the answer-class shortcut.** Removing it needs a new generator and
-   error-taxonomy version (dataset 0.2), which changes every result. Not done in Phase 1.1.
+6. **Dataset revision for the answer-class shortcut.** Done in Phase 1.2 as dataset
+   `0.2.0-provisional` on branch `phase-1.2`; adopting it, and merging the branch into `main`,
+   needs founder review.
 7. **Public communication.** Simulated results should not be described in articles or posts
    as findings about AI models.
+8. **Phase 1.2 decisions** (details in [docs/phase1_2_report.md](docs/phase1_2_report.md),
+   section 12): confirmatory N and development share; the size of the confirmatory comparison
+   family; the proposed stratified Condition E comparison; enlarging the interpretive stratum;
+   human annotation of a label sample; a once-only confirmatory seed; whether full
+   experiment_002 records should be committed.

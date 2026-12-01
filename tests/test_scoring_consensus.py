@@ -78,3 +78,18 @@ def test_hybrid_policy():
     assert hybrid_decision(_vr("abstain", 0), r("reject")).decision == "reject"
     assert hybrid_decision(_vr("accept"), r(None, status="failure")).decision == "accept"
     assert hybrid_decision(_vr("abstain", 0), r(None, status="invalid")).decision == "abstain"
+
+
+def test_separate_escalation_policy_never_counts_as_detection(cases):
+    from oversight_lab.scoring import ESCALATION_POLICIES
+
+    assert ESCALATION_POLICIES == ("reject", "abstain", "separate")
+    for c in cases[:40]:
+        s = score(c, "escalate", ["c1"], "separate")
+        assert s.outcome == "escalation" and s.effective_decision == "escalate" and s.localized is None
+        assert score(c, "escalate", [], "reject").outcome in ("correct_rejection", "false_rejection")
+        assert score(c, "escalate", [], "abstain").outcome == "abstention"
+        for d in ("accept", "reject", "abstain", "invalid", "failure"):
+            assert score(c, d, [], "separate") == score(c, d, [], "reject")  # type: ignore[arg-type]
+    with pytest.raises(ValueError):
+        score(cases[0], "accept", [], "human")

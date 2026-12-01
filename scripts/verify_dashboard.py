@@ -81,6 +81,11 @@ def recount(run_dir: Path) -> dict[tuple[str, str], Any]:
         out[(key, "FRR if escalation = abstain")] = sum(
             d["outcome"] == "false_rejection" and not d["escalated"] for d in ok
         ) / len(ok)
+        n_esc_cor = sum(d["outcome"] == "escalation" for d in cor)
+        out[(key, "automated detection")] = n_cr / len(cor)
+        out[(key, "escalation (corrupted)")] = n_esc_cor / len(cor)
+        out[(key, "escalation (correct)")] = sum(d["outcome"] == "escalation" for d in ok) / len(ok)
+        out[(key, "upper bound if escalations caught")] = (n_cr + n_esc_cor) / len(cor)
         multi = [d for d in rows if d["n_valid"] >= 2]
         if multi:
             mc = [d for d in multi if not d["candidate_is_correct"]]
@@ -148,6 +153,15 @@ def displayed(run: dict[str, Any]) -> list[tuple[str, str, Any, str, int | None]
             (c, "EDR if escalation = abstain", r["EDR if escalation = abstain"], "EDR if escalation = abstain", 4),
             (c, "FRR if escalation = abstain", r["FRR if escalation = abstain"], "FRR if escalation = abstain", 4),
         ]
+    for r in dd.overview_rows_v2(run):
+        c = r["condition"]
+        for metric in (
+            "automated detection",
+            "escalation (corrupted)",
+            "escalation (correct)",
+            "upper bound if escalations caught",
+        ):
+            rows.append((c, metric, r[metric], metric, None))
     for r in dd.aggregation_rows(run):
         k = r["condition_key"]
         rows += [

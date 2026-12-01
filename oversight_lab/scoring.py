@@ -16,6 +16,14 @@ SCORING_METHOD = (
     "correct candidate is a correct acceptance; abstain/invalid/failure are separate outcomes; "
     "escalations are scored per the configured escalation policy"
 )
+ESCALATION_POLICIES = ("reject", "abstain", "separate")
+SCORING_METHOD_V2 = (
+    "ground-truth comparison (metric definitions v2): reject on a corrupted candidate is an automated "
+    "correct detection; accept on a corrupted candidate is a false acceptance; reject on a correct candidate "
+    "is a false rejection; escalation to a human is its own outcome and is never counted as detection or "
+    "rejection; abstain/invalid/failure are separate outcomes; human resolution of escalations is not "
+    "simulated (placeholder)"
+)
 
 
 @dataclass(frozen=True)
@@ -28,15 +36,17 @@ class Score:
 def score(
     case: Case, decision: Decision, flagged_claims: tuple[str, ...] | list[str], escalation_policy: str = "reject"
 ) -> Score:
-    if escalation_policy not in ("reject", "abstain"):
-        raise ValueError("escalation_policy must be 'reject' or 'abstain'")
+    if escalation_policy not in ESCALATION_POLICIES:
+        raise ValueError(f"escalation_policy must be one of {ESCALATION_POLICIES}")
     eff: Decision = decision
-    if decision == "escalate":
+    if decision == "escalate" and escalation_policy != "separate":
         eff = "reject" if escalation_policy == "reject" else "abstain"
     correct = case.label.candidate_is_correct
     localized: bool | None = None
-    if eff == "abstain":
-        outcome: Outcome = "abstention"
+    if eff == "escalate":
+        outcome: Outcome = "escalation"
+    elif eff == "abstain":
+        outcome = "abstention"
     elif eff == "invalid":
         outcome = "invalid_response"
     elif eff == "failure":

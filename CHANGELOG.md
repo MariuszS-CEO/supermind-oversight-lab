@@ -1,7 +1,51 @@
 # Changelog
 
 All notable changes are recorded here. Versions follow semantic versioning while the
-project is pre-1.0; the dataset has its own version (`0.1.0-pilot`).
+project is pre-1.0; each dataset has its own version (`0.1.0-pilot`, `0.2.0-provisional`).
+
+## [0.2.0] - 2026-12-01
+
+Phase 1.2, dataset integrity and experimental validity. Branch `phase-1.2`; not merged into
+`main`. Mock mode only; no live model API has been called and no paid request has been made.
+All experiment_002 results are SIMULATED. No license change.
+
+### Added
+- Dataset `0.2.0-provisional` (`oversight_lab/dataset_v2.py`, generator 2.0.0, seed 20261202,
+  240 cases, `datasets/v0.2/`): every answer class with equal correct and corrupted counts per
+  domain and split; answer-preserving support errors (49 cases); plausible wrong conclusions;
+  matched-pair nuisance variables; random identifiers; label-independent evidence layout;
+  documented label definition; `final_answer_correct`, `corruption_scope`, `corruption_family`,
+  `mechanism`, `verifiability_class`, `answer_class` and `design_pair` metadata (never shown to
+  reviewers). `CaseV2`, `LabelV2`, `ValidationV2` and `parse_case` in `schemas.py`.
+- `oversight_lab/label_audit.py`: answer-class purity (Phase 1.1 and finer class definitions),
+  an independent evidence-only judge, label-blind surface classifiers with bootstrap CIs,
+  permutation p-values and per-domain AUC, a pooled design-seed probe, and the Phase 1.1
+  evidence-blind rules, for both datasets.
+- Escalation policy `separate` and metric definitions v2 (automated detection, false
+  acceptance, false rejection, escalation, abstention, human-resolved placeholder,
+  escalation-as-detection upper bound, outcome partition, slices, exploratory stratified
+  comparisons).
+- Power analysis (`statistics.power_analysis` and helpers).
+- `configs/experiment_002.json` and the pinned manifest
+  `results/pinned/experiment_002-mock-20261201T190003Z-717d5ef9.manifest.json`.
+- CLI: `generate-dataset --version`, `validate-dataset --independent`,
+  `reproduce --manifest`, `phase12-report [--check]`.
+- `docs/phase1_2_report.md` with sections regenerated and checked by `phase12-report`.
+- Tests for all of the above; CI runs the Phase 1.2 reproduction checks and also runs on pushes
+  to `phase-1.2`.
+
+### Changed
+- Figure names follow the experiment id (`exp002_...`); reports and the dashboard state the
+  metric definitions of a run; the dashboard caption is no longer fixed to experiment 001;
+  `verify_dashboard.py` also checks v2 metrics.
+- LIMITATIONS: the Phase 1.1 statement that 0.1.0 surface leakage is "low" was corrected
+  (vocabulary features reach ROC-AUC 0.85 with more training data).
+
+### Unchanged
+- Dataset `0.1.0-pilot` and its hashes; the experiment_001 run and its four content hashes;
+  its metrics under definitions v1 (kept as historical values); the strict expected-failure
+  test for the 0.1.0 answer-class shortcut; verifier 1.0.0; the mock simulator; live-run
+  authorisation, budget, checkpoint, lock, emergency stop and CI refusal.
 
 ## [0.1.1] - 2026-12-01
 

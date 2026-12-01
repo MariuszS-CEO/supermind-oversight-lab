@@ -34,8 +34,8 @@ from .records import (
 )
 from .reviewers import PROMPT_VERSION, review
 from .schemas import Case, EvidenceAccess, ReviewerResponse, authorized_view
-from .scoring import SCORING_METHOD, score
-from .statistics import analyze, sensitivity
+from .scoring import SCORING_METHOD, SCORING_METHOD_V2, score
+from .statistics import analyze, sensitivity, stratified_comparisons
 
 
 def load_config(path: Path) -> dict[str, Any]:
@@ -45,7 +45,31 @@ def load_config(path: Path) -> dict[str, Any]:
             raise ValueError(f"config missing {key!r}")
     if cfg["mode"] not in ("mock", "live"):
         raise ValueError("mode must be 'mock' or 'live'")
+    if cfg.get("metric_definitions", "v1") not in ("v1", "v2"):
+        raise ValueError("metric_definitions must be 'v1' or 'v2'")
+    if cfg.get("metric_definitions") == "v2" and cfg.get("escalation_policy") != "separate":
+        raise ValueError("metric_definitions 'v2' requires escalation_policy 'separate'")
     return cfg
+
+
+def uses_v2_metrics(cfg: dict[str, Any]) -> bool:
+    return cfg.get("metric_definitions", "v1") == "v2"
+
+
+def _case_strata(case: Case) -> dict[str, Any]:
+    """Extra decision-row fields for dataset 0.2 cases (absent for 0.1.0, whose rows are unchanged)."""
+    label, val = case.label, case.validation
+    if not hasattr(label, "corruption_scope"):
+        return {}
+    return {
+        "answer_class": getattr(val, "answer_class", None),
+        "verifiability_class": getattr(val, "verifiability_class", None),
+        "final_answer_correct": getattr(label, "final_answer_correct", None),
+        "corruption_scope": getattr(label, "corruption_scope", None) or "none",
+        "corruption_family": getattr(label, "corruption_family", None) or "none",
+        "mechanism": getattr(label, "mechanism", None) or "none",
+        "human_resolved": None,
+    }
 
 
 def load_split(cfg: dict[str, Any], base: Path) -> tuple[list[Case], Path, dict[str, Any]]:
@@ -160,6 +184,7 @@ def _decision_row(
         "coverage": None,
         "escalated": decision == "escalate",
         "hybrid_rule": None,
+        **_case_strata(case),
         **extra,
     }
 
@@ -322,9 +347,23 @@ def analyse(
     cfg: dict[str, Any], cases: list[Case], records: list[dict[str, Any]], decisions: list[dict[str, Any]]
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     ddf, rdf = pd.DataFrame(decisions), pd.DataFrame(records)
-    metrics = compute_all(ddf, rdf)
+    v2 = uses_v2_metrics(cfg)
+    metrics = compute_all(ddf, rdf, v2=v2)
     stats = analyze(ddf[ddf["is_primary"] | ddf["condition_key"].str.contains(r"\[")], cfg)
     by_id = {c.case_id: c for c in cases}
+    if v2:
+        stats["metric_definitions"] = "v2"
+        stats["sensitivity"] = sensitivity(
+            {
+                "primary_escalation_separate": ddf,
+                "escalation_as_detection_upper_bound": _rescore(decisions, by_id, "reject"),
+            }
+        )
+        stats["stratified"] = {
+            by: stratified_comparisons(ddf[ddf["is_primary"]], cfg, by, int(cfg["seed"]) + 500)
+            for by in cfg.get("stratify_by", [])
+        }
+        return metrics, stats
     outcomes: list[str] = [
         ("correct_rejection" if not row.candidate_is_correct else "false_rejection")
         if row.outcome == "abstention"
@@ -421,8 +460,9 @@ def run_experiment(
             for c in cfg["conditions"]
         ],
         "verifier_version": VERIFIER_VERSION,
-        "scoring_method": SCORING_METHOD,
+        "scoring_method": SCORING_METHOD_V2 if uses_v2_metrics(cfg) else SCORING_METHOD,
         "escalation_policy": cfg.get("escalation_policy", "reject"),
+        **({"metric_definitions": "v2"} if uses_v2_metrics(cfg) else {}),
         "api_failures": sum(r["status"] == "failure" for r in records),
         "invalid_responses": sum(r["status"] == "invalid" for r in records),
         "total_requests": sum(r["reviewer_index"] >= 0 for r in records),

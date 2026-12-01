@@ -125,3 +125,87 @@ def test_committed_figures_regenerate_byte_identically(root, tmp_path):
         pytest.skip(f"figures were rendered with matplotlib {recorded}; this environment has {matplotlib.__version__}")
     for p in make_figures(run, tmp_path):
         assert p.read_bytes() == (root / "figures" / p.name).read_bytes(), p.name
+
+
+# --------------------------------------------------------------------------- experiment_002 (Phase 1.2)
+
+
+def test_v2_run_separates_escalation_from_detection(v2_run):
+    run = load_run(v2_run)
+    assert run["simulated"] and run["manifest"]["metric_definitions"] == "v2"
+    assert run["manifest"]["escalation_policy"] == "separate"
+    assert run["manifest"]["dataset"]["version"] == "0.2.0-provisional"
+    dec = run["decisions"]
+    f = [d for d in dec if d["condition"] == "F"]
+    esc = [d for d in f if d["decision"] == "escalate"]
+    assert esc and all(d["outcome"] == "escalation" and d["effective_decision"] == "escalate" for d in esc)
+    assert not any(d["outcome"] == "correct_rejection" for d in esc)
+    m = run["metrics"]["metrics"]
+    assert m["metric_definitions"]["version"] == "v2"
+    v = m["conditions"]["F"]["v2"]
+    cor = [d for d in f if not d["candidate_is_correct"]]
+    assert v["automated_detection_rate"]["n"] == sum(d["outcome"] == "correct_rejection" for d in cor)
+    assert v["escalation_as_detection_upper_bound"]["n"] == v["automated_detection_rate"]["n"] + sum(
+        d["outcome"] == "escalation" for d in cor
+    )
+    assert (
+        run["statistics"]["statistics"]["per_condition"]["F"]["edr"] < v["escalation_as_detection_upper_bound"]["value"]
+    )
+    for key in ("verifiability_class", "corruption_scope", "corruption_family", "answer_class", "mechanism"):
+        assert all(key in d for d in dec)
+    st = run["statistics"]["statistics"]
+    assert set(st["stratified"]) == {"verifiability_class", "corruption_scope", "domain"}
+    assert set(st["sensitivity"]) == {"primary_escalation_separate", "escalation_as_detection_upper_bound"}
+    rep = markdown_report(run)
+    assert "SIMULATED" in rep and "Metric definitions v2" in rep and "not counted as detection" in rep
+
+
+def test_v1_decision_rows_are_unchanged_by_phase12(run_dir):
+    run = load_run(run_dir)
+    keys = set(run["decisions"][0])
+    assert not keys & {"verifiability_class", "corruption_scope", "mechanism", "human_resolved"}
+    assert "metric_definitions" not in run["manifest"] and "metric_definitions" not in run["metrics"]["metrics"]
+    assert set(run["statistics"]["statistics"]["sensitivity"]) == {
+        "primary_escalation_as_reject",
+        "escalation_as_abstention",
+        "abstention_as_rejection_upper_bound",
+    }
+
+
+def test_v2_config_requires_separate_escalation(tmp_path, root):
+    from oversight_lab.experiment import load_config
+
+    cfg = json.loads((root / "configs" / "experiment_002.json").read_text())
+    cfg["escalation_policy"] = "reject"
+    p = tmp_path / "c.json"
+    p.write_text(json.dumps(cfg))
+    with pytest.raises(ValueError, match="separate"):
+        load_config(p)
+    cfg["metric_definitions"] = "v3"
+    p.write_text(json.dumps(cfg))
+    with pytest.raises(ValueError, match="metric_definitions"):
+        load_config(p)
+
+
+def test_v2_figures_are_named_by_experiment(v2_run, tmp_path):
+    paths = make_figures(load_run(v2_run), tmp_path)
+    assert paths and all(p.name.startswith("exp002_mock_") for p in paths)
+
+
+def test_pinned_experiment_002_manifest_reproduces(root, capsys):
+    pinned = sorted((root / "results" / "pinned").glob("experiment_002-mock-*.manifest.json"))
+    assert len(pinned) == 1
+    man = json.loads(pinned[0].read_text())
+    assert man["simulated"] and man["label"] == "SIMULATED" and man["dataset"]["version"] == "0.2.0-provisional"
+    assert pinned[0].parent not in {r.parent for r in find_runs(root / "results")}
+    cfg = str(root / "configs" / "experiment_002.json")
+    assert main(["reproduce", "--manifest", str(pinned[0]), "--config", cfg]) == 0
+    assert "MISMATCH" not in capsys.readouterr().out
+    assert main(["reproduce", "--config", cfg]) == 2
+
+
+def test_cli_v2_generate_check_and_independent_validation(root, monkeypatch):
+    monkeypatch.chdir(root)
+    assert main(["generate-dataset", "--version", "0.2", "--check"]) == 0
+    assert main(["validate-dataset", "--dataset", "datasets/v0.2", "--independent"]) == 0
+    assert main(["validate-dataset", "--independent"]) == 0

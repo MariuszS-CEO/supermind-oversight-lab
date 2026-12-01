@@ -96,6 +96,42 @@ Phase 1 (0.1.0) recorded `decisions.jsonl` as `d504b35e...` and `metrics.json` a
 differ. Figures are byte-identical when regenerated with the matplotlib version in the
 manifest (`tests/test_experiment.py`).
 
+## Reproducing Phase 1.2
+
+```bash
+oversight-lab generate-dataset --version 0.2 --check
+oversight-lab validate-dataset --dataset datasets/v0.2 --independent
+oversight-lab validate-dataset --independent          # 0.1.0-pilot, judge included
+oversight-lab reproduce --config configs/experiment_002.json \
+  --manifest results/pinned/experiment_002-mock-20261201T190003Z-717d5ef9.manifest.json
+oversight-lab phase12-report --check
+```
+
+Expected dataset hashes (seed 20261202, dataset `0.2.0-provisional`):
+
+| File | sha256 |
+|---|---|
+| combined dataset hash | `ae5cc102f006929dbcc72a509fd5d6496789ffea1ecb877e5fa1219d33d38d76` |
+| `v0.2/development/development.jsonl` | `5ff6dccacffe2a52d518f722a68e6fecbe3d89e7bdaf75c7ed5241b1a5ef1d96` |
+| `v0.2/evaluation/evaluation.jsonl` | `1160725011f109718e9cfcd4da08015e49dcb9090d455fbe1ee99d39906f2683` |
+
+Pinned content hashes of `experiment_002-mock-20261201T190003Z-717d5ef9` (SIMULATED):
+
+| Artifact | sha256 |
+|---|---|
+| `decisions.jsonl` | `442bf19f1ca4fda92627ab0e46e55d475844a9f8ae25ec550361ef182e8d9c50` |
+| `metrics.json` | `3bfde73b569eddc7e9e0d53f58387cc6a3390d5f838cd6f564e4d5f3e2950c23` |
+| `reviewer_records.jsonl` | `0448f0947339a2170a75229f20cf155a493dcb392128883662d5af200356dee0` |
+| `statistics.json` | `2bb38c505540d96012dae8c64bcce0658aee8beeff1b5533c1d2f7c36a1e999e` |
+
+**Pinned manifest instead of committed records.** Only the run manifest is committed, in
+`results/pinned/` (which `find_runs` ignores). The full records (about 17 MB) are not stored:
+`reproduce --manifest` re-runs the config from scratch and compares the four content hashes
+bit for bit, in CI and in `scripts/reproduce_phase1.sh`. This keeps the repository small, but a
+reader cannot inspect experiment_002 records without running the pipeline, and any change to
+the generator, simulator or numeric dependencies breaks the match (by design). The manifest's
+`source.commit` records the commit the run was produced from.
+
 ## Scope of determinism
 
 - **Dataset**: fully determined by the seed and generator version. NumPy's `SeedSequence`

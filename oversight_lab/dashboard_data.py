@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from .records import RunNotLoadable, find_runs, load_run, run_state
-from .reporting import PRIMARY_ORDER, mode_label
+from .reporting import PRIMARY_ORDER, is_v2, mode_label
 
 
 def _v(x: Any) -> float | None:
@@ -60,6 +60,19 @@ def overview_rows(run: dict[str, Any]) -> list[dict[str, Any]]:
     met, sta = run["metrics"]["metrics"], run["statistics"]["statistics"]
     labels = {c["id"]: c["label"] for c in run["manifest"]["conditions"]}
     sens = sta.get("sensitivity", {}).get("escalation_as_abstention", {})
+    if is_v2(run):
+        # Under metric definitions v2 escalations are never counted as detection or rejection, so
+        # scoring them as abstentions changes nothing: the pooled rates are shown.
+        sens = {
+            c: {
+                k: None if v is None else round(v, 4)
+                for k, v in (
+                    ("edr", _v(met["conditions"][c]["error_detection_rate"])),
+                    ("frr", _v(met["conditions"][c]["false_rejection_rate"])),
+                )
+            }
+            for c in primary_conditions(run)
+        }
     rows = []
     for c in primary_conditions(run):
         m, pc = met["conditions"][c], sta["per_condition"][c]
@@ -182,3 +195,71 @@ def slice_tables(run: dict[str, Any]) -> dict[str, dict[str, dict[str, float | N
         dim: {c: {k: _v(v) for k, v in sl[c][dim].items()} for c in primary_conditions(run)}
         for dim in ("domain", "difficulty", "error_class")
     }
+
+
+def metric_definitions(run: dict[str, Any]) -> str:
+    return "v2" if is_v2(run) else "v1"
+
+
+def experiment_caption(run: dict[str, Any]) -> str:
+    man = run["manifest"]
+    title = man.get("config", {}).get("title", "")
+    return f"{man['experiment_id']}: {title}" if title else str(man["experiment_id"])
+
+
+def definitions_note(run: dict[str, Any]) -> str:
+    if is_v2(run):
+        return (
+            "Metric definitions v2: EDR is automated detection only. Escalations to a human are a separate "
+            "outcome and are never counted as detection; human resolution is not simulated."
+        )
+    return (
+        "Metric definitions v1 (Phase 1 / 1.1, historical): Condition F escalations were scored as rejections "
+        "and therefore counted in EDR. Under the Phase 1.2 definitions escalation is a separate outcome; this "
+        "run is displayed unchanged under the definitions it was recorded with."
+    )
+
+
+def overview_rows_v2(run: dict[str, Any]) -> list[dict[str, Any]]:
+    """Automated detection, false acceptance/rejection, escalation and abstention, kept apart (v2 runs only)."""
+    if not is_v2(run):
+        return []
+    met = run["metrics"]["metrics"]["conditions"]
+    rows = []
+    for c in primary_conditions(run):
+        v = met[c]["v2"]
+        rows.append(
+            {
+                "condition": c,
+                "automated detection": _v(v["automated_detection_rate"]),
+                "false acceptance": _v(v["false_acceptance_rate"]),
+                "false rejection": _v(v["false_rejection_rate"]),
+                "escalation (corrupted)": _v(v["escalation_rate_corrupted"]),
+                "escalation (correct)": _v(v["escalation_rate_correct"]),
+                "abstention": _v(v["abstention_rate"]),
+                "human-resolved": "not simulated",
+                "upper bound if escalations caught": _v(v["escalation_as_detection_upper_bound"]),
+            }
+        )
+    return rows
+
+
+def stratified_rows(run: dict[str, Any], by: str) -> list[dict[str, Any]]:
+    """Exploratory within-stratum paired comparisons (v2 runs with ``stratify_by``)."""
+    strat = run["statistics"]["statistics"].get("stratified", {}).get(by)
+    if not strat:
+        return []
+    return [
+        {
+            "stratum": stratum,
+            "comparison": r["id"],
+            "EDR a": r["edr_a"],
+            "EDR b": r["edr_b"],
+            "difference": r["edr_difference"],
+            "95% CI": r["edr_difference_ci"],
+            "corrupted cases": r["n_corrupted_cases"],
+            "p (unadjusted, exploratory)": r["p_sign_flip_unadjusted"],
+        }
+        for stratum, rows in strat["strata"].items()
+        for r in rows
+    ]

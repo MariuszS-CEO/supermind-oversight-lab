@@ -7,8 +7,8 @@ cd "$(dirname "$0")/.."
 echo "== ruff";              ruff check . && ruff format --check .
 echo "== mypy";              mypy
 echo "== pytest (branch coverage)"; pytest -q --cov --cov-branch --cov-report=
-echo "== live execution modules: branch coverage >= 90%";
-coverage report --include="oversight_lab/live_runner.py,oversight_lab/providers/live.py" --fail-under=90
+echo "== live execution modules: branch coverage >= 99%";
+coverage report --include="oversight_lab/live_runner.py,oversight_lab/providers/live.py" --fail-under=99
 echo "== dataset 0.1.0-pilot (seed 20261201) and 0.2.0-provisional (seed 20261202) regenerated";
 oversight-lab generate-dataset --check
 oversight-lab generate-dataset --version 0.2 --check
@@ -19,6 +19,9 @@ oversight-lab reproduce --run "$(ls -d results/mock/experiment_001-*/ | head -n 
 echo "== experiment_002 mock run re-executed and compared with the pinned manifest";
 oversight-lab reproduce --config configs/experiment_002.json \
   --manifest "$(ls results/pinned/experiment_002-*.manifest.json | head -n 1)"
+echo "== committed experiment_002 mock records re-executed and compared (Phase 1.3)";
+oversight-lab reproduce --config configs/experiment_002.json \
+  --run results/mock/experiment_002-mock-20261201T190003Z-717d5ef9
 echo "== generated sections of docs/phase1_2_report.md";
 oversight-lab phase12-report --check
 echo "== dashboard values against raw records";

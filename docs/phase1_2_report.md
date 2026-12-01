@@ -758,10 +758,10 @@ until human resolution is recorded.
 | experiment_001 run (unchanged) | `experiment_001-mock-20261201T165841Z-c8fd91c9`; decisions `037694f3...0d3a`, metrics `3e817a67...ac59`, reviewer records `a8c301c5...c759`, statistics `4157e990...a86e` |
 | experiment_002 config | `configs/experiment_002.json`, config hash prefix `717d5ef9`, dataset `expected_sha256` = evaluation file hash above |
 | experiment_002 run (SIMULATED) | `experiment_002-mock-20261201T190003Z-717d5ef9` (started 2026-12-01 19:00:03 UTC); content hashes in `results/pinned/experiment_002-mock-20261201T190003Z-717d5ef9.manifest.json` and in [reproducibility.md](reproducibility.md) |
-| Run produced from | commit `54be92b` on `phase-1.2`. Later commits changed reporting, audit and documentation code only, so `source.package_tree_sha256` of a fresh run differs while the four content hashes still match |
+| Run produced from | commit `54be92b` on `phase-1.2`. Later commits changed reporting, audit and documentation code only, so `source.package_tree_sha256` of a fresh run differs while the four content hashes still match. [Erratum, Phase 1.3: `54be92b` is not on GitHub; it was a local commit before upload. The published Phase 1.2 commit is `d8f0f07`, whose package tree hash is `22489156…` (manifest: `962796ee…`); the four content hashes match at `d8f0f07`. See [phase1_2_errata.md](phase1_2_errata.md), D3 and D4.] |
 
 **Why a pinned manifest and not the full records.** The full experiment_002 records are about
-17 MB and six more files; the repository is kept small enough for upload through the GitHub web
+17 MB and six more files [Erratum, Phase 1.3: measured 13 files, 18,225,328 bytes locally including the `audit.sqlite` index; 12 files, 12,794,032 bytes are committed in Phase 1.3 without the index; see [phase1_2_errata.md](phase1_2_errata.md), D5]; the repository is kept small enough for upload through the GitHub web
 interface (under 100 files). CI and `scripts/reproduce_phase1.sh` re-run the config and compare
 the four content hashes bit for bit. Limitation: the records themselves are not inspectable
 without running the pipeline (founder decision 7 in section 12).
@@ -784,7 +784,7 @@ latest dependency versions resolved on 2026-12-01, as in the CI test matrix; and
 All four content hashes of both runs and both dataset hashes are therefore identical across the
 three Python versions and both dependency sets. Each environment was a new virtual environment
 on a fresh export of the commit (no `PYTHONPATH`, bytecode writing disabled), on Linux x86_64,
-2026-12-01. These are local runs; GitHub CI has not run this branch yet.
+2026-12-01. These are local runs; GitHub CI has not run this branch yet. [Erratum, Phase 1.3: GitHub CI run 46728546226 on `d8f0f07` completed with success, 5 of 5 jobs, 1:38:09 PM to 1:41:38 PM CT on 1 Dec 2026; see [phase1_2_errata.md](phase1_2_errata.md), D1.]
 
 ## 10. Test results
 
@@ -828,7 +828,8 @@ No test was removed, skipped or weakened; the Phase 1.1 tests run unchanged.
 11. **0.1.0-pilot keeps its leak** (answer class and vocabulary). It is a historical baseline and
     must not be used for live runs.
 12. **Not yet run on GitHub CI.** Local runs only; the workflow now also triggers on pushes to
-    `phase-1.2`.
+    `phase-1.2`. [Erratum, Phase 1.3: resolved. GitHub CI run 46728546226 on `d8f0f07` passed
+    5 of 5 jobs, 1:38:09 PM to 1:41:38 PM CT on 1 Dec 2026; see [phase1_2_errata.md](phase1_2_errata.md), D1.]
 
 ## 12. Decisions requiring founder approval
 
@@ -847,7 +848,9 @@ No test was removed, skipped or weakened; the Phase 1.1 tests run unchanged.
 6. **Once-only confirmatory dataset**: freeze the generator, fix the seed in advance, generate
    once and audit once; no further design changes after that audit.
 7. **Records policy**: keep experiment_002 as a pinned manifest, or commit full records (adds
-   about 17 MB and six files).
+   about 17 MB and six files). [Erratum, Phase 1.3: measured size in
+   [phase1_2_errata.md](phase1_2_errata.md), D5; decision F3(a) taken: the full records are now committed in
+   `results/mock/experiment_002-mock-20261201T190003Z-717d5ef9/`.]
 8. **Merging `phase-1.2` into `main`**, after review.
 9. **Live pilot** (unchanged from Phase 1.1): providers, model ids, budget ceilings; still not
    authorised.

@@ -6,15 +6,31 @@ independent verification, or mainly adds confidence to conclusions that may be w
 **Research direction and proposed frameworks: Mariusz Swita**
 Supermind Oversight Lab — Independent Research Initiative
 
-> **Status: Phase 1.2, engineering validation on a provisional synthetic dataset (version
-> 0.2.0, branch `phase-1.2`, not merged into `main`, awaiting founder review).** The confirmatory
-> sample size is **not frozen**. The pipeline runs end to end in **mock mode only**. Every result in this repository is **SIMULATED**: reviewer
+> **Status: Phase 1.3 in progress on branch `phase-1.3` (not merged into `main`).** Phase 1.2
+> (version 0.2.0) is on branch `phase-1.2` at commit `d8f0f07` and is **not merged into `main`**;
+> `main` is Phase 1.1 at `0c92aed`. Phase 1.3 has so far only preserved and corrected the Phase
+> 1.2 records (see below); its new research work has not started. The confirmatory
+> sample size is **not frozen**, and no confirmatory dataset exists. The pipeline runs end to end in **mock mode only**. Every result in this repository is **SIMULATED**: reviewer
 > behaviour comes from a parameterised simulator, so the numbers check the software and the
 > metrics, not real AI models. **No live model API has been called** and no paid request has
 > been made. No human-participant data exists. No software license has been selected (see
 > [COPYRIGHT](COPYRIGHT)).
 
-## Current engineering status (Phase 1.2)
+## Phase 1.3 status (in progress, branch `phase-1.3`)
+
+Phase 1.3 prepares the lab for independent validation and a possible live-model pilot. The
+plan was approved by the founder. Only the first step, preserving and correcting the Phase 1.2
+records, has been done so far:
+
+| Item | Status | Evidence |
+|---|---|---|
+| Experiment 002 full records | **Committed.** The complete SIMULATED records of `experiment_002-mock-20261201T190003Z-717d5ef9` (decisions, reviewer records with raw and parsed responses, metrics, statistics, report, manifest) and its six figures. The pinned manifest is kept unchanged; the run directory's `manifest.json` is byte-identical to it. The rebuildable `audit.sqlite` index is not committed | [`results/mock/experiment_002-mock-20261201T190003Z-717d5ef9/`](results/mock/experiment_002-mock-20261201T190003Z-717d5ef9), `figures/exp002_mock_*.png`, [`results/pinned/`](results/pinned) |
+| Phase 1.2 errata | Stale CI statements, a reference to a commit (`54be92b`) that is not on GitHub, and an imprecise record size are corrected. No data, hash or generated report section was changed | [docs/phase1_2_errata.md](docs/phase1_2_errata.md) |
+| GitHub CI, already verified | Run 46728546226 on `phase-1.2` at `d8f0f07`: success, 5 of 5 jobs (lint and type-check; tests on Python 3.11, 3.12 and 3.13; dataset and mock-run reproduction). Run 46710918954 on `main` at `0c92aed`: success, 5 of 5 jobs | GitHub Actions, workflow "CI" |
+| CI for this branch | The workflow now also runs on pushes to `phase-1.3`, re-runs the committed experiment_002 records against their content hashes, and fails below **99%** branch coverage of the live-execution modules (raised from 90%) | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+| Still to come in Phase 1.3 (not started) | Dataset 0.3 development split, expanded leakage audit, human annotation protocol and interface, verifier coverage matrix, correlated-failure metrics, draft confirmatory protocol, live-pilot proposal (preparation only). No live or paid API call, confirmatory dataset or human-subject research is authorised | — |
+
+## Phase 1.2 status (version 0.2.0, branch `phase-1.2`)
 
 Full report: [docs/phase1_2_report.md](docs/phase1_2_report.md) (verified results, assumptions,
 limitations and decisions needing founder approval are separated there).
@@ -28,7 +44,7 @@ limitations and decisions needing founder approval are separated there).
 | Escalation | Separate outcome in metric definitions v2 (escalation never counts as detection); 0.1.0 results keep their v1 definitions and are labelled as such | [report, section 8](docs/phase1_2_report.md) |
 | Power analysis | 5/10/15 pp at N = 200/400/600/1000 with pairing, trials, domains, Holm and abstention; calibrated on SIMULATED data. Recommendation needs founder approval | [report, section 6](docs/phase1_2_report.md) |
 | Condition E | Advantage shown to be construction-dependent (0% on interpretive errors; misses logic citation errors); stratified comparison proposed | [report, section 7](docs/phase1_2_report.md) |
-| Experiment 002 (mock, SIMULATED, dataset 0.2) | Reproduces its pinned content hashes on CPython 3.11, 3.12 and 3.13; full records are regenerated in CI, not committed | [`results/pinned/`](results/pinned) |
+| Experiment 002 (mock, SIMULATED, dataset 0.2) | Reproduces its pinned content hashes on CPython 3.11, 3.12 and 3.13. In Phase 1.2 only the manifest was committed; the full records were added in Phase 1.3 | [`results/mock/experiment_002-…`](results/mock/experiment_002-mock-20261201T190003Z-717d5ef9), [`results/pinned/`](results/pinned) |
 | Live model experiments | **Not run.** No live call, no paid request | none exist |
 
 ### Phase 1.1 status (version 0.1.1, historical)
@@ -36,7 +52,7 @@ limitations and decisions needing founder approval are separated there).
 | Item | Status | Evidence |
 |---|---|---|
 | Cross-version reproducibility | Fixed in 0.1.1. Phase 1 CI **failed on Python 3.11**: some recorded `p_correct` values differed in the fourth decimal because Python 3.12 changed the builtin `sum()` of floats to compensated summation, so binary floating-point means rounded to four places differed at rounding boundaries. Aggregates are now computed in decimal and rounded half-even ([`oversight_lab/numeric.py`](oversight_lab/numeric.py)); the committed mock run was regenerated under the same run id | `oversight-lab reproduce` matches all four content hashes on CPython 3.11, 3.12 and 3.13; [`tests/test_numeric.py`](tests/test_numeric.py) |
-| Live execution controls | Tested with fake transports only (no network): authorisation, CI refusal, budget and request ceilings (cumulative across resume), timeouts, pacing and `Retry-After`, retry exhaustion, malformed responses, partial failure, checkpoint/resume without duplicate requests, emergency stop, cost accounting, record integrity, run lock | [`tests/test_live_runner.py`](tests/test_live_runner.py); CI fails below 90% branch coverage on `live_runner.py` and `providers/live.py` |
+| Live execution controls | Tested with fake transports only (no network): authorisation, CI refusal, budget and request ceilings (cumulative across resume), timeouts, pacing and `Retry-After`, retry exhaustion, malformed responses, partial failure, checkpoint/resume without duplicate requests, emergency stop, cost accounting, record integrity, run lock | [`tests/test_live_runner.py`](tests/test_live_runner.py); CI failed below 90% branch coverage on `live_runner.py` and `providers/live.py` (raised to 99% in Phase 1.3) |
 | Information boundary | Verified for every condition and aggregation rule, including a counterfactual label-flip test and provider request bodies | [`tests/test_integrity.py`](tests/test_integrity.py), [`tests/test_leakage.py`](tests/test_leakage.py) |
 | Known dataset leak (0.1.0) | **Open in 0.1.0, corrected in 0.2.** An answer-class shortcut exists in compliance and logic (see [LIMITATIONS.md](LIMITATIONS.md#dataset)); pinned by a test and a strict expected-failure test | [`docs/phase1_1_diagnostics.md`](docs/phase1_1_diagnostics.md) |
 | Dashboard | Every displayed number cross-checked against the raw records (297 of 297 match); empty, incomplete, failed and relabelled runs tested headlessly | [`docs/dashboard_verification.md`](docs/dashboard_verification.md), [`tests/test_dashboard.py`](tests/test_dashboard.py) |
@@ -87,6 +103,8 @@ oversight-lab validate-dataset --dataset datasets/v0.2 --independent
 oversight-lab reproduce --run results/mock/experiment_001-mock-20261201T165841Z-c8fd91c9
 oversight-lab reproduce --config configs/experiment_002.json \
   --manifest results/pinned/experiment_002-mock-20261201T190003Z-717d5ef9.manifest.json
+oversight-lab reproduce --config configs/experiment_002.json \
+  --run results/mock/experiment_002-mock-20261201T190003Z-717d5ef9
 oversight-lab phase12-report --check     # generated sections of docs/phase1_2_report.md
 oversight-lab run --output-root /tmp/sol-results --figures /tmp/sol-figures   # a fresh mock run
 oversight-lab list-runs
@@ -94,8 +112,8 @@ pytest
 ```
 
 `scripts/reproduce_phase1.sh` runs every Phase 1.1 and 1.2 acceptance check (lint, types,
-tests, coverage gate, dataset and run reproduction for 0.1.0 and 0.2, report sections, dashboard
-verification) in one go.
+tests, the 99% live-module coverage gate, dataset and run reproduction for 0.1.0 and 0.2,
+including the committed experiment_002 records, report sections, dashboard verification) in one go.
 
 ### Dashboard
 
@@ -132,7 +150,10 @@ correlation between reviewers is an input of the simulator, so hypotheses H1 and
 
 The conditions below are shared by Experiment 002 (`configs/experiment_002.json`), which runs
 them on dataset 0.2 with escalation scored as a separate outcome; its SIMULATED results are in
-[docs/phase1_2_report.md](docs/phase1_2_report.md), section 8.3.
+[docs/phase1_2_report.md](docs/phase1_2_report.md), section 8.3, and its full records, report and
+figures (`figures/exp002_mock_*.png`) are in
+[`results/mock/experiment_002-mock-20261201T190003Z-717d5ef9`](results/mock/experiment_002-mock-20261201T190003Z-717d5ef9).
+Like experiment_001 they are SIMULATED and are not evidence about any real AI model.
 
 Evaluated on the 120-case held-out evaluation split, 3 trials, seed 1729.
 
@@ -194,9 +215,9 @@ configs/            experiment_001.json, experiment_002.json (mock), providers.e
 datasets/           0.1.0-pilot: development/, evaluation/ (JSONL), schemas/, MANIFEST.json; v0.2/: dataset 0.2
 oversight_lab/      research engine (provider-independent) and providers/
 experiments/        experiment_001 protocol
-results/mock/       recorded simulated run of experiment_001 (overwrite-protected; see docs/reproducibility.md)
-results/pinned/     content-hash manifest of the experiment_002 mock run (records regenerated in CI)
-figures/            figures for the recorded run, all labelled SIMULATED
+results/mock/       recorded simulated runs of experiment_001 and experiment_002 (overwrite-protected; see docs/reproducibility.md)
+results/pinned/     content-hash manifest of the experiment_002 mock run (kept; CI also re-runs the config against it)
+figures/            figures for the recorded runs (exp001_*, exp002_*), all labelled SIMULATED
 dashboard/          Streamlit research dashboard
 scripts/            acceptance checks, dashboard launcher and verification, diagnostics, run regeneration
 tests/              unit and integration tests
@@ -214,6 +235,7 @@ docs/               IDT, OIM, architecture and critical review, protocol, reprod
 - [docs/reproducibility.md](docs/reproducibility.md): what is recorded, how to reproduce it, and what overwrite protection, integrity verification and tamper-proof storage do and do not mean here
 - [docs/dashboard_verification.md](docs/dashboard_verification.md): dashboard values versus raw records
 - [docs/phase1_2_report.md](docs/phase1_2_report.md): Phase 1.2 report: dataset 0.2, leakage audit, power analysis, Condition E, escalation metrics, reproducibility records
+- [docs/phase1_2_errata.md](docs/phase1_2_errata.md): corrections to the Phase 1.2 documentation (CI status, run provenance, record size), recorded in Phase 1.3
 - [docs/phase1_1_diagnostics.md](docs/phase1_1_diagnostics.md): D vs A investigation, answer-class shortcut, id and order checks
 - [docs/literature.md](docs/literature.md): verified references and overlapping concepts
 

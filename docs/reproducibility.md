@@ -104,6 +104,8 @@ oversight-lab validate-dataset --dataset datasets/v0.2 --independent
 oversight-lab validate-dataset --independent          # 0.1.0-pilot, judge included
 oversight-lab reproduce --config configs/experiment_002.json \
   --manifest results/pinned/experiment_002-mock-20261201T190003Z-717d5ef9.manifest.json
+oversight-lab reproduce --config configs/experiment_002.json \
+  --run results/mock/experiment_002-mock-20261201T190003Z-717d5ef9   # Phase 1.3
 oversight-lab phase12-report --check
 ```
 
@@ -124,13 +126,26 @@ Pinned content hashes of `experiment_002-mock-20261201T190003Z-717d5ef9` (SIMULA
 | `reviewer_records.jsonl` | `0448f0947339a2170a75229f20cf155a493dcb392128883662d5af200356dee0` |
 | `statistics.json` | `2bb38c505540d96012dae8c64bcce0658aee8beeff1b5533c1d2f7c36a1e999e` |
 
-**Pinned manifest instead of committed records.** Only the run manifest is committed, in
-`results/pinned/` (which `find_runs` ignores). The full records (about 17 MB) are not stored:
-`reproduce --manifest` re-runs the config from scratch and compares the four content hashes
-bit for bit, in CI and in `scripts/reproduce_phase1.sh`. This keeps the repository small, but a
-reader cannot inspect experiment_002 records without running the pipeline, and any change to
-the generator, simulator or numeric dependencies breaks the match (by design). The manifest's
-`source.commit` records the commit the run was produced from.
+**Pinned manifest and, from Phase 1.3, committed records.** In Phase 1.2 only the run manifest
+was committed, in `results/pinned/` (which `find_runs` ignores), and the full records were not
+stored. Phase 1.3 commits them in
+`results/mock/experiment_002-mock-20261201T190003Z-717d5ef9/` (`decisions.jsonl`,
+`reviewer_records.jsonl`, `metrics.json`, `statistics.json`, `report.md`, and a `manifest.json`
+byte-identical to the pinned one) with the six `figures/exp002_mock_*.png`: 12 files, 12,794,032
+bytes. The complete local record set was 13 files, 18,225,328 bytes. The difference is the
+rebuildable `audit.sqlite` index, which is not committed for any run. The pinned manifest is kept.
+Two checks run in CI and in `scripts/reproduce_phase1.sh`: `reproduce --manifest` re-runs the
+config from scratch and compares the four content hashes, and `reproduce --config
+configs/experiment_002.json --run results/mock/experiment_002-…` re-runs it and compares with the committed files. Any change to
+the generator, simulator or numeric dependencies breaks the match (by design).
+
+**Provenance of experiment_002.** The manifest's `source.commit` is
+`54be92b893620f14900167b2297c4dd00e679f1a`, a commit of the local working repository that was
+never published on GitHub. Its `source.package_tree_sha256` (`962796ee…`) differs from the
+package tree published in the Phase 1.2 commit `d8f0f07` (`22489156eec14598467604d23082a7055fca34234ab4937c4840d56c38686f82`);
+only `oversight_lab/reporting.py` and `oversight_lab/label_audit.py` differ. The four content hashes
+reproduce with the published code. The manifest is a historical record and is not edited; see
+[phase1_2_errata.md](phase1_2_errata.md), D3 to D5.
 
 ## Scope of determinism
 

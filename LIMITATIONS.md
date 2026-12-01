@@ -1,7 +1,8 @@
 # Limitations
 
 Read these before interpreting any number in this repository. Updated in Phase 1.2
-(version 0.2.0). The section "Phase 1.2: dataset 0.2 and new analyses" comes first; the
+(version 0.2.0); the experiment_002 records row was corrected in Phase 1.3 (see
+[docs/phase1_2_errata.md](docs/phase1_2_errata.md)). The section "Phase 1.2: dataset 0.2 and new analyses" comes first; the
 sections after it describe the 0.1.0 pilot and the recorded experiment_001 run and are kept as
 written in Phase 1.1, with corrections marked. Numbers come from SIMULATED runs, from the
 datasets themselves, from [docs/phase1_1_diagnostics.md](docs/phase1_1_diagnostics.md) or from
@@ -21,7 +22,8 @@ datasets themselves, from [docs/phase1_1_diagnostics.md](docs/phase1_1_diagnosti
 | Power analysis rests on simulated variance | SDs from the SIMULATED experiment_001 run plus a sensitivity range; real reviewer variance and abstention are unknown. N is not frozen |
 | Exploratory stratified comparisons | Unadjusted p-values within strata; not confirmatory |
 | Human resolution of escalations does not exist | `human_resolved` is a placeholder (`available: false`); the escalation-as-detection value is an upper bound only |
-| experiment_002 records are not committed | Only the content-hash manifest is in `results/pinned/`; the full records are regenerated in CI and compared bit for bit. If the generator, simulator or dependency versions change, the pinned hashes stop matching and the check fails |
+| experiment_002 records (corrected in Phase 1.3) | Phase 1.2 committed only the content-hash manifest. Phase 1.3 commits the full SIMULATED records and figures in `results/mock/experiment_002-mock-20261201T190003Z-717d5ef9/` (the rebuildable `audit.sqlite` index excepted); the pinned manifest is kept. CI re-runs the config against both. If the generator, simulator or dependency versions change, the hashes stop matching and the check fails |
+| experiment_002 provenance | Its manifest names `source.commit` `54be92b`, a local commit that was never published on GitHub, and a package tree hash (`962796ee…`) that differs from the published Phase 1.2 code (`22489156…` at `d8f0f07`). The four content hashes reproduce with the published code; the manifest is a historical record and is not edited ([errata](docs/phase1_2_errata.md), D3 and D4) |
 | Cross-validated AUCs below 0.5 | An artefact of exactly balanced designs (report section 5.1), not a signal; the dev-to-eval protocol is primary |
 
 ## Summary of what the recorded mock run can and cannot show

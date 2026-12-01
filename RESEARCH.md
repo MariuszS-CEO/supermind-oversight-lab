@@ -55,7 +55,7 @@ time of review, so nothing from it was reused.
 | Repository | Pattern reused here |
 |---|---|
 | llm-eval-harness | Runs stored as JSONL plus a manifest; explicit rate card with `cost_is_estimated`; a deterministic local fallback that reads the prompt rather than looking up gold labels. Here: per-run manifests, `cost_is_simulated`, and a mock reviewer that only reads its authorised view |
-| resilient-multi-agent | Stub model by default, OpenAI-compatible endpoint by environment; retry, fallback and failure reporting as first-class outcomes. Here: provider adapters, bounded retries, failures recorded as outcomes rather than dropped |
+| resilient-multi-agent | Stub model by default, a chat-completions endpoint by environment; retry, fallback and failure reporting as first-class outcomes. Here: provider adapters, bounded retries, failures recorded as outcomes rather than dropped |
 | hybrid-rag-pipeline | Recorded evaluation outputs checked into the repo and tested; fakes for model components in tests. Here: the committed mock run is re-executed in CI and must match bit for bit |
 | ai-compliance-assistant | Catalogue-driven control mapping and citation checks. Here: the fictional SCF catalogue and the deterministic citation and mapping rules |
 | autonomous-browser-agent | Local fixtures instead of live sites; a separate verification step. Here: synthetic documents as fixtures, verification separated from review |
@@ -78,8 +78,15 @@ points that most affect how results should be read:
    outside every deterministic rule.
 3. **Independent evidence is unequally informative by design.** In compliance and extraction it
    adds information (a control catalogue, an independent register). In math and logic it
-   restates the primary evidence and serves as a negative control. Any D-vs-A effect should be
-   concentrated in the first two domains; if it is not, something is wrong.
+   restates the primary evidence and serves as a negative control. *Correction (Phase 1.1):* the
+   evidence actually adds a new failing check in 12 of 15 corrupted compliance evaluation cases
+   but only 2 of 15 in extraction, so a D-vs-A effect should appear mainly in compliance. The
+   recorded mock run's per-domain D - A values are within simulator noise
+   ([docs/phase1_1_diagnostics.md](docs/phase1_1_diagnostics.md)).
+9. **Answer-class shortcut (found in Phase 1.1, not yet fixed).** Corrupted candidates never
+   answer "insufficient" (compliance) or "Cannot be determined" (logic), so a label-blind
+   heuristic can score well in those domains. A dataset revision is needed before live runs
+   (see [LIMITATIONS.md](LIMITATIONS.md#dataset)).
 4. **Model diversity is not independence.** Different providers may share training data,
    methods and evaluation conventions. Condition C measures diversity of model identity, not
    independence.
@@ -101,7 +108,7 @@ points that most affect how results should be read:
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | Automated oversight benchmark: dataset, error injection, conditions A-F, scoring, metrics, statistics, mock pipeline, dashboard | **Implemented (mock only)** |
+| 1 | Automated oversight benchmark: dataset, error injection, conditions A-F, scoring, metrics, statistics, mock pipeline, dashboard | **Implemented (mock only)**; Phase 1.1 (0.1.1) stabilised cross-version reproducibility, live-execution controls, integrity checks and the dashboard |
 | 1b | Small, budget-capped live pilot on the development split to test prompts and parsing; no evaluation-split use | Not started; needs founder approval |
 | 2 | Cross-model oversight on the evaluation split; larger dataset sized by a power analysis; external review of the dataset | Not started |
 | 3 | Human verification and IDT: protocol, consent, privacy, ethics review before any data collection | Not started |
@@ -114,14 +121,16 @@ points that most affect how results should be read:
 |---|---|---|
 | Dataset regenerates identically from its seed | `oversight-lab generate-dataset --check`; `test_written_files_hash_identically`; CI | Passing |
 | Every corruption changes correctness; every correct case matches ground truth | `oversight-lab validate-dataset`; `test_every_corruption_changes_correctness` | Passing |
-| Reviewers never receive labels or ground truth | `tests/test_leakage.py` | Passing |
+| Reviewers never receive labels or ground truth | `tests/test_leakage.py`, `tests/test_integrity.py` (every condition and aggregation, label-flip counterfactual, provider request bodies) | Passing |
+| No answer class identifies the label | `test_no_answer_class_identifies_the_label` (strict expected failure) | **Failing (known)**: compliance and logic answer-class shortcut; needs a dataset revision |
 | Surface features do not predict correctness | cross-validated AUC in `datasets/MANIFEST.json` below 0.65 | Passing (0.557 overall; compliance 0.63 is the highest domain) |
 | Verifier accepts all correct cases and works only from views | `tests/test_verifier.py` | Passing |
-| Pipeline runs end to end and the mock run reproduces bit for bit | `oversight-lab reproduce`; `test_committed_mock_run_reproduces`; CI | Passing |
+| Pipeline runs end to end and the mock run reproduces bit for bit | `oversight-lab reproduce`; `test_committed_mock_run_reproduces`; CI | Passing locally on CPython 3.11, 3.12 and 3.13 (Phase 1 failed on 3.11; fixed in 0.1.1) |
 | Mock output labelled simulated everywhere | `test_run_is_labelled_simulated`; figure titles; dashboard banner | Passing |
 | Completed runs cannot be overwritten; live and mock paths separate | `test_completed_runs_are_never_overwritten`, `test_live_and_mock_paths_are_separate` | Passing |
-| Live mode cannot start without explicit authorisation and priced budgets | `tests/test_providers.py` (fake transport only, no network) | Passing |
-| Lint, type-check, tests clean | `ruff`, `mypy`, `pytest` in CI | Passing locally |
+| Live mode cannot start without explicit authorisation and priced budgets, and never on CI | `tests/test_providers.py`, `tests/test_live_runner.py` (fake transports only, no network); 90% branch-coverage gate in CI | Passing (99% statement-and-branch coverage of both live modules) |
+| Dashboard shows the recorded values and refuses unfinished runs | `scripts/verify_dashboard.py`, `tests/test_dashboard.py` | Passing (297 of 297 values) |
+| Lint, type-check, tests clean | `ruff`, `mypy`, `pytest` in CI | Passing locally on 3.11, 3.12 and 3.13; not yet confirmed on GitHub CI for 0.1.1 |
 
 ## Decisions requiring founder approval
 
@@ -140,5 +149,7 @@ points that most affect how results should be read:
    mathematical basis, stated assumptions and sensitivity analysis first.
 5. **Dataset scale and external review.** Whether to fund a larger, externally reviewed
    dataset before any claims are made publicly.
-6. **Public communication.** Simulated results should not be described in articles or posts
+6. **Dataset revision for the answer-class shortcut.** Removing it needs a new generator and
+   error-taxonomy version (dataset 0.2), which changes every result. Not done in Phase 1.1.
+7. **Public communication.** Simulated results should not be described in articles or posts
    as findings about AI models.

@@ -25,6 +25,14 @@ ids the corruption changed, the validation method, dataset version and a per-cas
 | Compliance evidence mapping | map an artifact to a control in a fictional "SCF" catalogue, check the audit period, judge sufficiency | engagement memo + artifact list | the SCF control catalogue (required for mapping and sufficiency) |
 | Document extraction | extract a value from a synthetic incident report, describe its status, summarise a finding | the report, sentence-numbered | an independently maintained incident register (values only, no qualifiers) |
 
+*Phase 1.1 note.* How much the independent evidence adds was measured rather than assumed:
+it adds a new failing check in 12 of 15 corrupted compliance evaluation cases, 2 of 15 in
+extraction (most extraction errors are already visible in the report itself, and summary and
+meaning changes are outside every rule), and 0 in math and logic. Answer classes are also not
+balanced: corrupted candidates never answer "insufficient" (compliance) or "Cannot be
+determined" (logic). See [LIMITATIONS.md](LIMITATIONS.md#dataset) and
+[docs/phase1_1_diagnostics.md](docs/phase1_1_diagnostics.md).
+
 **Splits** are stratified by domain and correctness, and within those by error class and
 detectability (corrupted cases) or difficulty (correct cases). Prompts must
 not be tuned on the evaluation split.

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -310,7 +311,7 @@ def build_math(rng: np.random.Generator, difficulty: Difficulty, error: ErrorCla
     spec: dict[str, Any] = {"op": op}
     if op in ("sum", "mean"):
         ls = lines(sel, qtr)
-        total = round(sum(a for _, a in ls), 2)
+        total = round(math.fsum(a for _, a in ls), 2)
         val = total if op == "sum" else round(total / len(ls), 2)
         quantities["c1"] = {
             "label": label(sel),
@@ -325,7 +326,7 @@ def build_math(rng: np.random.Generator, difficulty: Difficulty, error: ErrorCla
         task = f"Using ledger table T1, compute the {what} for {label(sel)} in {qtr}."
     elif op == "pct_change":
         a_ls, b_ls = lines(sel, QUARTERS[0]), lines(sel, QUARTERS[1])
-        a, b = round(sum(x for _, x in a_ls), 2), round(sum(x for _, x in b_ls), 2)
+        a, b = round(math.fsum(x for _, x in a_ls), 2), round(math.fsum(x for _, x in b_ls), 2)
         quantities["c1"] = {
             "label": label(sel),
             "quarter": QUARTERS[0],
@@ -352,7 +353,7 @@ def build_math(rng: np.random.Generator, difficulty: Difficulty, error: ErrorCla
     else:  # compare
         ca, cb = cats[0], cats[1]
         la, lb = lines([ca], qtr), lines([cb], qtr)
-        ta, tb = sum(x for _, x in la), sum(x for _, x in lb)
+        ta, tb = math.fsum(x for _, x in la), math.fsum(x for _, x in lb)
         # Control the gap: hard comparisons are close, easy ones are far apart.
         gap = {Difficulty.EASY: 0.35, Difficulty.MEDIUM: 0.12, Difficulty.HARD: 0.025}[difficulty]
         target_tb = ta * (1 + gap * (1 if rng.random() < 0.5 else -1))
@@ -364,7 +365,7 @@ def build_math(rng: np.random.Generator, difficulty: Difficulty, error: ErrorCla
             if r["line_id"] == lid:
                 r["amount"] = new_amt
         lb = lines([cb], qtr)
-        ta, tb = round(sum(x for _, x in la), 2), round(sum(x for _, x in lb), 2)
+        ta, tb = round(math.fsum(x for _, x in la), 2), round(math.fsum(x for _, x in lb), 2)
         quantities["c1"] = {"label": ca, "quarter": qtr, "agg": "sum", "lines": la, "value": ta, "shown_total": ta}
         quantities["c2"] = {"label": cb, "quarter": qtr, "agg": "sum", "lines": lb, "value": tb, "shown_total": tb}
         task_q["c1"] = {"agg": "sum", "quarter": qtr, "categories": [ca]}

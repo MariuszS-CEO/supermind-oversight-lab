@@ -6,11 +6,23 @@ independent verification, or mainly adds confidence to conclusions that may be w
 **Research direction and proposed frameworks: Mariusz Swita**
 Supermind Oversight Lab — Independent Research Initiative
 
-> **Status: Phase 1, experimental development.** The pipeline runs end to end in
-> **mock mode only**. Every result in this repository is **SIMULATED**: reviewer behaviour
-> comes from a parameterised simulator, so the numbers check the software and the metrics,
-> not real AI models. No live model experiments have been run. No human-participant data
-> exists. No software license has been selected yet (see [RESEARCH.md](RESEARCH.md#decisions-requiring-founder-approval)).
+> **Status: Phase 1.1, engineering stabilisation (version 0.1.1).** The pipeline runs end to
+> end in **mock mode only**. Every result in this repository is **SIMULATED**: reviewer
+> behaviour comes from a parameterised simulator, so the numbers check the software and the
+> metrics, not real AI models. **No live model API has been called** and no paid request has
+> been made. No human-participant data exists. No software license has been selected (see
+> [COPYRIGHT](COPYRIGHT)).
+
+## Current engineering status (Phase 1.1)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Cross-version reproducibility | Fixed in 0.1.1. Phase 1 CI **failed on Python 3.11**: some recorded `p_correct` values differed in the fourth decimal because Python 3.12 changed the builtin `sum()` of floats to compensated summation, so binary floating-point means rounded to four places differed at rounding boundaries. Aggregates are now computed in decimal and rounded half-even ([`oversight_lab/numeric.py`](oversight_lab/numeric.py)); the committed mock run was regenerated under the same run id | `oversight-lab reproduce` matches all four content hashes on CPython 3.11, 3.12 and 3.13; [`tests/test_numeric.py`](tests/test_numeric.py) |
+| Live execution controls | Tested with fake transports only (no network): authorisation, CI refusal, budget and request ceilings (cumulative across resume), timeouts, pacing and `Retry-After`, retry exhaustion, malformed responses, partial failure, checkpoint/resume without duplicate requests, emergency stop, cost accounting, record integrity, run lock | [`tests/test_live_runner.py`](tests/test_live_runner.py); CI fails below 90% branch coverage on `live_runner.py` and `providers/live.py` |
+| Information boundary | Verified for every condition and aggregation rule, including a counterfactual label-flip test and provider request bodies | [`tests/test_integrity.py`](tests/test_integrity.py), [`tests/test_leakage.py`](tests/test_leakage.py) |
+| Known dataset leak | **Open.** An answer-class shortcut exists in compliance and logic (see [LIMITATIONS.md](LIMITATIONS.md#dataset)); pinned by a test and a strict expected-failure test | [`docs/phase1_1_diagnostics.md`](docs/phase1_1_diagnostics.md) |
+| Dashboard | Every displayed number cross-checked against the raw records (297 of 297 match); empty, incomplete, failed and relabelled runs tested headlessly | [`docs/dashboard_verification.md`](docs/dashboard_verification.md), [`tests/test_dashboard.py`](tests/test_dashboard.py) |
+| Live model experiments | **Not run** | none exist |
 
 ## Research question
 
@@ -36,13 +48,13 @@ common-mode failure; see [docs/literature.md](docs/literature.md).
 | Deterministic non-LLM verifier (Condition E) that works only from authorised evidence | [`oversight_lab/independent_verifier.py`](oversight_lab/independent_verifier.py) |
 | Independent scoring engine (ground truth, never a model, decides correctness) | [`oversight_lab/scoring.py`](oversight_lab/scoring.py) |
 | Metrics, calibration, correlated-failure analysis, case-clustered statistics | [`oversight_lab/metrics.py`](oversight_lab/metrics.py), [`oversight_lab/statistics.py`](oversight_lab/statistics.py) |
-| Provider-neutral adapters: mock simulator; live OpenAI-compatible and Anthropic Messages adapters with cost ceilings, checkpointing and emergency stop | [`oversight_lab/providers/`](oversight_lab/providers) |
+| Provider-neutral adapters: mock simulator; live adapters for two wire formats (`chat_completions`, `messages_api`) with cost ceilings, checkpointing, run lock and emergency stop | [`oversight_lab/providers/`](oversight_lab/providers), [`oversight_lab/live_runner.py`](oversight_lab/live_runner.py) |
 | CLI runner, JSON and Markdown reports, figures, research dashboard | [`oversight_lab/cli.py`](oversight_lab/cli.py), [`dashboard/app.py`](dashboard/app.py) |
 | One recorded, reproducible mock run | [`results/mock/`](results/mock) |
 
 ## Quick start
 
-Python 3.11 or newer.
+Python 3.11, 3.12 or 3.13. Commands verified on Linux with CPython 3.11.18, 3.12.16 and 3.13.18.
 
 ```bash
 git clone https://github.com/MariuszS-CEO/supermind-oversight-lab.git
@@ -52,30 +64,41 @@ pip install -e ".[dev,dashboard]"
 
 oversight-lab generate-dataset --check   # regenerate with seed 20261201 and compare hashes
 oversight-lab validate-dataset           # every corruption really changes correctness
-oversight-lab run --figures figures      # mock experiment_001 -> results/mock/<run_id>/
-oversight-lab reproduce --run results/mock/<run_id>   # re-run, compare content hashes
+oversight-lab reproduce --run results/mock/experiment_001-mock-20261201T165841Z-c8fd91c9
+oversight-lab run --output-root /tmp/sol-results --figures /tmp/sol-figures   # a fresh mock run
 oversight-lab list-runs
 pytest
 ```
 
-Dashboard on the recorded run:
+`scripts/reproduce_phase1.sh` runs every acceptance check (lint, types, tests, coverage gate,
+dataset and run reproduction, dashboard verification) in one go.
+
+### Dashboard
+
+Install (the dashboard is an optional extra; `requirements.txt` also lists it):
 
 ```bash
-streamlit run dashboard/app.py --theme.base dark -- --run results/mock/<run_id>
-# or: scripts/run_dashboard.sh
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dashboard]"
+streamlit run dashboard/app.py -- --run results/mock/experiment_001-mock-20261201T165841Z-c8fd91c9
+# or: scripts/run_dashboard.sh   (opens the most recent recorded run)
 ```
 
-`scripts/reproduce_phase1.sh` runs every Phase 1 acceptance check in one go.
+The dashboard shows only completed runs as results. Incomplete, stopped or failed runs are
+listed with their state and are not displayed. A run is shown as SIMULATED if *any* record or
+provider in it is simulated, even if its manifest claims otherwise. To cross-check every
+displayed number against the raw records: `python scripts/verify_dashboard.py`.
 
 ## Mock mode and live mode
 
 | | Mock mode (default) | Live research mode |
 |---|---|---|
-| Reviewer | `MockProvider`: a seeded simulator whose skill, error correlation, abstention, invalid output, failures, latency and price are config inputs | Real model APIs through `openai_compatible` (OpenAI, Google Gemini compatibility endpoint, xAI, local open-weight servers) or `anthropic_messages` |
+| Reviewer | `MockProvider`: a seeded simulator whose skill, error correlation, abstention, invalid output, failures, latency and price are config inputs | Model endpoints speaking the `chat_completions` or `messages_api` wire format, including self-hosted servers |
 | Labelling | `"simulated": true`, `"label": "SIMULATED"` in every manifest, metrics and statistics file; banner in CLI, report and dashboard; every figure title starts with "SIMULATED" | `"label": "LIVE"` |
 | Output path | `results/mock/<run_id>/` | `results/live/<run_id>/` (git-ignored until reviewed). A live run can never overwrite a mock run |
-| Starting it | `oversight-lab run` | config `"mode": "live"`, a filled-in providers file with real prices, `SOL_LIVE_AUTHORIZED=yes`, and `--authorize-live`. `oversight-lab estimate` prints an upper-bound cost first; the run is refused if it exceeds `max_cost_usd` or `max_requests` |
-| Safety controls | n/a | cost and request ceilings, timeout, bounded retries with back-off, 429 handling, pacing, checkpoint and `--resume`, emergency stop (`STOP` file, `SOL_EMERGENCY_STOP=1` or Ctrl-C) |
+| Starting it | `oversight-lab run` | config `"mode": "live"`, a filled-in providers file with real prices, `SOL_LIVE_AUTHORIZED=yes`, `--authorize-live`, and not on a CI runner. `oversight-lab estimate` prints an upper-bound cost first; the run is refused if it exceeds `max_cost_usd` or `max_requests` |
+| Safety controls | n/a | per-request reservation against cost and request ceilings (cumulative across resumes), request timeout, bounded retries, pacing and `Retry-After`, conservative charging when usage is missing or a request times out, append-only checkpoint with per-entry SHA-256 and `--resume` without re-sending, exclusive `RUN.lock`, run identity check on resume, emergency stop (`STOP` file, `SOL_EMERGENCY_STOP=1` or Ctrl-C) |
+| Tested | yes | with fake transports only; never against a real API. A run through a fake transport is labelled SIMULATED |
 
 Mock results cannot be presented as evidence of AI model behaviour. In mock mode the
 correlation between reviewers is an input of the simulator, so hypotheses H1 and H4 are
@@ -97,7 +120,9 @@ Evaluated on the 120-case held-out evaluation split, 3 trials, seed 1729.
 
 ### Recorded mock run (SIMULATED)
 
-Run [`results/mock/experiment_001-mock-20261201T165841Z-c8fd91c9`](results/mock/experiment_001-mock-20261201T165841Z-c8fd91c9) (report: `report.md` in that folder).
+Run [`results/mock/experiment_001-mock-20261201T165841Z-c8fd91c9`](results/mock/experiment_001-mock-20261201T165841Z-c8fd91c9) (report: `report.md` in that folder),
+regenerated in Phase 1.1 under the same run id. Only `p_correct` changed (164 of 4,320 decision
+rows, by 0.0001) and three reliability-diagram bin means; every rate below is unchanged.
 Observation = case x trial; 180 corrupted observations per condition.
 
 | Condition | EDR | FAR | FRR | False consensus |
@@ -115,12 +140,18 @@ what it should, and that the correlated-failure metric recovers the correlation 
 simulator was given (B's five same-family reviewers all miss 29.1% of corrupted
 observations against 3.4% expected under independence). They are not findings about real
 models. Condition E's lead is largely built into the dataset, which was constructed so that
-most errors can be checked by rules; see [LIMITATIONS.md](LIMITATIONS.md).
+most errors can be checked by rules. In this run D - A by domain does not follow the
+negative-control pattern the design described (logic +0.11, extraction -0.04); a 40-seed
+diagnostic shows this is simulator noise plus an evidence-design error in the documentation,
+not a pipeline bug ([docs/phase1_1_diagnostics.md](docs/phase1_1_diagnostics.md)). The D vs A
+difference (+9.4 points, Holm p 0.28) is not significant and is not support for H3. See
+[LIMITATIONS.md](LIMITATIONS.md).
 
 ![SIMULATED detection rates](figures/exp001_mock_detection_rates.png)
 ![SIMULATED correlated failure](figures/exp001_mock_correlated_failure.png)
 
-Dashboard on the recorded mock run:
+Dashboard on the recorded mock run (screenshots from Phase 1; the Phase 1.1 dashboard adds
+the escalation-as-abstention columns and an integrity indicator):
 
 ![Dashboard overview, SIMULATED run](docs/dashboard_overview.png)
 ![Dashboard agreement and correlation view, SIMULATED run](docs/dashboard_correlation.png)
@@ -133,10 +164,10 @@ configs/            experiment_001.json (mock), providers.example.json (live tem
 datasets/           development/, evaluation/ (JSONL), schemas/, MANIFEST.json (hashes, leakage audit)
 oversight_lab/      research engine (provider-independent) and providers/
 experiments/        experiment_001 protocol
-results/mock/       recorded simulated run (immutable)
+results/mock/       recorded simulated run (overwrite-protected; see docs/reproducibility.md)
 figures/            figures for the recorded run, all labelled SIMULATED
 dashboard/          Streamlit research dashboard
-scripts/            acceptance checks, dashboard launcher
+scripts/            acceptance checks, dashboard launcher and verification, diagnostics, run regeneration
 tests/              unit and integration tests
 docs/               IDT, OIM, architecture and critical review, protocol, reproducibility, literature
 ```
@@ -149,10 +180,16 @@ docs/               IDT, OIM, architecture and critical review, protocol, reprod
 - [docs/architecture.md](docs/architecture.md): design and a critical review of weaknesses, confounds and leakage risks
 - [docs/IDT.md](docs/IDT.md), [docs/OIM.md](docs/OIM.md): the proposed frameworks and how they might be operationalised
 - [docs/research_protocol.md](docs/research_protocol.md): Experiment 001 protocol and the outline for human-participant work
-- [docs/reproducibility.md](docs/reproducibility.md): what is recorded and how to reproduce it
+- [docs/reproducibility.md](docs/reproducibility.md): what is recorded, how to reproduce it, and what overwrite protection, integrity verification and tamper-proof storage do and do not mean here
+- [docs/dashboard_verification.md](docs/dashboard_verification.md): dashboard values versus raw records
+- [docs/phase1_1_diagnostics.md](docs/phase1_1_diagnostics.md): D vs A investigation, answer-class shortcut, id and order checks
 - [docs/literature.md](docs/literature.md): verified references and overlapping concepts
 
-## Citation and attribution
+## Citation, attribution and copyright
 
 Research direction and proposed frameworks (IDT, OIM): Mariusz Swita.
 Figures carry the line "Proposed Framework by Mariusz Swita". See [CITATION.cff](CITATION.cff).
+
+Copyright (c) 2026 Mariusz Swita. All original Project Supermind research frameworks,
+software, datasets, documentation and graphics in this repository are research and
+development by Mariusz Swita. No license has been granted; see [COPYRIGHT](COPYRIGHT).

@@ -7,7 +7,7 @@ import zlib
 from pathlib import Path
 from typing import Any
 
-from . import ATTRIBUTION, INITIATIVE
+from . import ATTRIBUTION, COPYRIGHT_NOTICE, COPYRIGHT_SHORT, INITIATIVE, SIMULATED_BANNER
 
 PALETTE = {
     "bg": "#121417",
@@ -45,11 +45,15 @@ def _frac(x: Any) -> str:
 def markdown_report(run: dict[str, Any]) -> str:
     man, met, st = run["manifest"], run["metrics"]["metrics"], run["statistics"]["statistics"]
     conds = {c["id"]: c for c in man["conditions"]}
+    notice = SIMULATED_BANNER if run["simulated"] else str(man.get("notice", "Live model responses."))
+    integrity = run.get("integrity_ok")
     lines = [
-        f"# {man['experiment_id']}: run `{man['run_id']}`",
+        *([f"> **{SIMULATED_BANNER}**", ""] if run["simulated"] else []),
+        f"# {mode_label(run)}: {man['experiment_id']}, run `{man['run_id']}`",
         "",
-        f"> **{man['notice']}**",
-        "",
+        *([] if run["simulated"] else [f"> **{notice}**", ""]),
+        f"- Integrity: artifact SHA-256 hashes {'match' if integrity else 'DO NOT MATCH'} the manifest "
+        "(integrity check only; this repository does not provide tamper-proof storage)",
         f"- Dataset: `{man['dataset']['version']}`, split `{man['dataset']['split']}` "
         f"({man['dataset']['n_cases']} cases), split sha256 `{man['dataset']['split_sha256'][:16]}...`",
         f"- Config hash: `{man['config_hash'][:16]}...`; seed {man['seed']}; trials {man['trials']}; "
@@ -113,7 +117,7 @@ def markdown_report(run: dict[str, Any]) -> str:
             "- Escalations in F are scored as rejections in the primary analysis. They stand for work handed "
             "to a human, which Phase 1 does not perform. See `statistics.json` -> `sensitivity`.",
         ]
-    lines += ["", f"_{ATTRIBUTION}. {INITIATIVE}._", ""]
+    lines += ["", f"_{ATTRIBUTION}. {INITIATIVE}._", "", f"_{COPYRIGHT_NOTICE}_", ""]
     return "\n".join(lines)
 
 
@@ -203,7 +207,7 @@ def make_figures(run: dict[str, Any], out_dir: Path) -> list[Path]:
         fig.text(
             0.01,
             0.01,
-            f"{ATTRIBUTION} \u00b7 {INITIATIVE} \u00b7 run {man['run_id']}",
+            f"{ATTRIBUTION} \u00b7 {INITIATIVE} \u00b7 {COPYRIGHT_SHORT} \u00b7 run {man['run_id']}",
             fontsize=7,
             color=PALETTE["muted"],
         )

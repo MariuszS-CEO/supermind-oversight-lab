@@ -19,7 +19,7 @@ from oversight_lab.reviewers import parse_response, review
 from oversight_lab.schemas import EvidenceAccess, authorized_view
 
 
-def _cfg(adapter="openai_compatible", price=1.0):
+def _cfg(adapter="chat_completions", price=1.0):
     return LiveModelConfig(
         adapter=adapter,
         model_id="test-model",
@@ -35,14 +35,12 @@ def _req(cases):
     return ProviderRequest(request_id="r1", model_id="test-model", system_prompt="s", user_prompt="u", view=v)
 
 
-def test_live_requires_explicit_authorisation(monkeypatch):
-    monkeypatch.delenv("SOL_LIVE_AUTHORIZED", raising=False)
+def test_live_requires_explicit_authorisation():
     with pytest.raises(PermissionError):
-        assert_live_authorized(True)
-    monkeypatch.setenv("SOL_LIVE_AUTHORIZED", "yes")
+        assert_live_authorized(True, {})
     with pytest.raises(PermissionError):
-        assert_live_authorized(False)
-    assert_live_authorized(True)
+        assert_live_authorized(False, {"SOL_LIVE_AUTHORIZED": "yes"})
+    assert_live_authorized(True, {"SOL_LIVE_AUTHORIZED": "yes"})
 
 
 def test_live_rejects_missing_prices(tmp_path):
@@ -51,7 +49,7 @@ def test_live_rejects_missing_prices(tmp_path):
         LiveProvider(_cfg(price=0), guard)
 
 
-def test_fake_transport_openai_and_anthropic(cases, tmp_path, monkeypatch):
+def test_fake_transport_both_wire_formats(cases, tmp_path, monkeypatch):
     monkeypatch.setenv("SOL_TEST_KEY", "x")
     body_oa = {
         "choices": [{"message": {"content": '{"verdict":"accept","confidence":0.8}'}}],
@@ -69,8 +67,9 @@ def test_fake_transport_openai_and_anthropic(cases, tmp_path, monkeypatch):
 
     guard = LiveGuard(LiveLimits(max_cost_usd=1, max_requests=10, min_interval_s=0), tmp_path / "STOP")
     rep = LiveProvider(_cfg(), guard, transport).complete(_req(cases))
-    assert rep.input_tokens == 100 and not rep.simulated and rep.cost_usd == pytest.approx(110 / 1e6)
-    rep2 = LiveProvider(_cfg("anthropic_messages"), guard, transport).complete(_req(cases))
+    # A fake transport is never live evidence: the reply is labelled simulated.
+    assert rep.input_tokens == 100 and rep.simulated and rep.cost_usd == pytest.approx(110 / 1e6)
+    rep2 = LiveProvider(_cfg("messages_api"), guard, transport).complete(_req(cases))
     assert "reject" in rep2.raw_text and seen[1][0].endswith("/v1/messages")
     assert guard.requests == 2
 

@@ -32,6 +32,7 @@ class ProviderReply(BaseModel):
     output_tokens: int
     latency_ms: float
     cost_usd: float
+    cost_is_estimate: bool = False
     simulated: bool
     provider: str
     model_id: str

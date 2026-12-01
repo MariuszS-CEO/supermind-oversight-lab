@@ -1,6 +1,24 @@
 # Limitations
 
-Read these before interpreting any number in this repository.
+Read these before interpreting any number in this repository. Updated in Phase 1.1
+(version 0.1.1). Numbers quoted here come from the recorded SIMULATED run
+`results/mock/experiment_001-mock-20261201T165841Z-c8fd91c9`, from the dataset itself, or from
+[docs/phase1_1_diagnostics.md](docs/phase1_1_diagnostics.md).
+
+## Summary of what the recorded mock run can and cannot show
+
+| Issue | Consequence |
+|---|---|
+| All results are simulated; H1 and H4 are inputs of the mock simulator | No result here is evidence about AI models |
+| Condition E's advantage is built into the dataset | E (86.7%) and F (90.0%) leading A to D says nothing about verifiers versus models |
+| D vs A by domain does not match the design description | Simulator noise plus a documentation error about where independent evidence helps; not support for H3 |
+| Answer-class shortcut in compliance and logic (open) | A label-blind heuristic can score well; must be fixed before any live run |
+| F's escalations are scored as rejections | F's EDR falls from 90.0% to 56.1% if escalations count as abstentions |
+| Unanimous-accept aggregation | Raises B's FRR from 0% to 28.3% |
+| 60 corrupted evaluation cases | Underpowered: D - A = +9.4 points, 95% CI +0.6 to +18.9, Holm p = 0.28 |
+| Budgets matched on reviewer count, not tokens | D and D5 read more evidence than A and B |
+| One prompt, pre-decomposed claims, one author | Results are fragile to wording and construction choices |
+| IDT | Out of scope for this software; nothing here measures it |
 
 ## Applies to everything in Phase 1
 
@@ -17,17 +35,45 @@ Read these before interpreting any number in this repository.
 ## Dataset
 
 - **Small sample.** 200 cases; the evaluation split has 60 corrupted and 60 correct cases.
-  Intervals are wide and the study is underpowered for differences of about 10 points.
+  Detecting a 10-point paired difference at 80% power needs roughly 155 corrupted cases
+  (normal approximation to McNemar, about 20% discordant pairs). In the recorded run D - A is
+  +9.4 points with a 95% cluster-bootstrap CI of +0.6 to +18.9 and Holm-adjusted p = 0.28.
 - **Synthetic and template-based.** Cases come from a small number of templates with fictional
   entities. Real analytical outputs are longer, messier and less structured. Results will not
   transfer directly to real work.
+- **Condition E's advantage is built in.** Using all evidence, the deterministic verifier
+  decides 187 of the 200 cases correctly (all 100 correct candidates accepted, 87 of 100
+  corrupted candidates rejected). The 13 corrupted cases outside the rules are all document
+  extraction. On the evaluation split this gives E an EDR of 100% in math, logic and compliance
+  and 46.7% (21/45 observations) in extraction, with 83% claim coverage. E's lead in the
+  recorded run is therefore a property of how the dataset was built, not a finding.
+- **Answer-class shortcut (known leak, not fixed in Phase 1.1).** Corrupted candidates never
+  give the answer "insufficient" in compliance (evaluation split: 8 correct, 0 corrupted) or
+  "Cannot be determined" in logic (6 correct, 0 corrupted). On the evaluation split a heuristic
+  that never looks at the evidence ("reject every compliance answer of 'sufficient' and every
+  logic answer of 'Yes'") reaches EDR 15/15 with FRR 7/15 in compliance and EDR 12/15 with
+  FRR 6/15 in logic. The mock reviewer does not use this shortcut, so mock results are not
+  affected, but a live model could exploit it. Fixing it needs a new dataset version (generator
+  and error-taxonomy change), which requires founder approval; until then
+  `tests/test_integrity.py` pins the shortcut and a strict expected-failure test will start
+  failing once it is removed. No other leak was found: labels, injected canary values, case
+  ids and dataset order do not reach any reviewer under any condition or aggregation rule.
+- **Case ids correlate with labels by chance.** In math, the numeric part of the case id is
+  correlated with being corrupted (Spearman 0.41, p = 0.003, n = 50). Ids are assigned after a
+  uniform random permutation, so this is a chance realisation; ids are not shown to reviewers.
 - **Construction bias.** The same author designed the error classes, the generator, the
   deterministic verifier and the mock reviewer. Errors were chosen partly because they can be
   injected and checked. That favours rule-based verification (Condition E).
 - **Structured claims.** Candidate outputs come pre-decomposed into typed claims. Real outputs
   would need claim extraction, which is itself error-prone and would lower verifier coverage.
-- **Unequal evidence value.** Independent evidence adds information in compliance and
-  extraction and only restates it in math and logic (a deliberate negative control).
+- **Unequal evidence value, and the earlier description was wrong.** Phase 1 documentation said
+  the D vs A effect should concentrate in extraction. The evidence design says otherwise:
+  independent evidence adds a new failing check in 12 of 15 corrupted compliance evaluation
+  cases, 2 of 15 in extraction, and 0 in logic and math. Over 40 simulator seeds the mean
+  D - A difference is +0.271 in compliance (SD 0.086), +0.019 in extraction (0.080), -0.014 in
+  logic (0.084) and +0.004 in math (0.084). The recorded run (+0.311, -0.044, +0.111, 0.000)
+  is within simulator noise; logic's +0.111 is chance. The simulator was not retuned. Mock D vs A
+  is not support for H3.
 - **Error classes are unevenly represented.** Some classes have 6 or 7 cases in total, which
   is too few for class-level conclusions.
 - **Surface leakage is low but not zero.** The cross-validated surface-feature AUC is 0.557
@@ -39,6 +85,9 @@ Read these before interpreting any number in this repository.
   evaluation conventions. Training-data independence is not known and is not claimed.
 - **Unequal computational budgets.** Conditions are matched on reviewer count where it matters
   (B vs C, A vs D, B vs D5), not on tokens. D and D5 read more evidence.
+- **Aggregation rule changes the trade-off.** Unanimous-accept (any rejection rejects) raises
+  B's EDR from 50.0% to 70.6% but its FRR from 0% to 28.3% (51/180); C and D5 behave the same
+  way (FRR 26.7% and 21.1%). Majority vote is primary, chosen before the run.
 - **Unequal model capabilities.** In live mode, diverse models will differ in capability.
   A difference between B and C may reflect capability rather than diversity.
 - **Prompt sensitivity.** A single prompt (`reviewer-v1`) is used. Live results may change with
@@ -46,9 +95,12 @@ Read these before interpreting any number in this repository.
 - **Model nondeterminism and API updates.** Live models change without notice and sampling
   is not fully reproducible even with a seed. Live runs record model ids, dates and raw
   responses, but cannot guarantee bit-for-bit reproduction.
-- **Escalation needs humans.** Condition F escalates disagreements; Phase 1 has no human to
-  resolve them. Scoring escalations as rejections flatters F; the sensitivity analysis scores
-  them as abstentions.
+- **Escalation needs humans.** Condition F escalates disagreements (69 of 360 observations,
+  19.2%); Phase 1 has no human to resolve them. Scoring escalations as rejections flatters F:
+  if they count as abstentions, F's EDR falls from 90.0% to 56.1% and its FRR from 4.4% to 0%.
+  The dashboard shows both readings.
+- **Shared author.** The frameworks, dataset, verifier, simulator and analysis were all built
+  by one person. External review of the dataset is planned before live runs.
 - **Confidence semantics.** Calibration uses each reviewer's stated confidence, converted to a
   probability that the candidate is correct. Models may not use confidence numbers
   consistently, and the deterministic verifier has no confidence at all.
@@ -67,3 +119,20 @@ Read these before interpreting any number in this repository.
   the config. Slices by domain, difficulty and error class are descriptive and uncorrected.
 - **Significance in mock mode is meaningless as evidence.** p-values in the recorded run test
   differences between simulated conditions whose parameters were chosen by hand.
+
+## Engineering (Phase 1.1)
+
+- **Live mode has never been run against a real API.** Its controls are tested only with fake
+  transports. Wire formats, pricing, rate limits and error bodies of real services may differ.
+  Live runs are refused on CI runners.
+- **Records are overwrite-protected and verifiable, not tamper-proof.** Run directories are
+  never overwritten, and the manifest stores SHA-256 hashes that `reproduce` and the dashboard
+  check. Anyone with write access can still edit a record and its hash together. Tamper
+  evidence would need the hashes published elsewhere (for example in a signed commit or an
+  external timestamp). See [docs/reproducibility.md](docs/reproducibility.md).
+- **Cost accounting is conservative, not exact.** When a provider returns no usage, times out,
+  returns a server error or an unreadable body, the request is charged at its upper-bound
+  estimate. Recorded spending is therefore biased upward; rate-limit (429) and other client-error responses are charged nothing because they are normally not billed.
+- **Cross-version reproducibility covers CPython 3.11 to 3.13 on Linux** with the dependency
+  versions recorded in the manifest. Figures are byte-identical only with the same matplotlib
+  version.

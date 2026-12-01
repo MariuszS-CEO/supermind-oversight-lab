@@ -1,9 +1,20 @@
 """Run directories, hashing, manifests and the SQLite audit index.
 
-Completed runs are immutable: a run directory is created exclusively and the code
-refuses to write into an existing one. Mock runs live under ``results/mock/`` and live
-runs under ``results/live/``, so a live run can never overwrite the checked-in
-simulated run.
+Three different guarantees, which must not be confused (see docs/reproducibility.md):
+
+1. *Overwrite protection* (a process guard): a run directory is created with
+   ``mkdir(exist_ok=False)`` and artifacts are opened in exclusive-create mode, so this
+   code refuses to write into a completed run. Anyone with file access can still edit
+   or delete files.
+2. *Integrity verification*: the manifest records SHA-256 hashes of the four
+   deterministic artifacts; :func:`verify_content_hashes` and ``oversight-lab
+   reproduce`` detect accidental or deliberate changes *if* the manifest itself is
+   trusted.
+3. *Tamper-proof storage*: **not provided.** Local disks and Git history can be
+   rewritten, including the manifest. Nothing here is signed or externally anchored.
+
+Mock runs live under ``results/mock/`` and live runs under ``results/live/``, so a live
+run can never overwrite the checked-in simulated run.
 """
 
 from __future__ import annotations
@@ -131,20 +142,109 @@ def build_sqlite_index(run_dir: Path) -> Path:
     return db
 
 
-def load_run(run_dir: Path) -> dict[str, Any]:
-    """Load a completed run for reporting or the dashboard."""
+class RunNotLoadable(Exception):
+    """A run directory is missing, incomplete, failed or unreadable; it must not be shown as a result."""
+
+    def __init__(self, run_dir: Path, state: str, problems: list[str]):
+        super().__init__(f"{run_dir}: {state}: {'; '.join(problems)}")
+        self.run_dir = run_dir
+        self.state = state
+        self.problems = problems
+
+
+REQUIRED_ARTIFACTS = ("manifest.json", *DETERMINISTIC_ARTIFACTS)
+
+
+def run_state(run_dir: Path) -> tuple[str, list[str]]:
+    """Classify a run directory as ``completed``, ``incomplete``, ``failed`` or ``missing``.
+
+    Only ``completed`` runs (manifest with ``status == "completed"`` and every artifact
+    present and parseable) may be reported or displayed as results.
+    """
     run_dir = Path(run_dir)
+    if not run_dir.is_dir():
+        return "missing", ["run directory does not exist"]
+    problems = [f"{n} missing" for n in REQUIRED_ARTIFACTS if not (run_dir / n).exists()]
+    if "manifest.json missing" in problems:
+        has_ckpt = (run_dir / "checkpoint.jsonl").exists()
+        return "incomplete", problems + (["live checkpoint present: run was stopped or crashed"] if has_ckpt else [])
+    try:
+        manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return "failed", [*problems, f"manifest.json unreadable: {exc}"]
+    status = manifest.get("status")
+    if status != "completed":
+        return ("failed" if status == "failed" else "incomplete"), [*problems, f"manifest status is {status!r}"]
+    for name in DETERMINISTIC_ARTIFACTS:
+        p = run_dir / name
+        if not p.exists():
+            continue
+        try:
+            read_jsonl(p) if name.endswith(".jsonl") else json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            problems.append(f"{name} unreadable: {exc}")
+    return ("completed" if not problems else "failed"), problems
+
+
+def simulation_evidence(manifest: dict[str, Any], records: list[dict[str, Any]]) -> list[str]:
+    """Reasons to treat a run as simulated. Any single reason is sufficient.
+
+    The manifest's own ``simulated`` flag is *not* trusted on its own: a run is simulated
+    if its mode is ``mock``, if any provider in the manifest is simulated or is the mock
+    provider, or if any reviewer record says it is simulated or came from the mock provider.
+    """
+    reasons = []
+    if manifest.get("simulated", True) is not False:
+        reasons.append("manifest marks the run as simulated (or does not say)")
+    if manifest.get("mode") != "live":
+        reasons.append(f"mode is {manifest.get('mode')!r}, not 'live'")
+    if manifest.get("label") != "LIVE":
+        reasons.append(f"label is {manifest.get('label')!r}")
+    for prov in manifest.get("providers", []):
+        if len(prov) >= 4 and (prov[3] or prov[1] == "mock"):
+            reasons.append(f"provider {prov[1]}/{prov[2]} is simulated")
+            break
+    for r in records:
+        if r.get("reviewer_index", 0) >= 0 and (r.get("simulated", True) or r.get("provider") == "mock"):
+            reasons.append(f"reviewer record {r.get('request_id')} is simulated")
+            break
+    return reasons
+
+
+def verify_content_hashes(run_dir: Path, manifest: dict[str, Any]) -> dict[str, bool]:
+    """Integrity check: recompute artifact hashes and compare with the manifest (not tamper-proofing)."""
+    recorded = manifest.get("content_hashes", {})
+    actual = content_hashes(run_dir)
+    return {name: recorded.get(name) == actual.get(name) for name in sorted(set(recorded) | set(actual))}
+
+
+def load_run(run_dir: Path) -> dict[str, Any]:
+    """Load a *completed* run for reporting or the dashboard. Raises :class:`RunNotLoadable` otherwise."""
+    run_dir = Path(run_dir)
+    state, problems = run_state(run_dir)
+    if state != "completed":
+        raise RunNotLoadable(run_dir, state, problems)
     manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    records = read_jsonl(run_dir / "reviewer_records.jsonl")
+    reasons = simulation_evidence(manifest, records)
+    integrity = verify_content_hashes(run_dir, manifest)
     return {
         "run_dir": run_dir,
         "manifest": manifest,
-        "simulated": bool(manifest.get("simulated", True)),
-        "records": read_jsonl(run_dir / "reviewer_records.jsonl"),
+        "simulated": bool(reasons),
+        "simulation_reasons": reasons,
+        "integrity": integrity,
+        "integrity_ok": bool(integrity) and all(integrity.values()),
+        "records": records,
         "decisions": read_jsonl(run_dir / "decisions.jsonl"),
         "metrics": json.loads((run_dir / "metrics.json").read_text(encoding="utf-8")),
         "statistics": json.loads((run_dir / "statistics.json").read_text(encoding="utf-8")),
     }
 
 
-def find_runs(root: Path) -> list[Path]:
-    return sorted(p.parent for p in Path(root).glob("*/*/manifest.json"))
+def find_runs(root: Path, include_unfinished: bool = False) -> list[Path]:
+    """Run directories under ``root/<mode>/``. By default only those with a manifest."""
+    root = Path(root)
+    if include_unfinished:
+        return sorted(p for p in root.glob("*/*") if p.is_dir() and p.parent.name in ("mock", "live"))
+    return sorted(p.parent for p in root.glob("*/*/manifest.json"))

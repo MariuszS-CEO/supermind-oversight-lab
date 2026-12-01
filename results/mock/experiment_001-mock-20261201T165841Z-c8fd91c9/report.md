@@ -1,10 +1,11 @@
-# experiment_001: run `experiment_001-mock-20261201T165841Z-c8fd91c9`
-
 > **SIMULATED (mock mode): reviewer behaviour is produced by a parameterised simulator. These numbers are not evidence about any real AI model.**
 
+# SIMULATED (mock run): experiment_001, run `experiment_001-mock-20261201T165841Z-c8fd91c9`
+
+- Integrity: artifact SHA-256 hashes match the manifest (integrity check only; this repository does not provide tamper-proof storage)
 - Dataset: `0.1.0-pilot`, split `evaluation` (120 cases), split sha256 `2e4b496e85584e53...`
 - Config hash: `c8fd91c917b87135...`; seed 1729; trials 3; prompt `reviewer-v1`
-- Source: commit `not-a-git-checkout`, package tree `48496304082421ab...`
+- Source: commit `not-a-git-checkout`, package tree `df9b07d706856178...`
 - Requests: 6480 (0 failed after retries, 125 invalid); cost (simulated) $5.2796
 
 ## Primary metrics (pooled over trials; observation = case x trial)
@@ -48,3 +49,5 @@
 - Escalations in F are scored as rejections in the primary analysis. They stand for work handed to a human, which Phase 1 does not perform. See `statistics.json` -> `sensitivity`.
 
 _Proposed Framework by Mariusz Swita. Supermind Oversight Lab — Independent Research Initiative._
+
+_Copyright (c) 2026 Mariusz Swita. All original Project Supermind research frameworks, software, datasets, documentation and graphics in this repository are research and development by Mariusz Swita._

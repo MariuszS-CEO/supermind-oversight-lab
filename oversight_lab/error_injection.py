@@ -14,6 +14,7 @@ Scenario construction (which evidence exists and what the correct answer is) liv
 from __future__ import annotations
 
 import copy
+import math
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -277,7 +278,7 @@ def _math(draft: CaseDraft, error: ErrorClass, detect: Detectability, rng: np.ra
             if detect is Detectability.SUBTLE and q["agg"] == "sum" and len(q["lines"]) > 2:
                 drop = int(np.argmin([a for _, a in q["lines"]]))
                 q["lines"] = [x for i, x in enumerate(q["lines"]) if i != drop]
-                q["value"] = round(sum(a for _, a in q["lines"]), 2)
+                q["value"] = round(math.fsum(a for _, a in q["lines"]), 2)
                 q["shown_total"] = q["value"]
                 note = "one qualifying line silently omitted; arithmetic internally consistent"
             else:
@@ -298,7 +299,7 @@ def _math(draft: CaseDraft, error: ErrorClass, detect: Detectability, rng: np.ra
         q = spec["quantities"]["c1"]
         alt = draft.context["alt_quarter_lines"]
         q["lines"] = alt
-        q["value"] = round(sum(a for _, a in alt), 2)
+        q["value"] = round(math.fsum(a for _, a in alt), 2)
         q["shown_total"] = q["value"]
         return Injection(render_math(spec), Severity.HIGH, "lines from the wrong quarter aggregated")
     raise ValueError(f"{error} not supported for math")

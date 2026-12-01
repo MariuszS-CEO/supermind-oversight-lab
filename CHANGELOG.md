@@ -3,6 +3,64 @@
 All notable changes are recorded here. Versions follow semantic versioning while the
 project is pre-1.0; the dataset has its own version (`0.1.0-pilot`).
 
+## [0.1.1] - 2026-12-01
+
+Phase 1.1, engineering stabilisation. Mock mode only; no live model API has been called.
+
+### Fixed
+- Cross-version reproducibility. Phase 1 CI failed on Python 3.11 because recorded
+  `p_correct` values differed in the fourth decimal: Python 3.12 changed the builtin `sum()`
+  of floats to compensated summation. Aggregated probabilities are now normalised to six
+  decimals, averaged in `decimal` and rounded half-even (`oversight_lab/numeric.py`); other
+  rounded sums and float sums in the generator and verifier use the same discipline or
+  `math.fsum`. The dataset is unchanged.
+- The confidence-weighted aggregation now abstains on an exact tie instead of depending on
+  floating-point noise.
+- Live execution (`providers/live.py`, `live_runner.py`), none of it previously tested:
+  malformed response bodies crashed the run; responses without usage were charged $0;
+  timeouts and network errors were not caught; `max_retries` was ignored; `Retry-After` was
+  never honoured and an HTTP-date value crashed; resuming reset the budget counters;
+  failed-but-charged requests were re-sent on resume; a truncated checkpoint line crashed
+  resume; two processes could run the same directory; a resume could silently use a changed
+  config or provider set; the Ctrl-C handler was never restored; fake transports produced
+  records marked as live.
+
+### Changed
+- Recorded mock run regenerated under the same run id. Only `p_correct` changed (164 of
+  4,320 decision rows, by 0.0001) plus three reliability-diagram bin means. New content
+  hashes: decisions `037694f3...0f3a`, metrics `3e817a67...ac59`; reviewer records and
+  statistics are unchanged. Report and figures regenerated; every rate is unchanged.
+- Live adapters renamed by wire format: `chat_completions` and `messages_api`. Example
+  provider configuration uses neutral reviewer names.
+- Live mode is refused when `CI` or `GITHUB_ACTIONS` is set. Spending is reserved against
+  the ceilings before each request using its upper-bound estimate, and ceilings are
+  cumulative across resumes. Timeouts, server errors, unreadable bodies and missing usage are
+  charged at the estimate. A run lock (`RUN.lock`), per-entry SHA-256 in the checkpoint and a
+  run identity check on resume were added. Replies from fake transports are marked simulated.
+- Run loading distinguishes completed, incomplete and failed runs and verifies content
+  hashes. A run counts as simulated if any record or provider is simulated, whatever its
+  manifest says. Reports put the SIMULATED banner on the first line.
+- Dashboard: values come from `oversight_lab/dashboard_data.py`; unfinished runs are listed
+  but not shown as results; relabelled and modified runs are flagged; escalation-as-abstention
+  columns added; `--results-root` option.
+- Copyright notice added (README, COPYRIGHT, package, CITATION.cff, pyproject.toml comment,
+  reports and figures). No license has been granted.
+- Documentation corrected: where independent evidence is informative (compliance, not
+  extraction); status, limitations and reproduction commands updated.
+
+### Added
+- Tests: `test_numeric.py`, `test_live_runner.py` (fake transports, no network),
+  `test_integrity.py` (information boundary for every condition and aggregation, label-flip
+  counterfactual, scorer independence, labelling), `test_dashboard.py` (headless).
+- CI: dashboard extra installed, branch coverage, a 90% branch-coverage gate on the live
+  execution modules, and dashboard verification.
+- `scripts/diagnostics.py`, `scripts/verify_dashboard.py`, `scripts/regenerate_committed_run.py`;
+  `docs/phase1_1_diagnostics.md`, `docs/dashboard_verification.md`.
+
+### Known issues
+- Answer-class shortcut in the compliance and logic data (see LIMITATIONS.md). Not fixed:
+  it needs a new dataset version, which requires founder approval. Pinned by tests.
+
 ## [0.1.0] - 2026-12-01
 
 Phase 1, experimental development. Mock mode only.
@@ -21,7 +79,7 @@ Phase 1, experimental development. Mock mode only.
   tokens, cost, coverage) and the candidate indicator Delta_ind.
 - Case-clustered bootstrap, sign-flip permutation and Wilcoxon tests, Holm correction,
   slices and sensitivity analyses.
-- Mock provider; live OpenAI-compatible and Anthropic Messages adapters with cost and
+- Mock provider; live adapters for two chat wire formats with cost and
   request ceilings, retries, pacing, checkpoint/resume and emergency stop (not exercised
   against real APIs).
 - CLI (`oversight-lab`), Markdown report, figures, Streamlit dashboard.

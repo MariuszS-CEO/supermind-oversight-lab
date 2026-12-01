@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Decimal
 from itertools import combinations
 
+from .numeric import complement, dmean, dsum, qround, to_probability
 from .schemas import Decision, ReviewerResponse, VerifierResult
 
 AGGREGATIONS = ("single", "majority", "unanimous_accept", "confidence_weighted")
+P_CORRECT_PLACES = 4
 
 
 @dataclass(frozen=True)
@@ -23,10 +26,25 @@ class Aggregate:
     flagged_claims: tuple[str, ...]
 
 
-def _p_correct(r: ReviewerResponse) -> float | None:
+def p_correct_decimal(r: ReviewerResponse) -> Decimal | None:
+    """Reviewer's implied probability that the candidate is correct, in exact decimal.
+
+    ``accept`` with confidence c gives c; ``reject`` gives ``1 - c`` computed in decimal.
+    Abstentions, invalid responses and failures give ``None``.
+    """
     if r.status != "ok" or r.verdict not in ("accept", "reject") or r.confidence is None:
         return None
-    return r.confidence if r.verdict == "accept" else 1.0 - r.confidence
+    return to_probability(r.confidence) if r.verdict == "accept" else complement(r.confidence)
+
+
+def mean_p_correct(responses: list[ReviewerResponse]) -> float | None:
+    """Mean implied p(correct) over valid votes, rounded half-even to 4 places in decimal."""
+    m = dmean(p for p in (p_correct_decimal(r) for r in responses) if p is not None)
+    return None if m is None else qround(m, P_CORRECT_PLACES)
+
+
+def _p_single(r: ReviewerResponse) -> float | None:
+    return mean_p_correct([r])
 
 
 def aggregate(responses: list[ReviewerResponse], rule: str) -> Aggregate:
@@ -36,8 +54,7 @@ def aggregate(responses: list[ReviewerResponse], rule: str) -> Aggregate:
     votes = [r for r in ok if r.verdict in ("accept", "reject")]
     n_acc = sum(r.verdict == "accept" for r in votes)
     n_rej = len(votes) - n_acc
-    probs = [p for p in (_p_correct(r) for r in votes) if p is not None]
-    p_corr = sum(probs) / len(probs) if probs else None
+    p_corr = mean_p_correct(votes)
     pairs = list(combinations(votes, 2))
     pair_dis = sum(a.verdict != b.verdict for a, b in pairs) / len(pairs) if pairs else None
     flagged = tuple(sorted({c for r in votes if r.verdict == "reject" for c in r.flagged_claims}))
@@ -54,7 +71,9 @@ def aggregate(responses: list[ReviewerResponse], rule: str) -> Aggregate:
     elif rule == "unanimous_accept":
         decision = "accept" if n_rej == 0 else "reject"
     else:
-        score = sum((r.confidence or 0.0) * (1 if r.verdict == "accept" else -1) for r in votes)
+        # Signed confidence sum in decimal: a binary-float sum can be +/-1e-17 instead of 0
+        # on different interpreters and flip an exact tie into accept or reject.
+        score = dsum(to_probability(r.confidence or 0.0) * (1 if r.verdict == "accept" else -1) for r in votes)
         decision = "accept" if score > 0 else "reject" if score < 0 else "abstain"
     return Aggregate(
         decision=decision,
@@ -87,16 +106,16 @@ def hybrid_decision(verifier: VerifierResult, ai: ReviewerResponse) -> HybridOut
     full = verifier.coverage >= 1.0
     if verifier.verdict == "abstain":
         if ai_v in ("accept", "reject"):
-            return HybridOutcome(ai_v, "verifier_abstained_ai_decides", False, _p_correct(ai))
+            return HybridOutcome(ai_v, "verifier_abstained_ai_decides", False, _p_single(ai))
         return HybridOutcome("abstain", "no_basis", False, None)
     if ai_v not in ("accept", "reject"):
         return HybridOutcome(verifier.verdict, "ai_unavailable_verifier_decides", False, None)
     if verifier.verdict == "reject":
         if ai_v == "reject":
-            return HybridOutcome("reject", "both_reject", False, _p_correct(ai))
-        return HybridOutcome("escalate", "verifier_reject_ai_accept", True, _p_correct(ai))
+            return HybridOutcome("reject", "both_reject", False, _p_single(ai))
+        return HybridOutcome("escalate", "verifier_reject_ai_accept", True, _p_single(ai))
     if ai_v == "accept":
         rule = "both_accept_full" if full else "both_accept_partial"
-        return HybridOutcome("accept", rule, False, _p_correct(ai))
+        return HybridOutcome("accept", rule, False, _p_single(ai))
     rule = "verifier_accept_ai_reject" + ("" if full else "_partial")
-    return HybridOutcome("escalate", rule, True, _p_correct(ai))
+    return HybridOutcome("escalate", rule, True, _p_single(ai))

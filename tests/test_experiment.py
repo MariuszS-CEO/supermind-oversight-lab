@@ -114,3 +114,14 @@ def test_cli_generate_check_and_validate(root, monkeypatch):
     monkeypatch.chdir(root)
     assert main(["generate-dataset", "--check"]) == 0
     assert main(["validate-dataset"]) == 0
+
+
+def test_committed_figures_regenerate_byte_identically(root, tmp_path):
+    import matplotlib
+
+    run = load_run(find_runs(root / "results")[0])
+    recorded = run["manifest"]["dependencies"]["matplotlib"]
+    if matplotlib.__version__ != recorded:
+        pytest.skip(f"figures were rendered with matplotlib {recorded}; this environment has {matplotlib.__version__}")
+    for p in make_figures(run, tmp_path):
+        assert p.read_bytes() == (root / "figures" / p.name).read_bytes(), p.name

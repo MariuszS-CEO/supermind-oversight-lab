@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import time
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -15,9 +16,11 @@ from .consensus import aggregate, hybrid_decision
 from .dataset_generator import load_cases
 from .independent_verifier import VERIFIER_VERSION, verify
 from .metrics import compute_all
+from .numeric import qround, round_sum
 from .providers.base import Provider
 from .providers.mock import MockProfile, MockProvider
 from .records import (
+    DETERMINISTIC_ARTIFACTS,
     build_sqlite_index,
     config_hash,
     content_hashes,
@@ -139,12 +142,12 @@ def _decision_row(
         "outcome": s.outcome,
         "localized": s.localized,
         "flagged_claims": sorted(flagged),
-        "p_correct": None if p_correct is None else round(p_correct, 4),
-        "latency_sum_ms": round(sum(lat), 1),
-        "latency_wall_ms": round(max(lat), 1) if lat else 0.0,
+        "p_correct": None if p_correct is None else qround(p_correct, 4),
+        "latency_sum_ms": round_sum(lat, 1),
+        "latency_wall_ms": qround(max(lat), 1) if lat else 0.0,
         "input_tokens": sum(r.input_tokens for r in responses),
         "output_tokens": sum(r.output_tokens for r in responses),
-        "cost_usd": round(sum(r.cost_usd for r in responses), 8),
+        "cost_usd": round_sum((r.cost_usd for r in responses), 8),
         "n_calls": len(responses),
         "n_failures": sum(r.status == "failure" for r in responses),
         "n_invalid": sum(r.status == "invalid" for r in responses),
@@ -162,13 +165,17 @@ def _decision_row(
 
 
 def execute(
-    cfg: dict[str, Any], cases: list[Case], providers: dict[str, Provider], escalation_policy: str = "reject"
+    cfg: dict[str, Any],
+    cases: list[Case],
+    providers: dict[str, Provider],
+    escalation_policy: str = "reject",
+    max_retries: int | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Run every condition on every case for every trial. Returns (records, decisions)."""
     records: list[dict[str, Any]] = []
     decisions: list[dict[str, Any]] = []
     samp = cfg["sampling"]
-    retries = int(cfg.get("max_retries", 2))
+    retries = int(cfg.get("max_retries", 2)) if max_retries is None else int(max_retries)
     for trial in range(1, int(cfg["trials"]) + 1):
         for cond in cfg["conditions"]:
             access = EvidenceAccess(cond["evidence"])
@@ -252,7 +259,7 @@ def execute(
                             flagged,
                             None,
                             [],
-                            {"coverage": round(vr.coverage, 4)},
+                            {"coverage": qround(vr.coverage, 4)},
                             escalation_policy,
                         )
                     )
@@ -270,7 +277,7 @@ def execute(
                             flagged,
                             ho.p_correct,
                             responses,
-                            {"coverage": round(vr.coverage, 4), "hybrid_rule": ho.rule},
+                            {"coverage": qround(vr.coverage, 4), "hybrid_rule": ho.rule},
                             escalation_policy,
                         )
                     )
@@ -343,8 +350,10 @@ def run_experiment(
     providers: dict[str, Provider] | None = None,
     run_id: str | None = None,
     run_dir: Path | None = None,
+    max_retries: int | None = None,
+    extra_manifest: Callable[[], dict[str, Any]] | None = None,
 ) -> Path:
-    """Execute an experiment and write an immutable run directory. Returns its path."""
+    """Execute an experiment and write a new, overwrite-protected run directory. Returns its path."""
     cfg = load_config(config_path)
     base = base or Path(config_path).resolve().parent.parent
     mode = cfg["mode"]
@@ -364,14 +373,17 @@ def run_experiment(
     else:
         if (run_dir / "manifest.json").exists():
             raise FileExistsError(f"{run_dir} is a completed run and cannot be modified")
+        partial = [n for n in DETERMINISTIC_ARTIFACTS if (run_dir / n).exists()]
+        if partial:
+            raise FileExistsError(f"{run_dir} has partial artifacts {partial} without a manifest; inspect manually")
         run_id = run_dir.name
     t0 = time.monotonic()
-    records, decisions = execute(cfg, cases, providers, cfg.get("escalation_policy", "reject"))
+    records, decisions = execute(cfg, cases, providers, cfg.get("escalation_policy", "reject"), max_retries)
     metrics, stats = analyse(cfg, cases, records, decisions)
     label = {
         "simulated": simulated,
         "label": "SIMULATED" if simulated else "LIVE",
-        "notice": SIMULATED_BANNER if simulated else "Live model responses.",
+        "notice": SIMULATED_BANNER if simulated else "Live model responses (not yet reviewed).",
     }
     write_jsonl(run_dir / "reviewer_records.jsonl", records)
     write_jsonl(run_dir / "decisions.jsonl", decisions)
@@ -414,7 +426,7 @@ def run_experiment(
         "api_failures": sum(r["status"] == "failure" for r in records),
         "invalid_responses": sum(r["status"] == "invalid" for r in records),
         "total_requests": sum(r["reviewer_index"] >= 0 for r in records),
-        "cost_usd_total": round(sum(r["cost_usd"] for r in records), 6),
+        "cost_usd_total": round_sum((r["cost_usd"] for r in records), 6),
         "cost_is_simulated": simulated,
         "dependencies": dependency_versions(),
         "execution": {
@@ -422,6 +434,8 @@ def run_experiment(
             "finished_utc": finished.isoformat(timespec="seconds"),
             "wall_seconds": round(time.monotonic() - t0, 2),
         },
+        "max_retries": int(cfg.get("max_retries", 2)) if max_retries is None else int(max_retries),
+        **(extra_manifest() if extra_manifest else {}),
         "content_hashes": content_hashes(run_dir),
     }
     write_json(run_dir / "manifest.json", manifest)

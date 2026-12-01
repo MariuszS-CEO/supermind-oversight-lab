@@ -428,8 +428,8 @@
   },
   "config_hash": "c8fd91c917b87135c35f2437b4627ed08d78c69ed383ee214248614907e43828",
   "content_hashes": {
-    "decisions.jsonl": "d504b35e10d2672a4e49d28d10e383a44e1445212c0bafe7b2dbf5e6389d25d1",
-    "metrics.json": "c127879fa8cd10a6b0ca735c1b9b48fd6428ddad44e5376fdb67729e8a1b32fd",
+    "decisions.jsonl": "037694f3bf77c0b28ebf40e6228928e390043b2fc70ad3165012944bba5f0d3a",
+    "metrics.json": "3e817a67bc479635b237755ba5eb583c63737966e7b9276a02e2e4b8c582ac59",
     "reviewer_records.jsonl": "a8c301c5e916a3985e3a926a67d88c5d2b7111c2597247a88ed303ed0211c759",
     "statistics.json": "4157e990d04cbbc95f7d51138e20eec1ca9f5c1482349b475411b59e86eaa86e"
   },
@@ -455,16 +455,17 @@
   },
   "escalation_policy": "reject",
   "execution": {
-    "finished_utc": "2026-12-01T16:58:43+00:00",
-    "started_utc": "2026-12-01T16:58:41+00:00",
-    "wall_seconds": 2.02
+    "finished_utc": "2026-12-01T17:51:43+00:00",
+    "started_utc": "2026-12-01T17:51:41+00:00",
+    "wall_seconds": 1.89
   },
   "experiment_id": "experiment_001",
   "invalid_responses": 125,
   "label": "SIMULATED",
+  "max_retries": 2,
   "mode": "mock",
   "notice": "SIMULATED (mock mode): reviewer behaviour is produced by a parameterised simulator. These numbers are not evidence about any real AI model.",
-  "package_version": "0.1.0",
+  "package_version": "0.1.1",
   "prompt_version": "reviewer-v1",
   "providers": [
     [
@@ -508,7 +509,7 @@
   "simulated": true,
   "source": {
     "commit": "not-a-git-checkout",
-    "package_tree_sha256": "48496304082421ab0e10eb3a015b7ab51456b89294d9551e95492eb3f56a50c7"
+    "package_tree_sha256": "df9b07d706856178912898149baf1efff7676b157e5f13cc708448485ea947eb"
   },
   "status": "completed",
   "total_requests": 6480,

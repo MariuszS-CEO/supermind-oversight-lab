@@ -7,8 +7,11 @@ abstract: >-
   Independence Margin (OIM) frameworks. Phase 1 contains a synthetic pilot dataset, error
   injection, oversight conditions, an independent scoring engine and a simulated
   (mock-mode) pipeline. It contains no live model results.
+  Copyright (c) 2026 Mariusz Swita. All original Project Supermind research frameworks,
+  software, datasets, documentation and graphics in this repository are research and
+  development by Mariusz Swita. No license has been granted.
 type: software
-version: 0.1.0
+version: 0.1.1
 authors:
   - family-names: Swita
     given-names: Mariusz

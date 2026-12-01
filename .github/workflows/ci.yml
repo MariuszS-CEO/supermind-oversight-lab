@@ -46,8 +46,13 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
           cache-dependency-path: pyproject.toml
-      - run: pip install -e ".[dev]"
-      - run: pytest --cov --cov-report=term-missing
+      - run: pip install -e ".[dev,dashboard]"
+      # Live mode is refused on CI runners (CI/GITHUB_ACTIONS are set); tests use fake transports only.
+      - run: pytest --cov --cov-branch --cov-report=term-missing
+      - name: Branch coverage gate for live execution controls
+        run: coverage report --include="oversight_lab/live_runner.py,oversight_lab/providers/live.py" --fail-under=90
+      - name: Dashboard values match the raw records
+        run: python scripts/verify_dashboard.py
 
   reproducibility:
     name: Dataset and mock run reproduce bit-for-bit

@@ -22,7 +22,7 @@
                                             |
                          metrics ── statistics ── reporting ── dashboard
                                             |
-                           records: results/{mock|live}/<run_id>/  (immutable)
+                           records: results/{mock|live}/<run_id>/  (overwrite-protected)
 ```
 
 ## Modules
@@ -36,13 +36,16 @@
 | `reviewers.py` | Prompt (`reviewer-v1`), response contract and parser, bounded retries |
 | `providers/base.py` | Provider protocol; the core depends only on this |
 | `providers/mock.py` | Simulated reviewers (Gaussian-copula correlation model) |
-| `providers/live.py` | OpenAI-compatible and Anthropic Messages adapters; budget, pacing, emergency stop |
+| `providers/live.py` | `chat_completions` and `messages_api` adapters; `LiveGuard` (reservation against ceilings, pacing, `Retry-After`, emergency stop); CI refusal |
+| `live_runner.py` | live run orchestration: run lock, append-only checkpoint with per-entry hashes, resume without re-sending |
+| `numeric.py` | decimal arithmetic and half-even rounding for recorded values (identical on CPython 3.11 to 3.13) |
+| `dashboard_data.py` | every number the dashboard shows, testable without Streamlit |
 | `live_runner.py` | Cost estimate, authorisation, checkpoint and resume |
 | `consensus.py` | Aggregation rules and the Condition F policy |
 | `scoring.py` | Ground-truth scoring with separate abstention, invalid, failure outcomes |
 | `metrics.py`, `statistics.py` | Section 6 and 7 of METHODOLOGY |
 | `experiment.py` | Orchestration of trials x conditions x cases; manifest |
-| `records.py` | Immutable run directories, hashing, SQLite audit index, loading |
+| `records.py` | Overwrite-protected run directories, hashing, run state, integrity verification, simulation evidence, SQLite audit index, loading |
 | `reporting.py` | Markdown report, figures, PNG metadata stripping |
 | `cli.py` | `oversight-lab` commands |
 
@@ -83,7 +86,7 @@ Design choices:
 | C vs B | Diverse models differ in capability as well as identity | Matched reviewer count; per-model marginal miss rates reported. Live mode should add a capability baseline per model (Condition A per model) before attributing differences to diversity |
 | E vs B | E gets the independent evidence that B does not | Compare E with D5 as well; both see the same evidence |
 | F vs A | F combines evidence, rules, escalation and scoring policy | F vs E isolates the AI reviewer plus escalation; sensitivity analysis for escalation scoring |
-| B rules | Aggregation rule changes EDR and FRR together | Any-reject, majority and confidence-weighted reported on identical responses |
+| B rules | Aggregation rule changes EDR and FRR together | Unanimous-accept (any rejection rejects), majority and confidence-weighted reported on identical responses |
 
 ### Data leakage risks
 
@@ -94,6 +97,11 @@ Design choices:
 - **Evidence leakage.** Independent evidence must not contain the answer. The math and logic
   independent items contain the same inputs, not the computed result; the extraction register
   contains values that a reviewer could match, which is the intended evidence effect.
+- **Answer-class leakage (found in Phase 1.1, open).** Corrupted candidates never give the
+  "insufficient" (compliance) or "Cannot be determined" (logic) answer, so the answer class
+  alone predicts some labels. Needs a dataset revision; pinned by `tests/test_integrity.py`.
+- **Identifier and order leakage.** Case ids and dataset order never reach a reviewer: each
+  request holds one case and no id (tested). Ids correlate with labels by chance in math.
 - **Generator/verifier common mode.** Same author, same assumptions. Hand-computed fixtures in
   tests; the verifier does not import generator code. An external reviewer of the dataset is
   recommended before Phase 2.

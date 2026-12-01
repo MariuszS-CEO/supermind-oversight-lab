@@ -14,6 +14,7 @@ are possible (a common-mode risk documented in ``docs/architecture.md``).
 
 from __future__ import annotations
 
+import math
 import re
 from collections.abc import Iterator
 from datetime import date
@@ -61,7 +62,7 @@ def _rows(kinds: dict[str, list[EvidenceItem]]) -> list[dict[str, Any]]:
 
 def _aggregate(rows: list[dict[str, Any]], q: dict[str, Any]) -> tuple[float, list[str]]:
     sel = [r for r in rows if r["quarter"] == q["quarter"] and r["category"] in q["categories"]]
-    total = sum(float(r["amount"]) for r in sel)
+    total = math.fsum(float(r["amount"]) for r in sel)
     val = total if q["agg"] == "sum" else total / max(len(sel), 1)
     return round(val, 2), sorted(r["line_id"] for r in sel)
 

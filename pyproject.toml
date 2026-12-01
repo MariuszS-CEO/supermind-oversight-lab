@@ -1,3 +1,7 @@
+# Copyright (c) 2026 Mariusz Swita. All original Project Supermind research frameworks, software,
+# datasets, documentation and graphics in this repository are research and development by Mariusz Swita.
+# No license has been granted (see COPYRIGHT); the "license" field is intentionally omitted.
+
 [build-system]
 requires = ["hatchling>=1.24"]
 build-backend = "hatchling.build"
@@ -51,6 +55,7 @@ addopts = "-ra --strict-markers"
 
 [tool.coverage.run]
 source = ["oversight_lab"]
+branch = true
 
 [tool.ruff]
 line-length = 120

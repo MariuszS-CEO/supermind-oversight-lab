@@ -143,7 +143,20 @@ def _exempt(spec: dict[str, Any]) -> dict[Path, set[int]]:
     look1 = set(range(a["design_pool_training"][0], a["design_pool_training"][1] + 1))
     look1 |= set(range(a["audit_look_1"][0], a["audit_look_1"][1] + 1))
     look1 |= {a["audit_bootstrap"], a["audit_permutation"], a["audit_model_random_state"]}
+    # Phase 1.4 development records and their guard code may name only the development seed, the
+    # design pool used for training and the boundaries of the protected ranges (to refuse them).
+    declared = spec["seed_registry"]["declared"]
+    p14 = dev | set(a["design_pool_training"]) | {declared["design"][1]}
+    for key in ("audit", "annotation_reserved_f11", "audit_analysis"):
+        p14 |= set(declared[key])
+    p14_files = {
+        *ROOT.glob("docs/phase1_4_*.md"),
+        *ROOT.glob("results/phase1_4/*"),
+        ROOT / "oversight_lab" / "logic_leakage_wp1.py",
+        ROOT / "tests" / "test_phase1_4_wp1.py",
+    }
     return {
+        **{path: p14 for path in p14_files},
         ROOT / "datasets" / "v0.3" / "MANIFEST.json": dev,
         ROOT / "results" / "leakage_audit_v3" / "looks.json": look1,
         ROOT / "results" / "leakage_audit_v3" / "look_1.json": look1,

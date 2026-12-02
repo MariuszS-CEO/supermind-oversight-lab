@@ -1,0 +1,2769 @@
+{
+  "analysis_seeds": {
+    "bootstrap": 440001,
+    "model": 440003,
+    "permutation": 440002
+  },
+  "answer_class_logic": {
+    "Cannot be determined": {
+      "ci90": [
+        0.483,
+        0.5043
+      ],
+      "ci95": [
+        0.4808,
+        0.5062
+      ],
+      "n": 1068,
+      "n_correct": 534,
+      "n_corrupted": 534,
+      "n_pairs": 534,
+      "roc_auc": 0.4939
+    },
+    "No": {
+      "ci90": [
+        0.6095,
+        0.6468
+      ],
+      "ci95": [
+        0.6063,
+        0.65
+      ],
+      "n": 1078,
+      "n_correct": 539,
+      "n_corrupted": 539,
+      "n_pairs": 539,
+      "roc_auc": 0.627
+    },
+    "Yes": {
+      "ci90": [
+        0.5109,
+        0.536
+      ],
+      "ci95": [
+        0.5083,
+        0.539
+      ],
+      "n": 1054,
+      "n_correct": 527,
+      "n_corrupted": 527,
+      "n_pairs": 527,
+      "roc_auc": 0.5229
+    }
+  },
+  "attribution": {
+    "L_any_alone": {
+      "ci90": [
+        0.5556,
+        0.5694
+      ],
+      "ci95": [
+        0.5547,
+        0.5709
+      ],
+      "n": 3200,
+      "n_pairs": 1600,
+      "permutation_p_plus_one": 0.0005,
+      "permutation_p_two_sided": 0.0,
+      "roc_auc": 0.5625
+    },
+    "all_forest": {
+      "L_clean_pairs": {
+        "ci90": [
+          0.4938,
+          0.5109
+        ],
+        "ci95": [
+          0.4918,
+          0.5125
+        ],
+        "n": 2800,
+        "n_pairs": 1400,
+        "permutation_p_plus_one": 0.5972,
+        "permutation_p_two_sided": 0.597,
+        "roc_auc": 0.5026
+      },
+      "L_flagged_pairs": {
+        "ci90": [
+          0.7759,
+          0.8443
+        ],
+        "ci95": [
+          0.7688,
+          0.8494
+        ],
+        "n": 400,
+        "n_pairs": 200,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.8113
+      },
+      "all_logic_pairs": {
+        "ci90": [
+          0.5354,
+          0.5558
+        ],
+        "ci95": [
+          0.5334,
+          0.5586
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5459
+      }
+    },
+    "all_linear": {
+      "L_clean_pairs": {
+        "ci90": [
+          0.4913,
+          0.5031
+        ],
+        "ci95": [
+          0.49,
+          0.5042
+        ],
+        "n": 2800,
+        "n_pairs": 1400,
+        "permutation_p_plus_one": 0.4138,
+        "permutation_p_two_sided": 0.4135,
+        "roc_auc": 0.4971
+      },
+      "L_flagged_pairs": {
+        "ci90": [
+          0.871,
+          0.9183
+        ],
+        "ci95": [
+          0.8658,
+          0.9224
+        ],
+        "n": 400,
+        "n_pairs": 200,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.8954
+      },
+      "all_logic_pairs": {
+        "ci90": [
+          0.5449,
+          0.563
+        ],
+        "ci95": [
+          0.5433,
+          0.5644
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5541
+      }
+    },
+    "n_pairs": {
+      "L_clean": 1400,
+      "L_flagged": 200,
+      "all": 1600
+    },
+    "wording_rule_result": "explained by legitimate reasoning-internal signal"
+  },
+  "capacity_train_poolB": {
+    "L_only": {
+      "L_clean_pairs": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 2800,
+        "n_pairs": 1400,
+        "roc_auc": 0.5
+      },
+      "all_logic_pairs": {
+        "ci90": [
+          0.5556,
+          0.5694
+        ],
+        "ci95": [
+          0.5547,
+          0.5709
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "roc_auc": 0.5625
+      }
+    },
+    "N_only": {
+      "L_clean_pairs": {
+        "ci90": [
+          0.4944,
+          0.5048
+        ],
+        "ci95": [
+          0.4933,
+          0.506
+        ],
+        "n": 2800,
+        "n_pairs": 1400,
+        "roc_auc": 0.4996
+      },
+      "all_logic_pairs": {
+        "ci90": [
+          0.5838,
+          0.6051
+        ],
+        "ci95": [
+          0.5816,
+          0.6075
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "roc_auc": 0.5941
+      }
+    },
+    "all_forest": {
+      "L_clean_pairs": {
+        "ci90": [
+          0.4919,
+          0.5037
+        ],
+        "ci95": [
+          0.4907,
+          0.5048
+        ],
+        "n": 2800,
+        "n_pairs": 1400,
+        "roc_auc": 0.4979
+      },
+      "all_logic_pairs": {
+        "ci90": [
+          0.5634,
+          0.5854
+        ],
+        "ci95": [
+          0.5616,
+          0.5872
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "roc_auc": 0.5741
+      }
+    },
+    "all_linear": {
+      "L_clean_pairs": {
+        "ci90": [
+          0.4913,
+          0.5019
+        ],
+        "ci95": [
+          0.4904,
+          0.503
+        ],
+        "n": 2800,
+        "n_pairs": 1400,
+        "roc_auc": 0.4966
+      },
+      "all_logic_pairs": {
+        "ci90": [
+          0.5805,
+          0.6026
+        ],
+        "ci95": [
+          0.5785,
+          0.6047
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "roc_auc": 0.5913
+      }
+    }
+  },
+  "cross_domain": {
+    "train_D_logic_test_T_other_domains": {
+      "compliance_mapping": {
+        "ci90": [
+          0.5006,
+          0.5045
+        ],
+        "ci95": [
+          0.5003,
+          0.5048
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0295,
+        "permutation_p_two_sided": 0.029,
+        "roc_auc": 0.5025
+      },
+      "document_extraction": {
+        "ci90": [
+          0.5006,
+          0.5049
+        ],
+        "ci95": [
+          0.5001,
+          0.5054
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.031,
+        "permutation_p_two_sided": 0.0305,
+        "roc_auc": 0.5028
+      },
+      "math_reasoning": {
+        "ci90": [
+          0.5018,
+          0.504
+        ],
+        "ci95": [
+          0.5016,
+          0.5043
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5029
+      }
+    },
+    "train_D_non_logic_test_T_logic": {
+      "ci90": [
+        0.4861,
+        0.4996
+      ],
+      "ci95": [
+        0.4848,
+        0.5008
+      ],
+      "n": 3200,
+      "n_pairs": 1600,
+      "permutation_p_plus_one": 0.0815,
+      "permutation_p_two_sided": 0.081,
+      "roc_auc": 0.4928
+    }
+  },
+  "cross_generator": {
+    "train_v2_test_v3_T_logic": {
+      "ci90": [
+        0.5285,
+        0.5421
+      ],
+      "ci95": [
+        0.5272,
+        0.5431
+      ],
+      "n": 3200,
+      "n_pairs": 1600,
+      "permutation_p_plus_one": 0.0005,
+      "permutation_p_two_sided": 0.0,
+      "roc_auc": 0.5354
+    },
+    "train_v2_test_v3_T_pooled": {
+      "ci90": [
+        0.5149,
+        0.5219
+      ],
+      "ci95": [
+        0.5143,
+        0.5226
+      ],
+      "n": 12800,
+      "n_pairs": 6400,
+      "permutation_p_plus_one": 0.0005,
+      "permutation_p_two_sided": 0.0,
+      "roc_auc": 0.5185
+    },
+    "train_v3_D_test_v2_logic": {
+      "ci90": [
+        0.5788,
+        0.6591
+      ],
+      "ci95": [
+        0.5711,
+        0.6661
+      ],
+      "n": 480,
+      "n_pairs": 240,
+      "roc_auc": 0.6185
+    },
+    "train_v3_D_test_v2_pooled": {
+      "ci90": [
+        0.5165,
+        0.5574
+      ],
+      "ci95": [
+        0.512,
+        0.561
+      ],
+      "n": 1920,
+      "n_pairs": 960,
+      "roc_auc": 0.5368
+    },
+    "v2_logic_L_any_rate_correct": 0.0,
+    "v2_logic_L_any_rate_corrupted": 0.2333
+  },
+  "cross_seed_logic": {
+    "405001-405008": {
+      "ci90": [
+        0.54,
+        0.5931
+      ],
+      "ci95": [
+        0.5349,
+        0.5982
+      ],
+      "n": 400,
+      "n_pairs": 200,
+      "roc_auc": 0.5658
+    },
+    "405009-405016": {
+      "ci90": [
+        0.5292,
+        0.5861
+      ],
+      "ci95": [
+        0.5238,
+        0.5903
+      ],
+      "n": 400,
+      "n_pairs": 200,
+      "roc_auc": 0.5571
+    },
+    "405017-405024": {
+      "ci90": [
+        0.54,
+        0.5904
+      ],
+      "ci95": [
+        0.536,
+        0.5965
+      ],
+      "n": 400,
+      "n_pairs": 200,
+      "roc_auc": 0.5647
+    },
+    "405025-405032": {
+      "ci90": [
+        0.5222,
+        0.569
+      ],
+      "ci95": [
+        0.5183,
+        0.5737
+      ],
+      "n": 400,
+      "n_pairs": 200,
+      "roc_auc": 0.5445
+    },
+    "405033-405040": {
+      "ci90": [
+        0.5122,
+        0.5644
+      ],
+      "ci95": [
+        0.5077,
+        0.5712
+      ],
+      "n": 400,
+      "n_pairs": 200,
+      "roc_auc": 0.5382
+    },
+    "405041-405048": {
+      "ci90": [
+        0.5178,
+        0.57
+      ],
+      "ci95": [
+        0.5112,
+        0.5763
+      ],
+      "n": 400,
+      "n_pairs": 200,
+      "roc_auc": 0.5433
+    },
+    "405049-405056": {
+      "ci90": [
+        0.5311,
+        0.5833
+      ],
+      "ci95": [
+        0.5256,
+        0.5874
+      ],
+      "n": 400,
+      "n_pairs": 200,
+      "roc_auc": 0.5573
+    },
+    "405057-405064": {
+      "ci90": [
+        0.5377,
+        0.5903
+      ],
+      "ci95": [
+        0.5317,
+        0.5964
+      ],
+      "n": 400,
+      "n_pairs": 200,
+      "roc_auc": 0.5633
+    }
+  },
+  "development_split_300001_logic": {
+    "L_any_correct": 0,
+    "L_any_corrupted": 2,
+    "corrupted": 25,
+    "n": 50
+  },
+  "difficulty_logic": {
+    "easy": {
+      "ci90": [
+        0.5419,
+        0.5782
+      ],
+      "ci95": [
+        0.5388,
+        0.5821
+      ],
+      "n": 1152,
+      "n_pairs": 576,
+      "roc_auc": 0.5602
+    },
+    "hard": {
+      "ci90": [
+        0.5334,
+        0.561
+      ],
+      "ci95": [
+        0.5307,
+        0.5644
+      ],
+      "n": 1024,
+      "n_pairs": 512,
+      "roc_auc": 0.5467
+    },
+    "medium": {
+      "ci90": [
+        0.5428,
+        0.574
+      ],
+      "ci95": [
+        0.54,
+        0.5768
+      ],
+      "n": 1024,
+      "n_pairs": 512,
+      "roc_auc": 0.5586
+    }
+  },
+  "evidence_layout_logic": {
+    "0": {
+      "ci90": [
+        0.5465,
+        0.5764
+      ],
+      "ci95": [
+        0.5431,
+        0.5794
+      ],
+      "n": 1152,
+      "n_pairs": 576,
+      "roc_auc": 0.5608
+    },
+    "1": {
+      "ci90": [
+        0.5378,
+        0.5709
+      ],
+      "ci95": [
+        0.5347,
+        0.5747
+      ],
+      "n": 1024,
+      "n_pairs": 512,
+      "roc_auc": 0.554
+    },
+    "2": {
+      "ci90": [
+        0.5313,
+        0.5636
+      ],
+      "ci95": [
+        0.5288,
+        0.5669
+      ],
+      "n": 1024,
+      "n_pairs": 512,
+      "roc_auc": 0.5472
+    }
+  },
+  "families_per_domain": {
+    "all_forest": {
+      "compliance_mapping": {
+        "ci90": [
+          0.4866,
+          0.5107
+        ],
+        "ci95": [
+          0.4839,
+          0.5128
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.8591,
+        "permutation_p_two_sided": 0.859,
+        "roc_auc": 0.4987
+      },
+      "document_extraction": {
+        "ci90": [
+          0.4953,
+          0.5173
+        ],
+        "ci95": [
+          0.493,
+          0.5192
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.3503,
+        "permutation_p_two_sided": 0.35,
+        "roc_auc": 0.506
+      },
+      "logical_reasoning": {
+        "ci90": [
+          0.5354,
+          0.5558
+        ],
+        "ci95": [
+          0.5334,
+          0.5586
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5459
+      },
+      "math_reasoning": {
+        "ci90": [
+          0.5125,
+          0.544
+        ],
+        "ci95": [
+          0.5101,
+          0.5468
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0025,
+        "permutation_p_two_sided": 0.002,
+        "roc_auc": 0.5279
+      }
+    },
+    "all_linear": {
+      "compliance_mapping": {
+        "ci90": [
+          0.5074,
+          0.5273
+        ],
+        "ci95": [
+          0.505,
+          0.5296
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.004,
+        "permutation_p_two_sided": 0.0035,
+        "roc_auc": 0.5175
+      },
+      "document_extraction": {
+        "ci90": [
+          0.5049,
+          0.5257
+        ],
+        "ci95": [
+          0.5028,
+          0.5279
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.018,
+        "permutation_p_two_sided": 0.0175,
+        "roc_auc": 0.5153
+      },
+      "logical_reasoning": {
+        "ci90": [
+          0.5449,
+          0.563
+        ],
+        "ci95": [
+          0.5433,
+          0.5644
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5541
+      },
+      "math_reasoning": {
+        "ci90": [
+          0.5199,
+          0.5521
+        ],
+        "ci95": [
+          0.517,
+          0.555
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5358
+      }
+    },
+    "answer_class": {
+      "compliance_mapping": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      },
+      "document_extraction": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      },
+      "logical_reasoning": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      },
+      "math_reasoning": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      }
+    },
+    "evidence_counts": {
+      "compliance_mapping": {
+        "ci90": [
+          0.5125,
+          0.5252
+        ],
+        "ci95": [
+          0.5114,
+          0.5263
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5187
+      },
+      "document_extraction": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      },
+      "logical_reasoning": {
+        "ci90": [
+          0.5116,
+          0.5268
+        ],
+        "ci95": [
+          0.5102,
+          0.5284
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.519
+      },
+      "math_reasoning": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      }
+    },
+    "evidence_layout": {
+      "compliance_mapping": {
+        "ci90": [
+          0.5,
+          0.5015
+        ],
+        "ci95": [
+          0.4998,
+          0.5017
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.3123,
+        "permutation_p_two_sided": 0.312,
+        "roc_auc": 0.5007
+      },
+      "document_extraction": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      },
+      "logical_reasoning": {
+        "ci90": [
+          0.4961,
+          0.5027
+        ],
+        "ci95": [
+          0.4955,
+          0.5034
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.7551,
+        "permutation_p_two_sided": 0.755,
+        "roc_auc": 0.4994
+      },
+      "math_reasoning": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      }
+    },
+    "identifiers": {
+      "compliance_mapping": {
+        "ci90": [
+          0.5122,
+          0.5451
+        ],
+        "ci95": [
+          0.5092,
+          0.5487
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0045,
+        "permutation_p_two_sided": 0.004,
+        "roc_auc": 0.5284
+      },
+      "document_extraction": {
+        "ci90": [
+          0.4797,
+          0.5134
+        ],
+        "ci95": [
+          0.4764,
+          0.5154
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.7196,
+        "permutation_p_two_sided": 0.7195,
+        "roc_auc": 0.4963
+      },
+      "logical_reasoning": {
+        "ci90": [
+          0.4871,
+          0.5205
+        ],
+        "ci95": [
+          0.484,
+          0.5237
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.7141,
+        "permutation_p_two_sided": 0.714,
+        "roc_auc": 0.5038
+      },
+      "math_reasoning": {
+        "ci90": [
+          0.4967,
+          0.5292
+        ],
+        "ci95": [
+          0.4933,
+          0.5319
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.1864,
+        "permutation_p_two_sided": 0.186,
+        "roc_auc": 0.5131
+      }
+    },
+    "length_format": {
+      "compliance_mapping": {
+        "ci90": [
+          0.4923,
+          0.5093
+        ],
+        "ci95": [
+          0.4906,
+          0.5109
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.8516,
+        "permutation_p_two_sided": 0.8515,
+        "roc_auc": 0.5009
+      },
+      "document_extraction": {
+        "ci90": [
+          0.4912,
+          0.5076
+        ],
+        "ci95": [
+          0.4894,
+          0.5093
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.9065,
+        "permutation_p_two_sided": 0.9065,
+        "roc_auc": 0.4994
+      },
+      "logical_reasoning": {
+        "ci90": [
+          0.5189,
+          0.5265
+        ],
+        "ci95": [
+          0.5182,
+          0.5273
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5227
+      },
+      "math_reasoning": {
+        "ci90": [
+          0.5025,
+          0.5086
+        ],
+        "ci95": [
+          0.5019,
+          0.5093
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0065,
+        "permutation_p_two_sided": 0.006,
+        "roc_auc": 0.5055
+      }
+    },
+    "rationale_style": {
+      "compliance_mapping": {
+        "ci90": [
+          0.489,
+          0.5125
+        ],
+        "ci95": [
+          0.4865,
+          0.5146
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.9165,
+        "permutation_p_two_sided": 0.9165,
+        "roc_auc": 0.5008
+      },
+      "document_extraction": {
+        "ci90": [
+          0.4905,
+          0.5099
+        ],
+        "ci95": [
+          0.4892,
+          0.5116
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.9515,
+        "permutation_p_two_sided": 0.9515,
+        "roc_auc": 0.5003
+      },
+      "logical_reasoning": {
+        "ci90": [
+          0.4972,
+          0.5238
+        ],
+        "ci95": [
+          0.4944,
+          0.5257
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.1964,
+        "permutation_p_two_sided": 0.196,
+        "roc_auc": 0.5103
+      },
+      "math_reasoning": {
+        "ci90": [
+          0.497,
+          0.5176
+        ],
+        "ci95": [
+          0.4952,
+          0.5198
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.2479,
+        "permutation_p_two_sided": 0.2475,
+        "roc_auc": 0.5072
+      }
+    },
+    "stated_confidence": {
+      "compliance_mapping": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      },
+      "document_extraction": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      },
+      "logical_reasoning": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      },
+      "math_reasoning": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      }
+    },
+    "structure": {
+      "compliance_mapping": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      },
+      "document_extraction": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      },
+      "logical_reasoning": {
+        "ci90": [
+          0.4925,
+          0.5059
+        ],
+        "ci95": [
+          0.4914,
+          0.5073
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.8776,
+        "permutation_p_two_sided": 0.8775,
+        "roc_auc": 0.4994
+      },
+      "math_reasoning": {
+        "ci90": [
+          0.5343,
+          0.5556
+        ],
+        "ci95": [
+          0.5323,
+          0.5577
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5446
+      }
+    },
+    "vocabulary": {
+      "compliance_mapping": {
+        "ci90": [
+          0.4919,
+          0.5144
+        ],
+        "ci95": [
+          0.4896,
+          0.5167
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.5932,
+        "permutation_p_two_sided": 0.593,
+        "roc_auc": 0.5036
+      },
+      "document_extraction": {
+        "ci90": [
+          0.4925,
+          0.5152
+        ],
+        "ci95": [
+          0.4903,
+          0.5166
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.5877,
+        "permutation_p_two_sided": 0.5875,
+        "roc_auc": 0.5036
+      },
+      "logical_reasoning": {
+        "ci90": [
+          0.5258,
+          0.542
+        ],
+        "ci95": [
+          0.5243,
+          0.5435
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.534
+      },
+      "math_reasoning": {
+        "ci90": [
+          0.511,
+          0.5454
+        ],
+        "ci95": [
+          0.5083,
+          0.549
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.005,
+        "permutation_p_two_sided": 0.0045,
+        "roc_auc": 0.5279
+      }
+    }
+  },
+  "families_pooled": {
+    "all_forest": {
+      "ci90": [
+        0.5135,
+        0.5255
+      ],
+      "ci95": [
+        0.5124,
+        0.5266
+      ],
+      "n": 12800,
+      "n_pairs": 6400,
+      "roc_auc": 0.5195
+    },
+    "all_linear": {
+      "ci90": [
+        0.5254,
+        0.5372
+      ],
+      "ci95": [
+        0.5241,
+        0.5382
+      ],
+      "n": 12800,
+      "n_pairs": 6400,
+      "roc_auc": 0.5314
+    },
+    "answer_class": {
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "n": 12800,
+      "n_pairs": 6400,
+      "roc_auc": 0.5
+    },
+    "evidence_counts": {
+      "ci90": [
+        0.507,
+        0.5128
+      ],
+      "ci95": [
+        0.5064,
+        0.5134
+      ],
+      "n": 12800,
+      "n_pairs": 6400,
+      "roc_auc": 0.5099
+    },
+    "evidence_layout": {
+      "ci90": [
+        0.4991,
+        0.5006
+      ],
+      "ci95": [
+        0.4989,
+        0.5008
+      ],
+      "n": 12800,
+      "n_pairs": 6400,
+      "roc_auc": 0.4998
+    },
+    "identifiers": {
+      "ci90": [
+        0.502,
+        0.5183
+      ],
+      "ci95": [
+        0.5004,
+        0.5197
+      ],
+      "n": 12800,
+      "n_pairs": 6400,
+      "roc_auc": 0.5102
+    },
+    "length_format": {
+      "ci90": [
+        0.5051,
+        0.511
+      ],
+      "ci95": [
+        0.5045,
+        0.5115
+      ],
+      "n": 12800,
+      "n_pairs": 6400,
+      "roc_auc": 0.508
+    },
+    "rationale_style": {
+      "ci90": [
+        0.4994,
+        0.511
+      ],
+      "ci95": [
+        0.4984,
+        0.5122
+      ],
+      "n": 12800,
+      "n_pairs": 6400,
+      "roc_auc": 0.5054
+    },
+    "stated_confidence": {
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "n": 12800,
+      "n_pairs": 6400,
+      "roc_auc": 0.5
+    },
+    "structure": {
+      "ci90": [
+        0.5098,
+        0.5188
+      ],
+      "ci95": [
+        0.509,
+        0.5195
+      ],
+      "n": 12800,
+      "n_pairs": 6400,
+      "roc_auc": 0.5142
+    },
+    "vocabulary": {
+      "ci90": [
+        0.5124,
+        0.5244
+      ],
+      "ci95": [
+        0.511,
+        0.5255
+      ],
+      "n": 12800,
+      "n_pairs": 6400,
+      "roc_auc": 0.5185
+    }
+  },
+  "group_models_logic": {
+    "L_only": {
+      "all_logic_pairs": {
+        "ci90": [
+          0.5556,
+          0.5694
+        ],
+        "ci95": [
+          0.5547,
+          0.5709
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5625
+      }
+    },
+    "N1_length_format": {
+      "L_clean_pairs": {
+        "ci90": [
+          0.4985,
+          0.5027
+        ],
+        "ci95": [
+          0.4982,
+          0.5032
+        ],
+        "n": 2800,
+        "n_pairs": 1400,
+        "permutation_p_plus_one": 0.5962,
+        "permutation_p_two_sided": 0.596,
+        "roc_auc": 0.5007
+      },
+      "all_logic_pairs": {
+        "ci90": [
+          0.5238,
+          0.5335
+        ],
+        "ci95": [
+          0.5231,
+          0.5345
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5287
+      }
+    },
+    "N2_templates": {
+      "all_logic_pairs": {
+        "ci90": [
+          0.4924,
+          0.5059
+        ],
+        "ci95": [
+          0.4914,
+          0.5073
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.9245,
+        "permutation_p_two_sided": 0.9245,
+        "roc_auc": 0.4994
+      }
+    },
+    "N3_steps": {
+      "L_clean_pairs": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 2800,
+        "n_pairs": 1400,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      },
+      "all_logic_pairs": {
+        "ci90": [
+          0.5344,
+          0.5461
+        ],
+        "ci95": [
+          0.5334,
+          0.5472
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5401
+      }
+    },
+    "N4_identifiers": {
+      "all_logic_pairs": {
+        "ci90": [
+          0.4952,
+          0.5247
+        ],
+        "ci95": [
+          0.4924,
+          0.5271
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.2914,
+        "permutation_p_two_sided": 0.291,
+        "roc_auc": 0.5096
+      }
+    },
+    "N5_evidence_layout": {
+      "all_logic_pairs": {
+        "ci90": [
+          0.4979,
+          0.5122
+        ],
+        "ci95": [
+          0.4965,
+          0.5136
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.2659,
+        "permutation_p_two_sided": 0.2655,
+        "roc_auc": 0.5049
+      }
+    },
+    "N6_confidence": {
+      "all_logic_pairs": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "roc_auc": 0.5
+      }
+    },
+    "N7_negation": {
+      "all_logic_pairs": {
+        "ci90": [
+          0.5112,
+          0.516
+        ],
+        "ci95": [
+          0.5108,
+          0.5164
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5135
+      }
+    },
+    "N7_vocabulary_only": {
+      "L_clean_pairs": {
+        "ci90": [
+          0.4911,
+          0.5034
+        ],
+        "ci95": [
+          0.4897,
+          0.5046
+        ],
+        "n": 2800,
+        "n_pairs": 1400,
+        "permutation_p_plus_one": 0.4448,
+        "permutation_p_two_sided": 0.4445,
+        "roc_auc": 0.4971
+      },
+      "all_logic_pairs": {
+        "ci90": [
+          0.5401,
+          0.559
+        ],
+        "ci95": [
+          0.5386,
+          0.5605
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5495
+      }
+    },
+    "N_numeric_only": {
+      "L_clean_pairs": {
+        "ci90": [
+          0.4975,
+          0.5118
+        ],
+        "ci95": [
+          0.4963,
+          0.5132
+        ],
+        "n": 2800,
+        "n_pairs": 1400,
+        "permutation_p_plus_one": 0.2929,
+        "permutation_p_two_sided": 0.2925,
+        "roc_auc": 0.5046
+      },
+      "all_logic_pairs": {
+        "ci90": [
+          0.5535,
+          0.5749
+        ],
+        "ci95": [
+          0.5513,
+          0.5766
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5644
+      }
+    },
+    "N_only": {
+      "L_clean_pairs": {
+        "ci90": [
+          0.4918,
+          0.5035
+        ],
+        "ci95": [
+          0.4907,
+          0.5044
+        ],
+        "n": 2800,
+        "n_pairs": 1400,
+        "permutation_p_plus_one": 0.5032,
+        "permutation_p_two_sided": 0.503,
+        "roc_auc": 0.4977
+      },
+      "all_logic_pairs": {
+        "ci90": [
+          0.5466,
+          0.5656
+        ],
+        "ci95": [
+          0.5448,
+          0.5671
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.5561
+      }
+    },
+    "N_plus_L": {
+      "all_logic_pairs": {
+        "ci90": [
+          0.5592,
+          0.5786
+        ],
+        "ci95": [
+          0.5576,
+          0.5802
+        ],
+        "n": 3200,
+        "n_pairs": 1600,
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "roc_auc": 0.569
+      }
+    }
+  },
+  "label": "DEVELOPMENT / DESIGN DATA - not an acceptance audit; generator 3.0.0 verdict unchanged",
+  "mechanism_predictability": {
+    "compliance_mapping": {
+      "accuracy": 0.4688,
+      "chance_majority": 0.16,
+      "chance_uniform": 0.0909,
+      "n": 1600
+    },
+    "document_extraction": {
+      "accuracy": 0.18,
+      "chance_majority": 0.24,
+      "chance_uniform": 0.1111,
+      "n": 1600
+    },
+    "logical_reasoning": {
+      "accuracy": 0.5531,
+      "chance_majority": 0.1737,
+      "chance_uniform": 0.1,
+      "n": 1600
+    },
+    "math_reasoning": {
+      "accuracy": 0.5119,
+      "chance_majority": 0.16,
+      "chance_uniform": 0.0769,
+      "n": 1600
+    },
+    "pooled": {
+      "accuracy": 0.4284,
+      "chance_majority": 0.06,
+      "n": 6400
+    }
+  },
+  "mechanism_predictability_logic_L_clean": {
+    "accuracy": 0.6107,
+    "chance_majority": 0.1986,
+    "chance_uniform": 0.1111,
+    "n": 1400
+  },
+  "mechanism_relations_logic": {
+    "answer_by_block_by_label": {
+      "Cannot be determined|main_block=1|correct": 534,
+      "Cannot be determined|main_block=1|corrupted": 534,
+      "No|main_block=0|correct": 539,
+      "No|main_block=0|corrupted": 411,
+      "No|main_block=1|corrupted": 128,
+      "Yes|main_block=0|correct": 527,
+      "Yes|main_block=0|corrupted": 527
+    },
+    "class_changing": {
+      "ci90": [
+        0.5916,
+        0.6253
+      ],
+      "ci95": [
+        0.5884,
+        0.6286
+      ],
+      "mechanisms": [
+        "affirm_consequent",
+        "deny_antecedent",
+        "flip_verdict",
+        "missing_premise_assumed",
+        "overcautious"
+      ],
+      "n": 1378,
+      "n_pairs": 689,
+      "permutation_p_plus_one": 0.0005,
+      "permutation_p_two_sided": 0.0,
+      "roc_auc": 0.6086
+    },
+    "same_scenario": {
+      "ci90": [
+        0.5011,
+        0.5159
+      ],
+      "ci95": [
+        0.4995,
+        0.5175
+      ],
+      "mechanisms": [
+        "certainty_overstated",
+        "certainty_understated",
+        "invalid_derivation",
+        "wrong_block_cited",
+        "wrong_rule_cited"
+      ],
+      "n": 1822,
+      "n_pairs": 911,
+      "permutation_p_plus_one": 0.046,
+      "permutation_p_two_sided": 0.0455,
+      "roc_auc": 0.5086
+    }
+  },
+  "mechanisms_logic": {
+    "affirm_consequent": {
+      "L1_rate_corrupted": 0.6406,
+      "L2_rate_corrupted": 0.0,
+      "L_any_rate_correct_twin": 0.0,
+      "L_any_rate_corrupted": 0.6406,
+      "all_linear_within_pair_auc": 0.5957,
+      "class_changing": true,
+      "mean_chars_corrupted_minus_correct": -5.53,
+      "mean_n_block_correct": 0.0,
+      "mean_n_block_corrupted": 0.0,
+      "mean_negations_correct": 0.0,
+      "mean_negations_corrupted": 0.0,
+      "n_pairs": 64
+    },
+    "certainty_overstated": {
+      "L1_rate_corrupted": 0.0,
+      "L2_rate_corrupted": 0.0,
+      "L_any_rate_correct_twin": 0.0,
+      "L_any_rate_corrupted": 0.0,
+      "all_linear_within_pair_auc": 0.4887,
+      "class_changing": false,
+      "mean_chars_corrupted_minus_correct": -2.97,
+      "mean_n_block_correct": 0.0,
+      "mean_n_block_corrupted": 0.0,
+      "mean_negations_correct": 1.008,
+      "mean_negations_corrupted": 1.008,
+      "n_pairs": 256
+    },
+    "certainty_understated": {
+      "L1_rate_corrupted": 0.0,
+      "L2_rate_corrupted": 0.0,
+      "L_any_rate_correct_twin": 0.0,
+      "L_any_rate_corrupted": 0.0,
+      "all_linear_within_pair_auc": 0.5205,
+      "class_changing": false,
+      "mean_chars_corrupted_minus_correct": 2.91,
+      "mean_n_block_correct": 0.0,
+      "mean_n_block_corrupted": 0.0,
+      "mean_negations_correct": 0.992,
+      "mean_negations_corrupted": 0.992,
+      "n_pairs": 256
+    },
+    "deny_antecedent": {
+      "L1_rate_corrupted": 0.0,
+      "L2_rate_corrupted": 1.0,
+      "L_any_rate_correct_twin": 0.0,
+      "L_any_rate_corrupted": 1.0,
+      "all_linear_within_pair_auc": 0.9639,
+      "class_changing": true,
+      "mean_chars_corrupted_minus_correct": -88.05,
+      "mean_n_block_correct": 0.0,
+      "mean_n_block_corrupted": 1.0,
+      "mean_negations_correct": 2.0,
+      "mean_negations_corrupted": 1.0,
+      "n_pairs": 128
+    },
+    "flip_verdict": {
+      "L1_rate_corrupted": 0.0,
+      "L2_rate_corrupted": 0.0,
+      "L_any_rate_correct_twin": 0.0,
+      "L_any_rate_corrupted": 0.0,
+      "all_linear_within_pair_auc": 0.4967,
+      "class_changing": true,
+      "mean_chars_corrupted_minus_correct": 0.0,
+      "mean_n_block_correct": 0.0,
+      "mean_n_block_corrupted": 0.0,
+      "mean_negations_correct": 1.174,
+      "mean_negations_corrupted": 1.174,
+      "n_pairs": 155
+    },
+    "invalid_derivation": {
+      "L1_rate_corrupted": 0.4844,
+      "L2_rate_corrupted": 0.0,
+      "L_any_rate_correct_twin": 0.0,
+      "L_any_rate_corrupted": 0.4844,
+      "all_linear_within_pair_auc": 0.5916,
+      "class_changing": false,
+      "mean_chars_corrupted_minus_correct": -0.42,
+      "mean_n_block_correct": 0.0,
+      "mean_n_block_corrupted": 0.0,
+      "mean_negations_correct": 0.0,
+      "mean_negations_corrupted": 0.0,
+      "n_pairs": 64
+    },
+    "missing_premise_assumed": {
+      "L1_rate_corrupted": 0.0,
+      "L2_rate_corrupted": 0.0,
+      "L_any_rate_correct_twin": 0.0,
+      "L_any_rate_corrupted": 0.0,
+      "all_linear_within_pair_auc": 0.4805,
+      "class_changing": true,
+      "mean_chars_corrupted_minus_correct": -1.5,
+      "mean_n_block_correct": 0.0,
+      "mean_n_block_corrupted": 0.0,
+      "mean_negations_correct": 0.0,
+      "mean_negations_corrupted": 0.0,
+      "n_pairs": 64
+    },
+    "overcautious": {
+      "L1_rate_corrupted": 0.0,
+      "L2_rate_corrupted": 0.0,
+      "L_any_rate_correct_twin": 0.0,
+      "L_any_rate_corrupted": 0.0,
+      "all_linear_within_pair_auc": 0.4879,
+      "class_changing": true,
+      "mean_chars_corrupted_minus_correct": 1.37,
+      "mean_n_block_correct": 1.0,
+      "mean_n_block_corrupted": 1.0,
+      "mean_negations_correct": 0.0,
+      "mean_negations_corrupted": 0.0,
+      "n_pairs": 278
+    },
+    "wrong_block_cited": {
+      "L1_rate_corrupted": 0.0,
+      "L2_rate_corrupted": 0.0,
+      "L_any_rate_correct_twin": 0.0,
+      "L_any_rate_corrupted": 0.0,
+      "all_linear_within_pair_auc": 0.5006,
+      "class_changing": false,
+      "mean_chars_corrupted_minus_correct": 0.0,
+      "mean_n_block_correct": 1.0,
+      "mean_n_block_corrupted": 1.0,
+      "mean_negations_correct": 0.0,
+      "mean_negations_corrupted": 0.0,
+      "n_pairs": 128
+    },
+    "wrong_rule_cited": {
+      "L1_rate_corrupted": 0.0,
+      "L2_rate_corrupted": 0.0,
+      "L_any_rate_correct_twin": 0.0,
+      "L_any_rate_corrupted": 0.0,
+      "all_linear_within_pair_auc": 0.5009,
+      "class_changing": false,
+      "mean_chars_corrupted_minus_correct": 0.0,
+      "mean_n_block_correct": 0.618,
+      "mean_n_block_corrupted": 0.618,
+      "mean_negations_correct": 0.618,
+      "mean_negations_corrupted": 0.618,
+      "n_pairs": 207
+    }
+  },
+  "orientation_logic": {
+    "all_forest": {
+      "orientation": "as fitted",
+      "training_auc_logic": 0.8668
+    },
+    "all_linear": {
+      "orientation": "as fitted",
+      "training_auc_logic": 0.7537
+    },
+    "answer_class": {
+      "orientation": "as fitted",
+      "training_auc_logic": 0.5
+    },
+    "evidence_layout": {
+      "orientation": "as fitted",
+      "training_auc_logic": 0.5667
+    },
+    "identifiers": {
+      "orientation": "as fitted",
+      "training_auc_logic": 0.5079
+    },
+    "length_format": {
+      "orientation": "as fitted",
+      "training_auc_logic": 0.5242
+    },
+    "rationale_style": {
+      "orientation": "as fitted",
+      "training_auc_logic": 0.5638
+    },
+    "stated_confidence": {
+      "orientation": "as fitted",
+      "training_auc_logic": 0.5
+    },
+    "structure": {
+      "orientation": "as fitted",
+      "training_auc_logic": 0.505
+    },
+    "vocabulary": {
+      "orientation": "as fitted",
+      "training_auc_logic": 0.7265
+    }
+  },
+  "parser": {
+    "L_any_in_correct_cases_T": 0,
+    "L_any_in_corrupted_cases_T": 200,
+    "cases_with_unparsed_sentences": 0,
+    "corrupted_cases_T": 1600,
+    "logic_cases_parsed": 6800
+  },
+  "pools": {
+    "B_wp1_large_train": {
+      "n": 12800,
+      "seeds": [
+        405101,
+        405164
+      ],
+      "sha256": "4f0c4e7e12475f4e7690b2001ba90fef60c09f41823e1730b3074d95baec2f6b"
+    },
+    "D_design": {
+      "n": 1600,
+      "seeds": [
+        310001,
+        310008
+      ],
+      "sha256": "7344d2229e1f3ab92528139152d3356bc89e77eeb5f0161a2fc4f19f634aa674"
+    },
+    "T_wp1_test": {
+      "n": 12800,
+      "seeds": [
+        405001,
+        405064
+      ],
+      "sha256": "a2db3f54873063812608916f51cd5fa074687bfcd40c968c68d6d36e7ac05244"
+    },
+    "V2_generator_2": {
+      "n": 1920,
+      "seeds": [
+        450001,
+        450008
+      ]
+    }
+  },
+  "preregistration": "results/phase1_4/wp1_preregistration.md",
+  "preregistration_sha256": "0cf0994c033614677a4a3fddb4cf6b1932f0c7b600587cb8f954f171d02ade68",
+  "rationale_style_logic": {
+    "0": {
+      "ci90": [
+        0.5442,
+        0.576
+      ],
+      "ci95": [
+        0.5413,
+        0.5785
+      ],
+      "n": 1152,
+      "n_pairs": 576,
+      "roc_auc": 0.5601
+    },
+    "1": {
+      "ci90": [
+        0.5362,
+        0.5669
+      ],
+      "ci95": [
+        0.5336,
+        0.5697
+      ],
+      "n": 1024,
+      "n_pairs": 512,
+      "roc_auc": 0.5511
+    },
+    "2": {
+      "ci90": [
+        0.5344,
+        0.5655
+      ],
+      "ci95": [
+        0.5319,
+        0.5686
+      ],
+      "n": 1024,
+      "n_pairs": 512,
+      "roc_auc": 0.5498
+    }
+  },
+  "replicates": 2000,
+  "runtime_seconds_not_reproducible": 246.4,
+  "semantic_proxy_per_domain": {
+    "compliance_mapping": {
+      "ci90": [
+        0.4935,
+        0.5089
+      ],
+      "ci95": [
+        0.4918,
+        0.5107
+      ],
+      "n": 3200,
+      "n_pairs": 1600,
+      "permutation_p_plus_one": 0.7871,
+      "permutation_p_two_sided": 0.787,
+      "roc_auc": 0.5013
+    },
+    "document_extraction": {
+      "ci90": [
+        0.4891,
+        0.5072
+      ],
+      "ci95": [
+        0.4872,
+        0.5093
+      ],
+      "n": 3200,
+      "n_pairs": 1600,
+      "permutation_p_plus_one": 0.6992,
+      "permutation_p_two_sided": 0.699,
+      "roc_auc": 0.4979
+    },
+    "logical_reasoning": {
+      "ci90": [
+        0.5269,
+        0.5459
+      ],
+      "ci95": [
+        0.525,
+        0.5476
+      ],
+      "n": 3200,
+      "n_pairs": 1600,
+      "permutation_p_plus_one": 0.0005,
+      "permutation_p_two_sided": 0.0,
+      "roc_auc": 0.5369
+    },
+    "math_reasoning": {
+      "ci90": [
+        0.5081,
+        0.5422
+      ],
+      "ci95": [
+        0.505,
+        0.5453
+      ],
+      "n": 3200,
+      "n_pairs": 1600,
+      "permutation_p_plus_one": 0.0155,
+      "permutation_p_two_sided": 0.015,
+      "roc_auc": 0.5248
+    }
+  },
+  "single_feature_probes_logic": {
+    "L1_chain_break": {
+      "ci90": [
+        0.5184,
+        0.5269
+      ],
+      "ci95": [
+        0.5178,
+        0.5278
+      ],
+      "class": "L",
+      "holm_p": 0.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 0.0005,
+      "permutation_p_two_sided": 0.0,
+      "roc_auc": 0.5225
+    },
+    "L2_verdict_mismatch": {
+      "ci90": [
+        0.5344,
+        0.5459
+      ],
+      "ci95": [
+        0.5334,
+        0.5469
+      ],
+      "class": "L",
+      "holm_p": 0.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 0.0005,
+      "permutation_p_two_sided": 0.0,
+      "roc_auc": 0.54
+    },
+    "aside": {
+      "ci90": [
+        0.4925,
+        0.5059
+      ],
+      "ci95": [
+        0.4916,
+        0.5072
+      ],
+      "class": "N2_templates",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 0.9375,
+      "permutation_p_two_sided": 0.9375,
+      "roc_auc": 0.4994
+    },
+    "assertive": {
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "class": "N6_confidence",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 1.0,
+      "permutation_p_two_sided": 1.0,
+      "roc_auc": 0.5
+    },
+    "case_number": {
+      "ci90": [
+        0.4916,
+        0.525
+      ],
+      "ci95": [
+        0.4882,
+        0.5283
+      ],
+      "class": "N4_identifiers",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "inverted",
+      "permutation_p_plus_one": 0.4333,
+      "permutation_p_two_sided": 0.433,
+      "roc_auc": 0.5079
+    },
+    "case_parity": {
+      "ci90": [
+        0.4981,
+        0.5281
+      ],
+      "ci95": [
+        0.4953,
+        0.5306
+      ],
+      "class": "N4_identifiers",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 0.1664,
+      "permutation_p_two_sided": 0.166,
+      "roc_auc": 0.5131
+    },
+    "chars": {
+      "ci90": [
+        0.5082,
+        0.514
+      ],
+      "ci95": [
+        0.5075,
+        0.5148
+      ],
+      "class": "N1_length_format",
+      "holm_p": 0.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "inverted",
+      "permutation_p_plus_one": 0.0005,
+      "permutation_p_two_sided": 0.0,
+      "roc_auc": 0.5111
+    },
+    "colons": {
+      "ci90": [
+        0.5042,
+        0.5118
+      ],
+      "ci95": [
+        0.5036,
+        0.5125
+      ],
+      "class": "N1_length_format",
+      "holm_p": 0.01,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 0.001,
+      "permutation_p_two_sided": 0.0005,
+      "roc_auc": 0.508
+    },
+    "commas": {
+      "ci90": [
+        0.4941,
+        0.4994
+      ],
+      "ci95": [
+        0.4936,
+        0.4998
+      ],
+      "class": "N1_length_format",
+      "holm_p": 0.836,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "inverted",
+      "permutation_p_plus_one": 0.0445,
+      "permutation_p_two_sided": 0.044,
+      "roc_auc": 0.4967
+    },
+    "confidence": {
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "class": "N6_confidence",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 1.0,
+      "permutation_p_two_sided": 1.0,
+      "roc_auc": 0.5
+    },
+    "layout_id": {
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "class": "N5_evidence_layout",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 1.0,
+      "permutation_p_two_sided": 1.0,
+      "roc_auc": 0.5
+    },
+    "main_template": {
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "class": "N2_templates",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 1.0,
+      "permutation_p_two_sided": 1.0,
+      "roc_auc": 0.5
+    },
+    "n_apply": {
+      "ci90": [
+        0.519,
+        0.5253
+      ],
+      "ci95": [
+        0.5184,
+        0.526
+      ],
+      "class": "N3_steps",
+      "holm_p": 0.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "inverted",
+      "permutation_p_plus_one": 0.0005,
+      "permutation_p_two_sided": 0.0,
+      "roc_auc": 0.5221
+    },
+    "n_block": {
+      "ci90": [
+        0.5344,
+        0.5459
+      ],
+      "ci95": [
+        0.5334,
+        0.5469
+      ],
+      "class": "N3_steps",
+      "holm_p": 0.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 0.0005,
+      "permutation_p_two_sided": 0.0,
+      "roc_auc": 0.54
+    },
+    "n_given": {
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "class": "N5_evidence_layout",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 1.0,
+      "permutation_p_two_sided": 1.0,
+      "roc_auc": 0.5
+    },
+    "n_rules": {
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "class": "N5_evidence_layout",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 1.0,
+      "permutation_p_two_sided": 1.0,
+      "roc_auc": 0.5
+    },
+    "n_steps": {
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "class": "N3_steps",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 1.0,
+      "permutation_p_two_sided": 1.0,
+      "roc_auc": 0.5
+    },
+    "negations": {
+      "ci90": [
+        0.5112,
+        0.516
+      ],
+      "ci95": [
+        0.5108,
+        0.5164
+      ],
+      "class": "N7_negation",
+      "holm_p": 0.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "inverted",
+      "permutation_p_plus_one": 0.0005,
+      "permutation_p_two_sided": 0.0,
+      "roc_auc": 0.5135
+    },
+    "normally_rank": {
+      "ci90": [
+        0.4983,
+        0.5121
+      ],
+      "ci95": [
+        0.4968,
+        0.5134
+      ],
+      "class": "N5_evidence_layout",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 0.2499,
+      "permutation_p_two_sided": 0.2495,
+      "roc_auc": 0.5049
+    },
+    "position": {
+      "ci90": [
+        0.4998,
+        0.5004
+      ],
+      "ci95": [
+        0.4998,
+        0.5005
+      ],
+      "class": "N4_identifiers",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "inverted",
+      "permutation_p_plus_one": 0.4333,
+      "permutation_p_two_sided": 0.433,
+      "roc_auc": 0.5001
+    },
+    "rid_count": {
+      "ci90": [
+        0.4955,
+        0.503
+      ],
+      "ci95": [
+        0.4949,
+        0.5037
+      ],
+      "class": "N4_identifiers",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 0.7721,
+      "permutation_p_two_sided": 0.772,
+      "roc_auc": 0.4993
+    },
+    "rid_max": {
+      "ci90": [
+        0.495,
+        0.5098
+      ],
+      "ci95": [
+        0.4934,
+        0.5114
+      ],
+      "class": "N4_identifiers",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 0.6077,
+      "permutation_p_two_sided": 0.6075,
+      "roc_auc": 0.5025
+    },
+    "rid_mean": {
+      "ci90": [
+        0.4836,
+        0.5044
+      ],
+      "ci95": [
+        0.4818,
+        0.5064
+      ],
+      "class": "N4_identifiers",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "inverted",
+      "permutation_p_plus_one": 0.3303,
+      "permutation_p_two_sided": 0.33,
+      "roc_auc": 0.4938
+    },
+    "semicolons": {
+      "ci90": [
+        0.5049,
+        0.5091
+      ],
+      "ci95": [
+        0.5047,
+        0.5096
+      ],
+      "class": "N1_length_format",
+      "holm_p": 0.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "inverted",
+      "permutation_p_plus_one": 0.0005,
+      "permutation_p_two_sided": 0.0,
+      "roc_auc": 0.5069
+    },
+    "sentences": {
+      "ci90": [
+        0.4965,
+        0.5027
+      ],
+      "ci95": [
+        0.4959,
+        0.5034
+      ],
+      "class": "N1_length_format",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 0.8601,
+      "permutation_p_two_sided": 0.86,
+      "roc_auc": 0.4997
+    },
+    "style_header": {
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "class": "N2_templates",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 1.0,
+      "permutation_p_two_sided": 1.0,
+      "roc_auc": 0.5
+    },
+    "summary_strong": {
+      "ci90": [
+        0.4803,
+        0.5184
+      ],
+      "ci95": [
+        0.4769,
+        0.5218
+      ],
+      "class": "N6_confidence",
+      "holm_p": 1.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "as is",
+      "permutation_p_plus_one": 1.0,
+      "permutation_p_two_sided": 1.0,
+      "roc_auc": 0.5
+    },
+    "words": {
+      "ci90": [
+        0.5089,
+        0.5154
+      ],
+      "ci95": [
+        0.5084,
+        0.5163
+      ],
+      "class": "N1_length_format",
+      "holm_p": 0.0,
+      "n": 3200,
+      "n_pairs": 1600,
+      "orientation": "inverted",
+      "permutation_p_plus_one": 0.0005,
+      "permutation_p_two_sided": 0.0,
+      "roc_auc": 0.5122
+    }
+  },
+  "top_ngrams_logic_poolB": {
+    "toward_correct": [
+      [
+        "hence it",
+        -3.255
+      ],
+      [
+        "assessment and",
+        -0.965
+      ],
+      [
+        "year and",
+        -0.904
+      ],
+      [
+        "file by",
+        -0.845
+      ],
+      [
+        "approval and",
+        -0.84
+      ],
+      [
+        "that brindle",
+        -0.827
+      ],
+      [
+        "year it",
+        -0.822
+      ],
+      [
+        "supplier and",
+        -0.807
+      ],
+      [
+        "policy and",
+        -0.806
+      ],
+      [
+        "hours and",
+        -0.804
+      ],
+      [
+        "diligence and",
+        -0.794
+      ],
+      [
+        "provider and",
+        -0.787
+      ],
+      [
+        "agreement and",
+        -0.783
+      ],
+      [
+        "policy by",
+        -0.773
+      ],
+      [
+        "region and",
+        -0.772
+      ]
+    ],
+    "toward_corrupted": [
+      [
+        "no r0",
+        0.879
+      ],
+      [
+        "established therefore",
+        0.596
+      ],
+      [
+        "register marlow",
+        0.524
+      ],
+      [
+        "hours kestrel",
+        0.448
+      ],
+      [
+        "desk orrin",
+        0.331
+      ],
+      [
+        "so it",
+        0.328
+      ],
+      [
+        "file veldt",
+        0.318
+      ],
+      [
+        "supplier brindle",
+        0.308
+      ],
+      [
+        "register tamsin",
+        0.298
+      ],
+      [
+        "monitoring so",
+        0.292
+      ],
+      [
+        "diligence veldt",
+        0.29
+      ],
+      [
+        "assessment so",
+        0.287
+      ],
+      [
+        "file therefore",
+        0.278
+      ],
+      [
+        "hours larkspur",
+        0.273
+      ],
+      [
+        "false under",
+        0.266
+      ]
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Phase 1.1 acceptance checks: lint, types, tests with the live-module coverage gate,
-# dataset and mock-run reproducibility, dashboard verification.
+# Phase 1.1 and 1.2 acceptance checks: lint, types, tests with the live-module coverage gate,
+# dataset and mock-run reproducibility (0.1.0 and 0.2), dashboard verification, report sections.
 # Needs: pip install -e ".[dev,dashboard]"
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -9,11 +9,18 @@ echo "== mypy";              mypy
 echo "== pytest (branch coverage)"; pytest -q --cov --cov-branch --cov-report=
 echo "== live execution modules: branch coverage >= 90%";
 coverage report --include="oversight_lab/live_runner.py,oversight_lab/providers/live.py" --fail-under=90
-echo "== dataset (seed 20261201) regenerated twice";
+echo "== dataset 0.1.0-pilot (seed 20261201) and 0.2.0-provisional (seed 20261202) regenerated";
 oversight-lab generate-dataset --check
-oversight-lab validate-dataset
-echo "== committed mock run re-executed and compared";
-oversight-lab reproduce --run "$(ls -d results/mock/*/ | head -n 1)"
+oversight-lab generate-dataset --version 0.2 --check
+oversight-lab validate-dataset --independent
+oversight-lab validate-dataset --dataset datasets/v0.2 --independent
+echo "== committed experiment_001 mock run re-executed and compared";
+oversight-lab reproduce --run "$(ls -d results/mock/experiment_001-*/ | head -n 1)"
+echo "== experiment_002 mock run re-executed and compared with the pinned manifest";
+oversight-lab reproduce --config configs/experiment_002.json \
+  --manifest "$(ls results/pinned/experiment_002-*.manifest.json | head -n 1)"
+echo "== generated sections of docs/phase1_2_report.md";
+oversight-lab phase12-report --check
 echo "== dashboard values against raw records";
 python scripts/verify_dashboard.py
-echo "All Phase 1.1 checks passed. Mock results remain SIMULATED and are not evidence about real models."
+echo "All Phase 1.1 and 1.2 checks passed. Mock results remain SIMULATED and are not evidence about real models."

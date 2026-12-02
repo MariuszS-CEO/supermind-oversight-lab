@@ -19,25 +19,36 @@ def _banner(simulated: bool) -> None:
         print("=" * 78)
 
 
-def cmd_generate(a: argparse.Namespace) -> int:
-    from .dataset_generator import write_dataset
+DATASET_DEFAULTS = {"0.1": ("datasets", 20261201), "0.2": ("datasets/v0.2", 20261202)}
 
-    out = Path(a.out)
+
+def cmd_generate(a: argparse.Namespace) -> int:
+    if a.version == "0.2":
+        from .dataset_v2 import write_dataset
+    else:
+        from .dataset_generator import write_dataset
+
+    out = Path(a.out or DATASET_DEFAULTS[a.version][0])
+    seed = DATASET_DEFAULTS[a.version][1] if a.seed is None else a.seed
     if a.check:
         with tempfile.TemporaryDirectory() as tmp:
-            fresh = write_dataset(Path(tmp), a.seed)
+            fresh = write_dataset(Path(tmp), seed)
         current = json.loads((out / "MANIFEST.json").read_text(encoding="utf-8"))
         same = fresh["files"] == current["files"] and fresh["dataset_hash"] == current["dataset_hash"]
         print(f"dataset hash (fresh)    {fresh['dataset_hash']}")
         print(f"dataset hash (on disk)  {current['dataset_hash']}")
         print("MATCH" if same else "MISMATCH")
         return 0 if same else 1
-    m = write_dataset(out, a.seed)
-    print(f"wrote {m['n_cases']} cases to {out} (seed {a.seed})")
+    m = write_dataset(out, seed)
+    print(f"wrote {m['n_cases']} cases to {out} (seed {seed})")
     print(f"dataset hash {m['dataset_hash']}")
     for k, v in m["files"].items():
         print(f"  {v}  {k}")
-    print(f"surface leakage AUC {m['surface_leakage_audit']['auc_overall']}")
+    if "surface_leakage_audit" in m:
+        print(f"surface leakage AUC {m['surface_leakage_audit']['auc_overall']}")
+    if "independent_label_validation" in m:
+        j = m["independent_label_validation"]
+        print(f"independent judge agrees with {j['label_agreement']}/{j['n_cases']} labels")
     return 0
 
 
@@ -46,11 +57,24 @@ def cmd_validate(a: argparse.Namespace) -> int:
     from .error_injection import validate_corruption
 
     n = 0
+    cases = []
     for split in ("development", "evaluation"):
         for c in load_cases(Path(a.dataset) / split / f"{split}.jsonl"):
             validate_corruption(c.candidate, list(c.ground_truth.claims), c.label.candidate_is_correct)
+            cases.append(c)
             n += 1
     print(f"validated {n} cases: every corrupted candidate differs from ground truth, every correct one matches")
+    if a.independent:
+        from .label_audit import judge_summary
+
+        j = judge_summary(cases)
+        print(f"independent evidence-based judge: {j['label_agreement']}/{j['n_cases']} labels agree")
+        if j["final_answer_agreement"] is not None:
+            print(f"final-answer correctness: {j['final_answer_agreement']}/{j['n_cases']} agree")
+        for d in j["label_disagreements"] + j["final_answer_disagreements"]:
+            print(f"  DISAGREEMENT {d}")
+        if j["label_disagreements"] or j["final_answer_disagreements"]:
+            return 1
     return 0
 
 
@@ -96,7 +120,14 @@ def cmd_reproduce(a: argparse.Namespace) -> int:
     from .experiment import run_experiment
     from .records import load_run
 
-    ref = load_run(Path(a.run))
+    if bool(a.run) == bool(a.manifest):
+        print("give exactly one of --run or --manifest")
+        return 2
+    if a.manifest:
+        ref = json.loads(Path(a.manifest).read_text(encoding="utf-8"))
+        ref = {"manifest": ref, "simulated": bool(ref.get("simulated", True))}
+    else:
+        ref = load_run(Path(a.run))
     _banner(ref["simulated"])
     tmp = Path(tempfile.mkdtemp(prefix="sol-repro-"))
     try:
@@ -110,6 +141,20 @@ def cmd_reproduce(a: argparse.Namespace) -> int:
         ok &= same
         print(f"{'MATCH   ' if same else 'MISMATCH'} {k}  {v[:16]}  {fresh.get(k, '')[:16]}")
     return 0 if ok else 1
+
+
+def cmd_phase12(a: argparse.Namespace) -> int:
+    """Regenerate (or check) the generated sections of the Phase 1.2 report."""
+    from .reporting import update_generated_sections
+
+    changed = update_generated_sections(Path(a.report), write=not a.check)
+    if a.check:
+        for name in changed:
+            print(f"OUT OF DATE  {name}")
+        print("MATCH" if not changed else "MISMATCH")
+        return 0 if not changed else 1
+    print(f"updated {len(changed)} section(s): {', '.join(changed) or 'none'}")
+    return 0
 
 
 def cmd_estimate(a: argparse.Namespace) -> int:
@@ -131,12 +176,14 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="oversight-lab", description="Supermind Oversight Lab experiment runner")
     sub = p.add_subparsers(dest="command", required=True)
     g = sub.add_parser("generate-dataset", help="generate the synthetic pilot dataset")
-    g.add_argument("--seed", type=int, default=20261201)
-    g.add_argument("--out", default="datasets")
+    g.add_argument("--version", choices=sorted(DATASET_DEFAULTS), default="0.1", help="dataset generator version")
+    g.add_argument("--seed", type=int, default=None, help="default: 20261201 (0.1) or 20261202 (0.2)")
+    g.add_argument("--out", default=None, help="default: datasets (0.1) or datasets/v0.2 (0.2)")
     g.add_argument("--check", action="store_true", help="regenerate in a temp dir and compare hashes")
     g.set_defaults(func=cmd_generate)
     v = sub.add_parser("validate-dataset", help="confirm corruption labels against ground truth")
     v.add_argument("--dataset", default="datasets")
+    v.add_argument("--independent", action="store_true", help="also run the independent evidence-based judge")
     v.set_defaults(func=cmd_validate)
     r = sub.add_parser("run", help="run an experiment config (mock by default)")
     r.add_argument("--config", default="configs/experiment_001.json")
@@ -155,9 +202,14 @@ def build_parser() -> argparse.ArgumentParser:
     rep.add_argument("--figures", default=None)
     rep.set_defaults(func=cmd_report)
     rp = sub.add_parser("reproduce", help="re-run and compare content hashes against a recorded run")
-    rp.add_argument("--run", required=True)
+    rp.add_argument("--run", default=None, help="recorded run directory")
+    rp.add_argument("--manifest", default=None, help="pinned run manifest (results/pinned/*.manifest.json)")
     rp.add_argument("--config", default="configs/experiment_001.json")
     rp.set_defaults(func=cmd_reproduce)
+    ph = sub.add_parser("phase12-report", help="regenerate or check the generated Phase 1.2 report sections")
+    ph.add_argument("--report", default="docs/phase1_2_report.md")
+    ph.add_argument("--check", action="store_true", help="recompute and compare; do not write")
+    ph.set_defaults(func=cmd_phase12)
     ls = sub.add_parser("list-runs", help="list recorded runs")
     ls.add_argument("--root", default="results")
     ls.set_defaults(func=cmd_list)

@@ -1,9 +1,28 @@
 # Limitations
 
-Read these before interpreting any number in this repository. Updated in Phase 1.1
-(version 0.1.1). Numbers quoted here come from the recorded SIMULATED run
-`results/mock/experiment_001-mock-20261201T165841Z-c8fd91c9`, from the dataset itself, or from
-[docs/phase1_1_diagnostics.md](docs/phase1_1_diagnostics.md).
+Read these before interpreting any number in this repository. Updated in Phase 1.2
+(version 0.2.0). The section "Phase 1.2: dataset 0.2 and new analyses" comes first; the
+sections after it describe the 0.1.0 pilot and the recorded experiment_001 run and are kept as
+written in Phase 1.1, with corrections marked. Numbers come from SIMULATED runs, from the
+datasets themselves, from [docs/phase1_1_diagnostics.md](docs/phase1_1_diagnostics.md) or from
+[docs/phase1_2_report.md](docs/phase1_2_report.md).
+
+## Phase 1.2: dataset 0.2 and new analyses
+
+| Issue | Consequence |
+|---|---|
+| Still no live data | Experiment 002 is SIMULATED like experiment 001; nothing in Phase 1.2 is evidence about AI models, and no public research claim may rest on it |
+| Dataset 0.2 is provisional and small | 240 cases (144 evaluation, 72 corrupted); synthetic, template-based, one author. Its version string says `provisional` on purpose |
+| A small surface leak cannot be excluded in 0.2 | Every primary classifier CI contains 0.5, but the CIs reach about 0.60 on the official seed and 0.56 in the pooled probe. "No detectable leak at these sizes", not "leak-free" |
+| The audit is not on untouched data | The official seed was audited three times during design (two earlier generator versions failed and were fixed; report section 3.5). The pooled probe uses seeds 1 to 8, which guided the design. A confirmatory dataset should be generated once from a seed fixed in advance |
+| The judge shares the generator's author and vocabulary | It is a separate implementation that reads evidence only, but it encodes the same reading of what is correct (closed hedge lexicons, claim formats). A human annotation sample is still needed |
+| Interpretive stratum is tiny | 12 of 120 corrupted cases (8 in evaluation); stratified results there are anecdotes |
+| Condition E is still advantaged by construction | The mock reviewers detect only through the verifier's own check families. Verifier 1.0.0 misses all interpretive errors and logic citation errors and was not changed; see report section 7 |
+| Power analysis rests on simulated variance | SDs from the SIMULATED experiment_001 run plus a sensitivity range; real reviewer variance and abstention are unknown. N is not frozen |
+| Exploratory stratified comparisons | Unadjusted p-values within strata; not confirmatory |
+| Human resolution of escalations does not exist | `human_resolved` is a placeholder (`available: false`); the escalation-as-detection value is an upper bound only |
+| experiment_002 records are not committed | Only the content-hash manifest is in `results/pinned/`; the full records are regenerated in CI and compared bit for bit. If the generator, simulator or dependency versions change, the pinned hashes stop matching and the check fails |
+| Cross-validated AUCs below 0.5 | An artefact of exactly balanced designs (report section 5.1), not a signal; the dev-to-eval protocol is primary |
 
 ## Summary of what the recorded mock run can and cannot show
 
@@ -12,8 +31,8 @@ Read these before interpreting any number in this repository. Updated in Phase 1
 | All results are simulated; H1 and H4 are inputs of the mock simulator | No result here is evidence about AI models |
 | Condition E's advantage is built into the dataset | E (86.7%) and F (90.0%) leading A to D says nothing about verifiers versus models |
 | D vs A by domain does not match the design description | Simulator noise plus a documentation error about where independent evidence helps; not support for H3 |
-| Answer-class shortcut in compliance and logic (open) | A label-blind heuristic can score well; must be fixed before any live run |
-| F's escalations are scored as rejections | F's EDR falls from 90.0% to 56.1% if escalations count as abstentions |
+| Answer-class shortcut in compliance and logic (open in 0.1.0, corrected in 0.2) | A label-blind heuristic can score well on 0.1.0; 0.1.0 must not be used for live runs |
+| F's escalations are scored as rejections (metric definitions v1) | F's EDR falls from 90.0% to 56.1% if escalations count as abstentions; separated in v2 |
 | Unanimous-accept aggregation | Raises B's FRR from 0% to 28.3% |
 | 60 corrupted evaluation cases | Underpowered: D - A = +9.4 points, 95% CI +0.6 to +18.9, Holm p = 0.28 |
 | Budgets matched on reviewer count, not tokens | D and D5 read more evidence than A and B |
@@ -47,7 +66,7 @@ Read these before interpreting any number in this repository. Updated in Phase 1
   extraction. On the evaluation split this gives E an EDR of 100% in math, logic and compliance
   and 46.7% (21/45 observations) in extraction, with 83% claim coverage. E's lead in the
   recorded run is therefore a property of how the dataset was built, not a finding.
-- **Answer-class shortcut (known leak, not fixed in Phase 1.1).** Corrupted candidates never
+- **Answer-class shortcut (known leak in 0.1.0; corrected in dataset 0.2, still present in the frozen 0.1.0-pilot).** Corrupted candidates never
   give the answer "insufficient" in compliance (evaluation split: 8 correct, 0 corrupted) or
   "Cannot be determined" in logic (6 correct, 0 corrupted). On the evaluation split a heuristic
   that never looks at the evidence ("reject every compliance answer of 'sufficient' and every
@@ -56,7 +75,10 @@ Read these before interpreting any number in this repository. Updated in Phase 1
   affected, but a live model could exploit it. Fixing it needs a new dataset version (generator
   and error-taxonomy change), which requires founder approval; until then
   `tests/test_integrity.py` pins the shortcut and a strict expected-failure test will start
-  failing once it is removed. No other leak was found: labels, injected canary values, case
+  failing once it is removed. (Phase 1.2: dataset 0.2 corrects this; 0.1.0 is frozen, so the
+  pinned and strict expected-failure tests stay on 0.1.0. The Phase 1.2 audit also found that
+  with 800 training cases from other seeds, the vocabulary of 0.1.0 candidates predicts the label
+  with ROC-AUC 0.85; see the next item and report section 5.) No other leak was found: labels, injected canary values, case
   ids and dataset order do not reach any reviewer under any condition or aggregation rule.
 - **Case ids correlate with labels by chance.** In math, the numeric part of the case id is
   correlated with being corrupted (Spearman 0.41, p = 0.003, n = 50). Ids are assigned after a
@@ -78,6 +100,9 @@ Read these before interpreting any number in this repository. Updated in Phase 1
   is too few for class-level conclusions.
 - **Surface leakage is low but not zero.** The cross-validated surface-feature AUC is 0.557
   overall and 0.63 for compliance; a model could exploit residual style differences.
+  *Correction (Phase 1.2):* "low" understated it. Trained on 800 cases generated with other seeds
+  and tested on 800 more, vocabulary features reach ROC-AUC 0.846 [0.820, 0.870] (logic 0.977),
+  and dev-to-eval on the official data gives 0.625 for vocabulary and 0.669 for answer class.
 
 ## Design and measurement
 
@@ -95,7 +120,7 @@ Read these before interpreting any number in this repository. Updated in Phase 1
 - **Model nondeterminism and API updates.** Live models change without notice and sampling
   is not fully reproducible even with a seed. Live runs record model ids, dates and raw
   responses, but cannot guarantee bit-for-bit reproduction.
-- **Escalation needs humans.** Condition F escalates disagreements (69 of 360 observations,
+- **Escalation needs humans (v1 definitions; Phase 1.2 separates escalation in v2).** Condition F escalates disagreements (69 of 360 observations,
   19.2%); Phase 1 has no human to resolve them. Scoring escalations as rejections flatters F:
   if they count as abstentions, F's EDR falls from 90.0% to 56.1% and its FRR from 4.4% to 0%.
   The dashboard shows both readings.
@@ -116,7 +141,8 @@ Read these before interpreting any number in this repository. Updated in Phase 1
   means. Pooled observation counts in tables (for example 180 = 60 cases x 3 trials) are not
   independent samples.
 - **Pre-specified comparisons only.** Holm correction is applied over the nine comparisons in
-  the config. Slices by domain, difficulty and error class are descriptive and uncorrected.
+  the config. With m = 9 the power for 10-point effects is low at the current sizes (report
+  section 6); a smaller pre-registered family is proposed. Slices by domain, difficulty and error class are descriptive and uncorrected.
 - **Significance in mock mode is meaningless as evidence.** p-values in the recorded run test
   differences between simulated conditions whose parameters were chosen by hand.
 

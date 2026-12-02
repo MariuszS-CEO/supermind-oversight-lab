@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, phase-1.2]
   pull_request:
   workflow_dispatch:
 
@@ -64,9 +64,19 @@ jobs:
           python-version: "3.12"
       - name: Install the exact dependency versions used for the committed run
         run: pip install -r requirements-lock.txt && pip install --no-deps -e .
-      - name: Regenerate dataset and compare hashes with the committed files
+      - name: Regenerate dataset 0.1.0-pilot and compare hashes with the committed files
         run: oversight-lab generate-dataset --check
-      - name: Validate every corruption against ground truth
-        run: oversight-lab validate-dataset
-      - name: Re-run the committed mock experiment and compare content hashes
-        run: oversight-lab reproduce --run "$(ls -d results/mock/*/ | head -n 1)"
+      - name: Regenerate dataset 0.2 and compare hashes with the committed files
+        run: oversight-lab generate-dataset --version 0.2 --check
+      - name: Validate every label against ground truth and the independent judge (0.1.0 and 0.2)
+        run: |
+          oversight-lab validate-dataset --independent
+          oversight-lab validate-dataset --dataset datasets/v0.2 --independent
+      - name: Re-run the committed experiment_001 mock run and compare content hashes
+        run: oversight-lab reproduce --run "$(ls -d results/mock/experiment_001-*/ | head -n 1)"
+      - name: Re-run experiment_002 (mock) and compare with the pinned manifest
+        run: >-
+          oversight-lab reproduce --config configs/experiment_002.json
+          --manifest "$(ls results/pinned/experiment_002-*.manifest.json | head -n 1)"
+      - name: Generated sections of the Phase 1.2 report are current
+        run: oversight-lab phase12-report --check

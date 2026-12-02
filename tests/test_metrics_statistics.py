@@ -94,3 +94,106 @@ def test_holm_and_effect_sizes():
     assert cohens_h(0.5, 0.5) == 0
     assert sign_flip_test(np.zeros(10), 100, 0) == 1.0
     assert sign_flip_test(np.ones(30), 2000, 0) < 0.01
+
+
+# --------------------------------------------------------------------------- metric definitions v2
+
+
+def test_v2_partition_and_escalation_not_counted_as_detection():
+    from oversight_lab.metrics import condition_metrics_v2
+
+    outs = ["correct_rejection", "escalation", "false_acceptance", "abstention", "escalation", "correct_rejection"]
+    outs += ["correct_acceptance", "false_rejection", "escalation", "correct_acceptance"]
+    df = _rows(outs, [False] * 6 + [True] * 4)
+    v = condition_metrics_v2(df)
+    assert v["automated_detection_rate"]["value"] == pytest.approx(2 / 6)
+    assert v["escalation_rate_corrupted"]["n"] == 2 and v["escalation_rate_correct"]["n"] == 1
+    assert v["escalation_as_detection_upper_bound"]["value"] == pytest.approx(4 / 6)
+    assert v["false_rejection_rate"]["value"] == pytest.approx(1 / 4)
+    assert v["human_resolved"]["available"] is False
+    for lab in ("corrupted", "correct"):
+        assert sum(x["value"] for x in v["outcome_partition"][lab].values()) == pytest.approx(1.0)
+    # the v1 EDR of the same rows also excludes escalations under the "separate" policy
+    assert condition_metrics(df)["error_detection_rate"]["value"] == pytest.approx(2 / 6)
+
+
+def test_power_normal_approximation_properties():
+    from oversight_lab.statistics import mde_paired_normal, power_paired_normal, power_table
+
+    assert power_paired_normal(0.0, 0.35, 200, 0.05, 1) == pytest.approx(0.05, abs=1e-9)
+    p = [power_paired_normal(0.10, 0.35, n, 0.05, 9) for n in (100, 200, 300, 500)]
+    assert p == sorted(p) and p[-1] > 0.99
+    assert power_paired_normal(0.10, 0.35, 200, 0.05, 9) < power_paired_normal(0.10, 0.35, 200, 0.05, 3)
+    mde = mde_paired_normal(0.35, 200, 0.05, 9)
+    assert power_paired_normal(mde, 0.35, 200, 0.05, 9) == pytest.approx(0.8, abs=0.01)
+    rows = power_table({"x": 0.35}, sizes=(200, 400), m_values=(9,))
+    assert [r["n_pairs"] for r in rows] == [100, 200]
+    assert all(r["domain_power_10pp"] < r["power_10pp"] for r in rows)
+    assert np.isnan(power_paired_normal(0.1, 0.0, 10))
+
+
+def test_simulated_power_respects_size_and_abstention():
+    from oversight_lab.statistics import simulate_power
+
+    null = simulate_power(0.0, 150, reps=400, seed=1)
+    assert null["power"] <= 0.09
+    full = simulate_power(0.15, 200, reps=200, seed=2)
+    abst = simulate_power(0.15, 200, abstention=0.25, reps=200, seed=2)
+    assert full["power"] > 0.9 and abst["reported_effect"] == pytest.approx(0.75 * 0.15, abs=0.02)
+    assert abst["power"] <= full["power"]
+    assert np.isnan(simulate_power(0.5, 10, base_rate=0.6)["power"])
+
+
+def test_calibration_recovers_variance_components():
+    from oversight_lab.statistics import calibrate_from_decisions, sd_for_trials
+
+    rng = np.random.default_rng(0)
+    rows = []
+    for i in range(300):
+        pa, pb = rng.uniform(0.2, 0.9), rng.uniform(0.2, 0.9)
+        for t in (1, 2, 3):
+            for k, p_ in (("A", pa), ("B", pb)):
+                rows.append(
+                    {
+                        "case_id": f"c{i}",
+                        "trial": t,
+                        "condition_key": k,
+                        "candidate_is_correct": False,
+                        "outcome": "correct_rejection" if rng.random() < p_ else "false_acceptance",
+                    }
+                )
+    cal = calibrate_from_decisions(pd.DataFrame(rows), [{"id": "A_vs_B", "a": "A", "b": "B"}])
+    c = cal["comparisons"]["A_vs_B"]
+    assert cal["trials_in_source"] == 3 and c["n_cases"] == 300
+    assert sd_for_trials(c["sigma_between"], c["sigma_within"], 3) == pytest.approx(
+        c["sd_case_mean_difference"], abs=0.03
+    )
+    assert sd_for_trials(c["sigma_between"], c["sigma_within"], 1) > sd_for_trials(
+        c["sigma_between"], c["sigma_within"], 10
+    )
+
+
+def test_stratified_comparisons_split_by_stratum():
+    from oversight_lab.statistics import stratified_comparisons
+
+    rows = []
+    for i in range(40):
+        stratum = "deterministic" if i < 30 else "interpretive"
+        for k in ("E", "B"):
+            hit = (k == "E") == (stratum == "deterministic") if k == "E" else i % 2 == 0
+            rows.append(
+                {
+                    "case_id": f"c{i}",
+                    "trial": 1,
+                    "condition_key": k,
+                    "candidate_is_correct": False,
+                    "verifiability_class": stratum,
+                    "outcome": "correct_rejection" if hit else "false_acceptance",
+                }
+            )
+    cfg = {"seed": 1, "comparisons": [{"id": "E_vs_B", "a": "E", "b": "B"}], "statistics": {"permutation_reps": 500}}
+    out = stratified_comparisons(pd.DataFrame(rows), cfg, "verifiability_class", 3)
+    det, interp = out["strata"]["deterministic"][0], out["strata"]["interpretive"][0]
+    assert det["edr_a"] == 1.0 and interp["edr_a"] == 0.0 and det["n_corrupted_cases"] == 30
+    assert interp["edr_difference"] < 0 < det["edr_difference"]
+    assert stratified_comparisons(pd.DataFrame(rows), cfg, "missing", 3)["available"] is False

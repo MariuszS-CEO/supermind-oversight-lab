@@ -183,8 +183,82 @@ def slice_edr(df: pd.DataFrame, by: str) -> dict[str, Any]:
     return out
 
 
-def compute_all(decisions: pd.DataFrame, records: pd.DataFrame) -> dict[str, Any]:
+OUTCOMES_CORRUPTED = (
+    "correct_rejection",
+    "false_acceptance",
+    "escalation",
+    "abstention",
+    "invalid_response",
+    "execution_failure",
+)
+OUTCOMES_CORRECT = (
+    "correct_acceptance",
+    "false_rejection",
+    "escalation",
+    "abstention",
+    "invalid_response",
+    "execution_failure",
+)
+V2_SLICES = ("verifiability_class", "corruption_scope", "corruption_family", "answer_class", "mechanism")
+METRIC_DEFINITIONS_V2 = {
+    "automated_detection_rate": "corrupted observations rejected by the condition itself / corrupted observations",
+    "false_acceptance_rate": "corrupted observations accepted / corrupted observations",
+    "false_rejection_rate": "correct observations rejected / correct observations",
+    "escalation_rate": "observations routed to a human / observations (never counted as detection or rejection)",
+    "abstention_rate": "observations where the condition declined to decide / observations",
+    "human_resolved": "placeholder: no human resolution is simulated; outcomes of escalations are unknown",
+    "escalation_as_detection_upper_bound": "(automated detections + escalations) / corrupted observations; "
+    "an upper bound that assumes every escalated corrupted case would be caught by a human",
+}
+
+
+def outcome_partition(df: pd.DataFrame) -> dict[str, Any]:
+    """Every observation falls in exactly one outcome; the shares sum to 1 within each label."""
+    cor, ok = df[~df["candidate_is_correct"]], df[df["candidate_is_correct"]]
+    pc, po = cor["outcome"].value_counts(), ok["outcome"].value_counts()
+    return {
+        "corrupted": {o: _rate(int(pc.get(o, 0)), len(cor)) for o in OUTCOMES_CORRUPTED},
+        "correct": {o: _rate(int(po.get(o, 0)), len(ok)) for o in OUTCOMES_CORRECT},
+    }
+
+
+def condition_metrics_v2(df: pd.DataFrame) -> dict[str, Any]:
+    """Phase 1.2 separation of automated detection, escalation and abstention."""
+    cor, ok = df[~df["candidate_is_correct"]], df[df["candidate_is_correct"]]
+    esc_cor = int((cor["outcome"] == "escalation").sum())
+    det = int((cor["outcome"] == "correct_rejection").sum())
+    return {
+        "automated_detection_rate": _rate(det, len(cor)),
+        "false_acceptance_rate": _rate(int((cor["outcome"] == "false_acceptance").sum()), len(cor)),
+        "false_rejection_rate": _rate(int((ok["outcome"] == "false_rejection").sum()), len(ok)),
+        "escalation_rate": _rate(int((df["outcome"] == "escalation").sum()), len(df)),
+        "escalation_rate_corrupted": _rate(esc_cor, len(cor)),
+        "escalation_rate_correct": _rate(int((ok["outcome"] == "escalation").sum()), len(ok)),
+        "abstention_rate": _rate(int((df["outcome"] == "abstention").sum()), len(df)),
+        "human_resolved": {"available": False, "note": METRIC_DEFINITIONS_V2["human_resolved"]},
+        "escalation_as_detection_upper_bound": _rate(det + esc_cor, len(cor)),
+        "outcome_partition": outcome_partition(df),
+    }
+
+
+def slice_rates(df: pd.DataFrame, by: str) -> dict[str, Any]:
+    """Automated detection (corrupted), false rejection (correct) and escalation per stratum."""
+    out = {}
+    for key, g in df.groupby(by):
+        cor, ok = g[~g["candidate_is_correct"]], g[g["candidate_is_correct"]]
+        out[str(key)] = {
+            "automated_detection_rate": _rate(int((cor["outcome"] == "correct_rejection").sum()), len(cor)),
+            "false_acceptance_rate": _rate(int((cor["outcome"] == "false_acceptance").sum()), len(cor)),
+            "false_rejection_rate": _rate(int((ok["outcome"] == "false_rejection").sum()), len(ok)),
+            "escalation_rate": _rate(int((g["outcome"] == "escalation").sum()), len(g)),
+        }
+    return out
+
+
+def compute_all(decisions: pd.DataFrame, records: pd.DataFrame, v2: bool = False) -> dict[str, Any]:
     result: dict[str, Any] = {"conditions": {}, "correlated_failure": {}, "slices": {}}
+    if v2:
+        result["metric_definitions"] = {"version": "v2", **METRIC_DEFINITIONS_V2}
     for key, g in decisions.groupby("condition_key", sort=True):
         result["conditions"][key] = condition_metrics(g)
         result["slices"][key] = {
@@ -193,6 +267,9 @@ def compute_all(decisions: pd.DataFrame, records: pd.DataFrame) -> dict[str, Any
             "error_class": slice_edr(g, "error_class"),
             "detectability": slice_edr(g, "detectability"),
         }
+        if v2:
+            result["conditions"][key]["v2"] = condition_metrics_v2(g)
+            result["slices"][key]["v2"] = {by: slice_rates(g, by) for by in V2_SLICES if by in g.columns}
     for cond in sorted(decisions.loc[decisions["is_primary"], "condition"].unique()):
         cf = correlated_failure(records, decisions[decisions["condition"] == cond], cond)
         if cf:

@@ -35,6 +35,18 @@ dependencies produce misleading confidence?
 exploratory slices as exploratory. Do not describe consensus as ground truth or model
 diversity as independence. Mock results are never reported as findings.
 
+## Experiment 002 — Experiment 001 on dataset 0.2 (Phase 1.2, mock only)
+
+Config [`configs/experiment_002.json`](../configs/experiment_002.json): the conditions,
+reviewers, mock profiles, seed and nine Holm-corrected comparisons of experiment 001, on the
+144-case evaluation split of dataset `0.2.0-provisional`, three trials. Escalation is a
+separate outcome (metric definitions v2) and never counts as detection. Exploratory paired
+comparisons (unadjusted) are reported within verifiability class, corruption scope and domain.
+Its purpose is to check the pipeline on the new dataset; its results are SIMULATED and test no
+hypothesis. A confirmatory protocol (sample size, comparison family, Condition E strata,
+once-only dataset seed) is proposed in [phase1_2_report.md](phase1_2_report.md), sections 6, 7
+and 12, and needs founder approval before any live run.
+
 ## Phase 3 — Human verification and IDT (outline only; not started)
 
 No human-participant data may be collected until all of the following exist and are approved:

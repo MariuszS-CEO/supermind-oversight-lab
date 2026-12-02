@@ -454,3 +454,70 @@ def test_unfinished_runs_are_not_loadable_as_results(root, tmp_path):
     (bad / "statistics.json").write_text("{")
     assert run_state(bad)[0] == "failed"
     assert set(find_runs(tmp_path, include_unfinished=True)) == {inc, failed, gone, bad}
+
+
+# --------------------------------------------------------------------------- dataset 0.2 (Phase 1.2)
+
+
+def test_no_answer_class_identifies_the_label_v2(cases_v2):
+    """The 0.1.0 shortcut (strict xfail above, kept for 0.1.0) is corrected in 0.2: no answer class,
+    under the Phase 1.1 definition, identifies the label."""
+    assert _pure_answer_classes(cases_v2) == set()
+    for split in ("development", "evaluation"):
+        assert _pure_answer_classes([c for c in cases_v2 if c.split.value == split]) == set()
+
+
+def test_v2_views_carry_no_label_or_design_metadata(cases_v2):
+    hidden = (
+        "corruption_scope",
+        "corruption_family",
+        "mechanism",
+        "final_answer_correct",
+        "verifiability_class",
+        "answer_class",
+        "design_pair",
+        "candidate_is_correct",
+        "injection_note",
+    )
+    for c in cases_v2:
+        for access in EvidenceAccess:
+            blob = authorized_view(c, access).model_dump_json()
+            for key in hidden:
+                assert f'"{key}"' not in blob, (c.case_id, key)
+            if c.label.mechanism:
+                assert c.label.mechanism not in blob
+
+
+def test_v2_view_metadata_is_label_independent(cases_v2):
+    """Evidence layout (number of items, facts and rules) has the same distribution for both labels."""
+    from oversight_lab.label_audit import _evidence_counts
+
+    for dom in {c.domain for c in cases_v2}:
+        sub = [c for c in cases_v2 if c.domain is dom]
+        for k in range(6):
+            a = [_evidence_counts(c)[k] for c in sub if c.label.candidate_is_correct]
+            b = [_evidence_counts(c)[k] for c in sub if not c.label.candidate_is_correct]
+            if k in (0, 1, 4, 5):  # discrete counts: compare distributions
+                assert stats.mannwhitneyu(a, b).pvalue > 0.01 or Counter(a) == Counter(b), (dom, k)
+
+
+def test_surface_classifiers_find_the_01_leak_and_not_in_02(root):
+    """Adversarial label-blind classifiers: fit on development, scored once on evaluation."""
+    from oversight_lab.label_audit import surface_audit
+
+    v1 = [c for s in ("development", "evaluation") for c in load_cases(root / "datasets" / s / f"{s}.jsonl")]
+    v2 = [c for s in ("development", "evaluation") for c in load_cases(root / "datasets" / "v0.2" / s / f"{s}.jsonl")]
+    a1, a2 = surface_audit(v1, reps=300), surface_audit(v2, reps=300)
+    leak = a1["results"]["answer_class"]["dev_to_eval"]["overall"]
+    assert leak["roc_auc"] > 0.6 and leak["roc_auc_ci"][0] > 0.5
+    assert a2["results"]["answer_class"]["dev_to_eval"]["overall"]["roc_auc"] == 0.5
+    for which, r in a2["results"].items():
+        o = r["dev_to_eval"]["overall"]
+        assert o["roc_auc_ci"][0] <= 0.5 <= o["roc_auc_ci"][1] or o["roc_auc"] < 0.5, which
+
+
+def test_phase11_evidence_blind_rules_no_longer_work_on_02(cases_v2):
+    from oversight_lab.label_audit import evidence_blind_heuristics
+
+    for h in evidence_blind_heuristics(cases_v2):
+        assert h["balanced_accuracy"] == 0.5, h

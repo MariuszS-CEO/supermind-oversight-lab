@@ -8,6 +8,7 @@ function allowed to cross that boundary.
 
 from __future__ import annotations
 
+import json
 from enum import StrEnum
 from typing import Any, Literal
 
@@ -144,6 +145,62 @@ class Case(_Frozen):
     validation: Validation
 
 
+# --------------------------------------------------------------------------- dataset 0.2 labels
+#
+# Dataset 0.2 adds label fields that 0.1.0 does not have. They live in subclasses so that the
+# 0.1.0 ``Case`` model, its JSON schema and therefore every 0.1.0 dataset hash stay unchanged.
+
+CorruptionScope = Literal["none", "final_answer", "supporting_only"]
+CorruptionFamily = Literal[
+    "none",
+    "direct_answer_error",
+    "plausible_wrong_conclusion",
+    "answer_preserving_support_error",
+]
+VerifiabilityClass = Literal["deterministic", "interpretive"]
+
+LABEL_DEFINITION_V2 = (
+    "Scoring unit = the whole candidate output. A candidate is labelled correct only if every claim it "
+    "makes (final answer, intermediate values, verdict, cited rows/rules/artifacts/sentences, date status, "
+    "sufficiency, and the modality of extracted statements and summaries) is supported by the authorised "
+    "evidence. A candidate with a correct final answer but materially wrong supporting reasoning, evidence, "
+    "attribution or citation is labelled corrupted (candidate_is_correct = false) with "
+    "final_answer_correct = true and corruption_scope = 'supporting_only'."
+)
+
+
+class LabelV2(Label):
+    """Label for dataset 0.2. ``candidate_is_correct`` scores the whole candidate output."""
+
+    final_answer_correct: bool
+    corruption_scope: CorruptionScope = "none"
+    corruption_family: CorruptionFamily = "none"
+    mechanism: str = ""
+
+
+class ValidationV2(Validation):
+    """Validation metadata for dataset 0.2 (never shown to reviewers)."""
+
+    verifiability_class: VerifiabilityClass
+    answer_class: str
+    # The correct and the corrupted case planned with the same index share nuisance surface
+    # variables (matched pair); audits that cross-validate must keep a pair in one fold.
+    design_pair: str
+
+
+class CaseV2(Case):
+    label: LabelV2
+    validation: ValidationV2
+
+
+def parse_case(line: str) -> Case:
+    """Parse one JSONL dataset line into :class:`Case` (0.1.x) or :class:`CaseV2` (0.2.x)."""
+    version = str(json.loads(line).get("dataset_version", ""))
+    if version.startswith("0.2"):
+        return CaseV2.model_validate_json(line)
+    return Case.model_validate_json(line)
+
+
 class ReviewerView(_Frozen):
     """Everything a reviewer may see. Contains no ground truth or corruption metadata."""
 
@@ -236,6 +293,7 @@ Outcome = Literal[
     "false_acceptance",
     "false_rejection",
     "abstention",
+    "escalation",
     "invalid_response",
     "execution_failure",
 ]

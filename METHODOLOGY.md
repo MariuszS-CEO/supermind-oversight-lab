@@ -1,4 +1,8 @@
-# Methodology (Phase 1)
+# Methodology (Phase 1, with Phase 1.2 additions)
+
+Sections 1 to 7 describe the 0.1.0 pilot and experiment_001 as built in Phase 1 and 1.1; they
+remain the definitions for those records. Section 8 adds what Phase 1.2 (version 0.2.0)
+introduced; details and results are in [docs/phase1_2_report.md](docs/phase1_2_report.md).
 
 ## 1. Dataset
 
@@ -166,3 +170,58 @@ All rates come with numerator and denominator. Observation = case x trial unless
 - **Sensitivity:** escalation scored as abstention; abstention scored as rejection (upper
   bound on EDR); three aggregation rules for B, C and D5 on the same responses.
 - **Repeated trials and seeds:** 3 trials; the run seed fixes every simulated draw.
+
+## 8. Phase 1.2 additions (version 0.2.0)
+
+### 8.1 Dataset 0.2 (`0.2.0-provisional`, generator 2.0.0, seed 20261202)
+
+- 240 cases: 60 per domain, 96 development / 144 evaluation, half corrupted. Every answer class
+  (math: amount, percent, category; logic: Yes, No, Cannot be determined; compliance: within
+  and sufficient, within and insufficient, outside and insufficient; extraction: count, date)
+  has equally many correct and corrupted candidates per domain and split.
+- **Label definition.** The whole candidate output is scored. A candidate is corrupted if any
+  claim is false or unsupported by the evidence it cites, even when the final answer is right.
+  Corrupted labels also record `final_answer_correct`, `corruption_scope` (`final_answer`,
+  `supporting_only`), `corruption_family` and `mechanism`.
+- **Families.** `direct_answer_error`, `plausible_wrong_conclusion` (fallacies that read
+  naturally) and `answer_preserving_support_error` (correct answer, wrong support).
+- **Verifiability class** (metadata, never shown to reviewers): `deterministic` if a rule over the
+  evidence can decide the error, `interpretive` if it needs reading of hedges or summaries. This
+  is a property of the error, not of verifier 1.0.0, which does not check every deterministic
+  error.
+- **Surface controls.** Templates, styles, stated confidence and hedge modality are shared by
+  the correct and corrupted case of a matched pair (`design_pair`); identifiers are random;
+  evidence layout has the same distribution whatever the true answer.
+- **Validation.** Every case is checked against its ground truth (`validate-dataset`) and by an
+  independent evidence-only judge (`validate-dataset --independent`).
+- The 0.1.0-pilot schema, data and hashes are unchanged; `CaseV2` extends `Case`.
+
+### 8.2 Leakage audit
+
+Label-blind classifiers on reviewer-visible text only (answer class; length and format;
+structure; vocabulary; all features with logistic regression and with a random forest) and one
+evidence-count control. Primary protocol: fit on development, score evaluation once. Secondary:
+5-fold cross-validation within split, grouped by matched pair. Pooled probe: seeds 1 to 4 vs 5
+to 8. Reported: ROC-AUC, balanced accuracy, accuracy, bootstrap 95% CIs, permutation p, AUC per
+domain; answer-class purity under the Phase 1.1 class definition and a finer one; the Phase 1.1
+evidence-blind rules.
+
+### 8.3 Metric definitions v2 and escalation policy `separate`
+
+Selected per config (`"metric_definitions": "v2"`, which requires
+`"escalation_policy": "separate"`). An escalation is its own outcome and is never a detection.
+Reported per condition: automated detection rate (EDR), false acceptance, false rejection,
+escalation rate (all, corrupted, correct), abstention, human-resolved escalations
+(placeholder until human review exists) and an escalation-as-detection upper bound. Slices by
+verifiability class, corruption scope, family, answer class and mechanism; exploratory paired
+comparisons within strata named in `stratify_by` (unadjusted). experiment_001 keeps v1
+(escalation scored as rejection, with the abstention reading as sensitivity analysis).
+
+### 8.4 Power analysis
+
+Paired normal approximation with variance components (between-case and within-case over T
+trials) estimated from the SIMULATED experiment_001 run, a sensitivity range for the SD of
+per-case differences, Holm family size m (first step alpha/m as a lower bound), domain-level
+tests at alpha/(4m), and a Monte Carlo logit-normal model with abstention. Effects 5, 10 and 15
+points; N = 200, 400, 600 and 1000; development/confirmatory allocation at 20, 30 and 40%.
+Planning input only: N is not frozen without founder approval.

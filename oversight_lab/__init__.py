@@ -8,7 +8,7 @@ software, datasets, documentation and graphics in this repository are research a
 development by Mariusz Swita. No license has been granted; see COPYRIGHT.
 """
 
-__version__ = "0.1.1"
+__version__ = "0.2.0"
 
 DATASET_VERSION = "0.1.0-pilot"
 PROJECT_NAME = "Supermind Oversight Lab"

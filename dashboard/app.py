@@ -109,7 +109,7 @@ if run is None:
 hdr = dd.header(run)
 man, met, sta = run["manifest"], run["metrics"]["metrics"], run["statistics"]["statistics"]
 tag = hdr["mode_label"]
-st.caption(f"Experiment 001: Correlated Oversight Failure \u00b7 {INITIATIVE}")
+st.caption(f"{dd.experiment_caption(run)} \u00b7 {INITIATIVE}")
 if run["simulated"]:
     st.markdown(f'<div class="sim">{tag}. {SIMULATED_BANNER}</div>', unsafe_allow_html=True)
 else:
@@ -149,9 +149,21 @@ with tabs[0]:
     st.dataframe(pd.DataFrame(dd.overview_rows(run)), hide_index=True, use_container_width=True)
     st.caption(
         "FAR and FRR are shown beside EDR because a stricter decision rule raises both detection and false "
-        "rejection. The last two columns score Condition F escalations as abstentions (no human reviewer "
-        "exists in Phase 1); read them together with the primary columns."
+        "rejection. "
+        + (
+            "The last two columns score Condition F escalations as abstentions (no human reviewer "
+            "exists in Phase 1); read them together with the primary columns."
+            if dd.metric_definitions(run) == "v1"
+            else "EDR is automated detection only; escalations appear in the table below, not in EDR."
+        )
     )
+    st.info(dd.definitions_note(run))
+    if dd.metric_definitions(run) == "v2":
+        st.subheader(f"{tag}: automated detection, escalation and abstention (metric definitions v2)")
+        st.dataframe(pd.DataFrame(dd.overview_rows_v2(run)), hide_index=True, use_container_width=True)
+        for by in man["config"].get("stratify_by", []):
+            st.subheader(f"{tag}: exploratory comparisons within {by} strata")
+            st.dataframe(pd.DataFrame(dd.stratified_rows(run, by)), hide_index=True, use_container_width=True)
     st.subheader("Paired comparisons (case-level, Holm-adjusted)")
     st.dataframe(pd.DataFrame(dd.comparison_rows(run)), hide_index=True, use_container_width=True)
     st.caption("Delta_ind rows are candidate indicators for the proposed OIM framework, not a definition of OIM.")

@@ -11,6 +11,10 @@ Prompt: `reviewer-v1` in [`oversight_lab/reviewers.py`](../../oversight_lab/revi
 | [`experiment_001-mock-20261201T165841Z-c8fd91c9`](../../results/mock/experiment_001-mock-20261201T165841Z-c8fd91c9) | **SIMULATED** (mock) | evaluation (120 cases) | 3 | completed; regenerated in 0.1.1 under the same id; reproducible bit for bit on CPython 3.11 to 3.13 |
 | none | live | | | not run; requires founder approval |
 
+The recorded run uses dataset `0.1.0-pilot` and metric definitions v1 (escalation scored as
+rejection). Its rates are kept as historical values. Experiment 002 repeats the design on
+dataset 0.2 with escalation separated; see [docs/phase1_2_report.md](../../docs/phase1_2_report.md).
+
 ## What the mock run can and cannot tell us
 
 | Hypothesis | Can mock mode test it? | Why |

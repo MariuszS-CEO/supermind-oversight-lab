@@ -4,6 +4,7 @@
 |---|---|---|
 | `mock/<run_id>/` | **SIMULATED** runs from the mock provider | yes |
 | `live/<run_id>/` | live model runs | no (git-ignored until reviewed and approved for publication) |
+| `pinned/<run_id>.manifest.json` | manifest (content hashes) of a **SIMULATED** run whose records are regenerated, not stored: `oversight-lab reproduce --config <config> --manifest <file>` re-runs it and compares bit for bit (experiment_002) | yes (manifest only) |
 
 Each run directory contains `manifest.json`, `reviewer_records.jsonl` (raw and parsed
 responses), `decisions.jsonl` (scored decisions), `metrics.json`, `statistics.json` and

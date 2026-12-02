@@ -140,3 +140,39 @@ def test_committed_verification_document_is_current(root, tmp_path):
     out = tmp_path / "dv.md"
     assert mod.main(["--run", str(_committed(root)), "--out", str(out)]) == 0
     assert out.read_text() == (root / "docs" / "dashboard_verification.md").read_text()
+
+
+# --------------------------------------------------------------------------- metric definitions v2
+
+
+def test_dashboard_data_labels_definitions(root, v2_run):
+    from oversight_lab.records import load_run
+
+    v1, v2 = load_run(_committed(root)), load_run(v2_run)
+    assert dd.metric_definitions(v1) == "v1" and dd.metric_definitions(v2) == "v2"
+    assert "historical" in dd.definitions_note(v1) and "never counted as detection" in dd.definitions_note(v2)
+    assert dd.overview_rows_v2(v1) == [] and dd.stratified_rows(v1, "verifiability_class") == []
+    rows = dd.overview_rows_v2(v2)
+    assert [r["condition"] for r in rows] == ["A", "B", "C", "D", "D5", "E", "F"]
+    f = next(r for r in rows if r["condition"] == "F")
+    assert f["escalation (corrupted)"] > 0 and f["upper bound if escalations caught"] > f["automated detection"]
+    assert dd.stratified_rows(v2, "verifiability_class")
+    assert dd.experiment_caption(v1).startswith("experiment_001") and dd.experiment_caption(v2).startswith(
+        "experiment_002"
+    )
+
+
+def test_dashboard_renders_v2_run_as_simulated(monkeypatch, tmp_path, v2_run):
+    dst = tmp_path / "results" / "mock" / v2_run.name
+    shutil.copytree(v2_run, dst)
+    at = _app(monkeypatch, tmp_path / "results")
+    md = _markdown(at)
+    assert 'class="sim"' in md and SIMULATED_BANNER in md
+    assert any("never counted as detection" in i.value for i in at.info)
+    assert any("experiment_002" in c.value for c in at.caption)
+    assert not at.error
+
+
+def test_verification_script_on_v2_run(root, v2_run):
+    _, n, bad = _verify_module(root).verify(v2_run)
+    assert n > 250 and bad == 0

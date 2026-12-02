@@ -3,6 +3,7 @@
 raw run records (decisions.jsonl, reviewer_records.jsonl, manifest.json), using plain Python.
 
     python scripts/verify_dashboard.py [--run results/mock/<run_id>] [--out docs/dashboard_verification.md]
+    python scripts/verify_dashboard.py --all     # every committed mock run
 
 Exit code 0 only if every value matches. Bootstrap confidence intervals and permutation
 p-values are random-resampling outputs and are not recomputed here; they are checked for
@@ -250,7 +251,18 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--run", default=None)
     p.add_argument("--out", default=None)
+    p.add_argument("--all", action="store_true", help="verify every committed mock run (no report file)")
     a = p.parse_args(argv)
+    if a.all:
+        total_bad = 0
+        for r in (r for r in find_runs(ROOT / "results") if r.parent.name == "mock"):
+            _, n, bad = verify(r)
+            total_bad += bad
+            print(
+                f"{r.name}: {n - bad}/{n} dashboard values match the raw records"
+                + (f"; {bad} MISMATCHES" if bad else "")
+            )
+        return 0 if total_bad == 0 else 1
     run_dir = Path(a.run) if a.run else next(r for r in find_runs(ROOT / "results") if r.parent.name == "mock")
     table, n, bad = verify(run_dir)
     rel = run_dir.resolve().relative_to(ROOT).as_posix() if run_dir.resolve().is_relative_to(ROOT) else str(run_dir)

@@ -1,13 +1,15 @@
 """Consistency checks for the Phase 1.3 P1 specifications (docs/specs).
 
-The specifications are written before any Dataset 0.3 data exists. These tests check that the
-machine-readable part agrees with itself, that the seeds it declares have never been used in
-this repository, and that nothing the specifications forbid (Dataset 0.3 files, a confirmatory
-freeze marker) exists yet.
+The specifications were written before any Dataset 0.3 data existed. These tests check that the
+machine-readable part agrees with itself, that the seeds it declares are used only where the
+specification assigns them (step P3: the development split manifest and the look-1 audit
+provenance, each a scoped exemption), and that nothing the specifications forbid (the
+confirmatory split, a confirmatory freeze marker) exists.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -21,6 +23,7 @@ from oversight_lab.dataset_v2 import DEFAULT_SEED_V2
 from oversight_lab.label_audit import DESIGN_SEEDS_TEST, DESIGN_SEEDS_TRAIN
 
 ROOT = Path(__file__).resolve().parent.parent
+DEV_SPLIT_SHA256 = "d1fd022d3b9ca579acd081a0e49f9d977f6366e66ea59a69ef6824b64f9ad39c"
 SPECS = ROOT / "docs" / "specs"
 SPEC_FILES = (
     "README.md",
@@ -55,9 +58,18 @@ def test_spec_files_exist_and_carry_attribution() -> None:
         assert "PROPOSED" in text, name
 
 
-def test_nothing_was_generated_or_run(spec: dict[str, Any]) -> None:
-    assert not (ROOT / "datasets" / "v0.3").exists()
-    assert not (ROOT / "datasets" / "v0.3" / "CONFIRMATORY_FREEZE.json").exists()
+def test_only_the_development_split_was_generated(spec: dict[str, Any]) -> None:
+    """P3 replaced the P1/P2 check that datasets/v0.3 does not exist: the development split now
+    exists (pinned hash); the confirmatory split and its freeze marker still do not. The frozen
+    specification keeps its pre-look state (look counter 0, run false); looks are recorded in the
+    look ledger (results/leakage_audit_v3/looks.json)."""
+    v03 = ROOT / "datasets" / "v0.3"
+    files = sorted(p.relative_to(v03).as_posix() for p in v03.rglob("*") if p.is_file())
+    assert files == ["MANIFEST.json", "development/development.jsonl"]
+    text = (v03 / "development" / "development.jsonl").read_bytes()
+    assert hashlib.sha256(text).hexdigest() == DEV_SPLIT_SHA256
+    assert not (v03 / "CONFIRMATORY_FREEZE.json").exists()
+    assert not list(ROOT.glob("datasets/**/confirmatory*"))
     assert spec["leakage_audit"]["look_counter"] == {"generator_3.0.0": 0}
     assert spec["leakage_audit"]["run"] is False
     assert spec["dataset_0_3"]["confirmatory_seed"] is None
@@ -122,6 +134,30 @@ def test_declared_seeds_were_never_used_in_code(spec: dict[str, Any]) -> None:
         assert seed not in declared, cfg.name
 
 
+def _exempt(spec: dict[str, Any]) -> dict[Path, set[int]]:
+    """Scoped exemptions (step P3): committed provenance records that must name the declared seeds
+    they consumed. Each file may contain only the listed seeds; every other file, and every other
+    declared seed in these files, is still checked."""
+    a = spec["seed_registry"]["assigned"]
+    dev = {spec["dataset_0_3"]["development_seed"]}
+    look1 = set(range(a["design_pool_training"][0], a["design_pool_training"][1] + 1))
+    look1 |= set(range(a["audit_look_1"][0], a["audit_look_1"][1] + 1))
+    look1 |= {a["audit_bootstrap"], a["audit_permutation"], a["audit_model_random_state"]}
+    return {
+        ROOT / "datasets" / "v0.3" / "MANIFEST.json": dev,
+        ROOT / "results" / "leakage_audit_v3" / "looks.json": look1,
+        ROOT / "results" / "leakage_audit_v3" / "look_1.json": look1,
+        ROOT / "docs" / "phase1_3_leakage_audit_look1.md": look1 | dev,
+    }
+
+
+def test_scoped_exemptions_are_narrow(spec: dict[str, Any]) -> None:
+    ex = _exempt(spec)
+    assert all(p.exists() for p in ex), [p for p in ex if not p.exists()]
+    assert ex[ROOT / "datasets" / "v0.3" / "MANIFEST.json"] == {spec["dataset_0_3"]["development_seed"]}
+    assert len(ex[ROOT / "results" / "leakage_audit_v3" / "looks.json"]) == 8 + 8 + 3
+
+
 def _seed_fields(obj: Any) -> list[int]:
     out: list[int] = []
     if isinstance(obj, dict):
@@ -137,6 +173,7 @@ def _seed_fields(obj: Any) -> list[int]:
 
 def test_declared_seeds_absent_from_committed_records(spec: dict[str, Any]) -> None:
     declared = _declared(spec)
+    exempt = _exempt(spec)
     seen = 0
     for path in sorted(ROOT.glob("**/*.json*")):
         if SPECS in path.parents or ".venv" in path.parts or path.suffix not in {".json", ".jsonl"}:
@@ -146,7 +183,7 @@ def test_declared_seeds_absent_from_committed_records(spec: dict[str, Any]) -> N
             if line.strip():
                 values = _seed_fields(json.loads(line))
                 seen += len(values)
-                assert not set(values) & declared, path
+                assert not set(values) & declared - exempt.get(path, set()), path
     assert seen > 0
 
 
@@ -155,6 +192,7 @@ _INT = re.compile(r"(?<![\d.])(\d{6})(?![\d.])")
 
 def test_declared_seeds_absent_from_source_text(spec: dict[str, Any]) -> None:
     declared = _declared(spec)
+    exempt = _exempt(spec)
     this = Path(__file__).resolve()
     for path in sorted(ROOT.rglob("*")):
         if (
@@ -166,7 +204,7 @@ def test_declared_seeds_absent_from_source_text(spec: dict[str, Any]) -> None:
         ):
             continue
         found = {int(m) for m in _INT.findall(path.read_text(encoding="utf-8", errors="replace"))}
-        assert not found & declared, path
+        assert not found & declared - exempt.get(path, set()), path
 
 
 def test_outcome_schema_matches_spec(spec: dict[str, Any]) -> None:

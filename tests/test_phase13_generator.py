@@ -84,14 +84,32 @@ def test_cli_writes_development_split_to_temp_dir_only(tmp_path, capsys):
     assert "200 development cases" in capsys.readouterr().out
 
 
-def test_cli_refuses_repo_datasets_dir_missing_out_and_check(root, capsys):
-    assert main(["generate-dataset", "--version", "0.3"]) == 2
+def test_cli_refuses_other_repo_writes_and_checks_the_committed_split(root, capsys):
+    """P3 replaced the P2 refusal of ``--check`` and of a missing ``--out``: the development split is
+    committed, ``--check`` compares it, and no other split or seed can be written into datasets/."""
     assert main(["generate-dataset", "--version", "0.3", "--out", str(root / "datasets" / "v0.3")]) == 2
+    assert main(["generate-dataset", "--version", "0.3", "--seed", "41003"]) == 2
+    assert main(["generate-dataset", "--version", "0.3", "--split", "confirmatory"]) == 2
     assert main(["generate-dataset", "--version", "0.3", "--out", "x", "--check"]) == 2
+    assert main(["generate-dataset", "--version", "0.3", "--split", "confirmatory", "--check"]) == 2
     assert main(["generate-dataset", "--version", "0.2", "--split", "development", "--check"]) == 2
     out = capsys.readouterr().out
-    assert "requires --out" in out and "not written under datasets/" in out
-    assert not (root / "datasets" / "v0.3").exists()
+    assert "not written under datasets/" in out and "only the development split" in out
+    assert main(["generate-dataset", "--version", "0.3", "--check"]) == 0
+    assert "MATCH" in capsys.readouterr().out
+    assert not (root / d3.FREEZE_MARKER).exists()
+
+
+def test_development_split_writer_and_checker_in_a_temp_root(tmp_path):
+    m = d3.write_development_split(tmp_path)
+    assert m["seed"] == development_seed() and m["files"] == {"development/development.jsonl": DEV_SPLIT_SHA256}
+    same, fresh, current = d3.check_development_split(tmp_path)
+    assert same and fresh["dataset_hash"] == current["dataset_hash"]
+    man = tmp_path / d3.DATASET_DIR_V3 / "MANIFEST.json"
+    data = json.loads(man.read_text())
+    data["dataset_hash"] = "0" * 64
+    man.write_text(json.dumps(data))
+    assert d3.check_development_split(tmp_path)[0] is False
 
 
 def test_confirmatory_split_is_refused_without_freeze_marker(root, tmp_path, capsys):

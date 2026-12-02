@@ -23,23 +23,45 @@ DATASET_DEFAULTS = {"0.1": ("datasets", 20261201), "0.2": ("datasets/v0.2", 2026
 
 
 def cmd_generate_v3(a: argparse.Namespace) -> int:
-    """Generator 3.0.0. ``--out`` is required; ``datasets/`` is refused before step P3; the
-    confirmatory split is refused unless the freeze marker exists."""
-    from .dataset_v3 import ConfirmatoryRefused, write_dataset_v3
+    """Generator 3.0.0. Without ``--out`` the development split is written to (or, with
+    ``--check``, compared with) ``datasets/v0.3``; ``--out`` must lie outside ``datasets/``; the
+    confirmatory split is refused unless the freeze marker exists and is never written into the
+    repository."""
+    from .dataset_v3 import (
+        DATASET_DIR_V3,
+        ConfirmatoryRefused,
+        check_development_split,
+        write_dataset_v3,
+        write_development_split,
+    )
 
-    if not a.out:
-        print("generate-dataset --version 0.3 requires --out (Dataset 0.3 is not written into the repository in P2)")
-        return 2
     split = a.split or "development"
     if a.check:
-        print("--check is not available for Dataset 0.3: no committed Dataset 0.3 exists to compare against")
-        return 2
+        if split != "development" or a.out or a.seed is not None:
+            print("--check compares the committed development split only (no --split, --out or --seed)")
+            return 2
+        same, fresh, current = check_development_split()
+        print(f"dataset hash (fresh)    {fresh['dataset_hash']}")
+        print(f"dataset hash (on disk)  {current['dataset_hash']}")
+        print("MATCH" if same else "MISMATCH")
+        return 0 if same else 1
     try:
-        m = write_dataset_v3(Path(a.out), split, a.seed)
+        if a.out:
+            m = write_dataset_v3(Path(a.out), split, a.seed)
+            where = a.out
+        elif split == "development" and a.seed is None:
+            m = write_development_split()
+            where = DATASET_DIR_V3.as_posix()
+        else:
+            print(
+                "refused: only the development split with the development seed is written into the repository; "
+                "use --out outside datasets/"
+            )
+            return 2
     except (ConfirmatoryRefused, PermissionError) as exc:
         print(f"refused: {exc}")
         return 2
-    print(f"wrote {m['n_cases']} {split} cases to {a.out} (seed {m['seed']})")
+    print(f"wrote {m['n_cases']} {split} cases to {where} (seed {m['seed']})")
     print(f"dataset hash {m['dataset_hash']}")
     j = m["independent_label_validation"]
     print(f"independent judge agrees with {j['label_agreement']}/{j['n_cases']} labels")

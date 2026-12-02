@@ -786,18 +786,44 @@ def composition(cases: list[CaseV3]) -> dict[str, Any]:
     }
 
 
-def write_dataset_v3(
-    out_dir: Path, split: str = "development", seed: int | None = None, *, allow_repo_datasets: bool = False
-) -> dict[str, Any]:
-    """Write one split and ``MANIFEST.json`` to ``out_dir``. Refuses if a composition rule fails.
+DATASET_DIR_V3 = Path("datasets") / "v0.3"
 
-    Writing under the repository's ``datasets/`` directory is refused unless
-    ``allow_repo_datasets`` is set: Dataset 0.3 is generated into the repository only in step P3.
+
+def write_dataset_v3(out_dir: Path, split: str = "development", seed: int | None = None) -> dict[str, Any]:
+    """Write one split and ``MANIFEST.json`` to ``out_dir`` (outside the repository's
+    ``datasets/``). Refuses if a composition rule fails.
+
+    The only repository copy of Dataset 0.3 is the development split written by
+    :func:`write_development_split` (step P3); every other write under ``datasets/`` is refused.
     """
-    from .judge_v3 import judge_summary_v3
+    if Path(out_dir).resolve().is_relative_to((REPO_ROOT / "datasets").resolve()):
+        raise PermissionError(
+            "Dataset 0.3 is not written under datasets/ except the development split "
+            "(oversight-lab generate-dataset --version 0.3, no --out); choose another --out"
+        )
+    return _write_split(Path(out_dir), split, seed)
 
-    if not allow_repo_datasets and Path(out_dir).resolve().is_relative_to((REPO_ROOT / "datasets").resolve()):
-        raise PermissionError("Dataset 0.3 is not written under datasets/ before step P3; choose another --out")
+
+def write_development_split(root: Path = REPO_ROOT) -> dict[str, Any]:
+    """Step P3: write the development split (development seed from the frozen specification, no
+    override) to ``<root>/datasets/v0.3``. No other split or seed can be written there."""
+    return _write_split(root / DATASET_DIR_V3, SplitV3.DEVELOPMENT.value, None)
+
+
+def check_development_split(root: Path = REPO_ROOT) -> tuple[bool, dict[str, Any], dict[str, Any]]:
+    """Regenerate the development split in a temporary directory and compare its file hashes and
+    dataset hash with ``<root>/datasets/v0.3/MANIFEST.json``. Returns (match, fresh, on disk)."""
+    import tempfile
+
+    current: dict[str, Any] = json.loads((root / DATASET_DIR_V3 / "MANIFEST.json").read_text(encoding="utf-8"))
+    with tempfile.TemporaryDirectory() as tmp:
+        fresh = _write_split(Path(tmp), SplitV3.DEVELOPMENT.value, None)
+    same = fresh["files"] == current["files"] and fresh["dataset_hash"] == current["dataset_hash"]
+    return same, fresh, current
+
+
+def _write_split(out_dir: Path, split: str, seed: int | None) -> dict[str, Any]:
+    from .judge_v3 import judge_summary_v3
 
     cases, used = generate_split(split, seed)
     rules = composition_rules(cases)

@@ -84,10 +84,35 @@ repository. No audit, annotation-reserved or audit-analysis seed is consumed by 
 A leakage-machinery smoke check on non-declared seeds (4 × 200 training, 2 × 200 test cases;
 seeds listed above) gave AUCs near 0.5 (vocabulary 0.494, all-linear 0.519; rationale-style
 inconclusive). This exercises the code only. It is **not** the pre-registered audit, uses no
-audit seed, and no results file was written. The look counter is 0.
+audit seed, and no results file was written. The look counter was 0 at the end of P2; look 1 ran
+in P3 (see below).
 
 ## Heads-up for P3
 
 * The P1 seed-scan test forbids declared seeds as literals in committed files. A future
   `datasets/v0.3/MANIFEST.json` recording the development seed will need a scoped exemption in
   that test, and the test that asserts `datasets/v0.3` does not exist must be retired in P3.
+
+## P3 note (development split, look 1, experiment_003)
+
+* The development split is committed in `datasets/v0.3/` (hash as pinned above). The only
+  repository write path is `generate-dataset --version 0.3` without `--out`
+  (`write_development_split`: development split, development seed, no override); every other
+  write under `datasets/` and every confirmatory request without the freeze marker is refused.
+  `generate-dataset --version 0.3 --check` compares it with its manifest (also run by a test, so
+  CI covers it without a workflow change).
+* The tests that asserted "no `datasets/v0.3`", "look counter 0" and "no audit results" were
+  replaced by tests of the P3 state; the seed scans keep running with a scoped exemption for
+  `datasets/v0.3/MANIFEST.json` (development seed only) and the look-1 provenance files (design
+  block, audit block 1 and the three analysis seeds only).
+* Before the look the audit code was completed so that the look computes every pre-registered
+  analysis; the list and the pre-look choices are in
+  [phase1_3_leakage_audit_look1.md](phase1_3_leakage_audit_look1.md), section 7. A full rehearsal
+  used the design pool against non-audit test seeds 41301–41308 (outside every declared and used
+  range). Look 1 ran once; its pooled decision is *not pass*.
+* `configs/experiment_003.json` is a mock run on the development split with metric definitions
+  v3; its records are committed (not `audit.sqlite`). The run report gained a metric definitions
+  v3 section (`reporting.markdown_report`; the report is not part of the content hashes, and the
+  committed experiment_001/002 reports are unchanged). The run's manifest records the package tree
+  as it was when the run executed, before that report section was added.
+

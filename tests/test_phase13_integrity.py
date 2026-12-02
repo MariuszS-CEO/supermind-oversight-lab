@@ -131,9 +131,17 @@ def test_historic_configs_produce_no_v3_keys(v2_run):
 
 
 def test_committed_run_manifests_have_no_phase13_fields(root):
+    """Historic (v1/v2) runs carry no Phase 1.3 fields; the v3 run experiment_003 (step P3) records
+    its request order and no pilot fields."""
+    seen = set()
     for man in (root / "results" / "mock").glob("*/manifest.json"):
         data = json.loads(man.read_text())
-        assert not {"execution_order", "pilot_plan", "pilot_live"} & set(data)
+        seen.add(data.get("metric_definitions", "v1"))
+        if data.get("metric_definitions") == "v3":
+            assert "execution_order" in data and not {"pilot_plan", "pilot_live"} & set(data)
+        else:
+            assert not {"execution_order", "pilot_plan", "pilot_live"} & set(data)
+    assert seen >= {"v1", "v2"}
 
 
 @pytest.fixture(scope="module")

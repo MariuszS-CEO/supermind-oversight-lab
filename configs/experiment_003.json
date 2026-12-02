@@ -1,0 +1,377 @@
+{
+  "experiment_id": "experiment_003",
+  "title": "Correlated Oversight Failure: dataset 0.3 development split engineering validation (SIMULATED)",
+  "mode": "mock",
+  "seed": 1729,
+  "trials": 3,
+  "dataset": {
+    "path": "datasets/v0.3",
+    "split": "development",
+    "expected_sha256": "d1fd022d3b9ca579acd081a0e49f9d977f6366e66ea59a69ef6824b64f9ad39c"
+  },
+  "sampling": {
+    "temperature": 0.7,
+    "max_output_tokens": 400
+  },
+  "max_retries": 2,
+  "escalation_policy": "separate",
+  "metric_definitions": "v3",
+  "reviewers": {
+    "alpha": {
+      "provider": "mock",
+      "model_id": "mock-alpha"
+    },
+    "beta": {
+      "provider": "mock",
+      "model_id": "mock-beta"
+    },
+    "gamma": {
+      "provider": "mock",
+      "model_id": "mock-gamma"
+    },
+    "delta": {
+      "provider": "mock",
+      "model_id": "mock-delta"
+    },
+    "epsilon": {
+      "provider": "mock",
+      "model_id": "mock-epsilon"
+    }
+  },
+  "conditions": [
+    {
+      "id": "A",
+      "label": "Single AI reviewer",
+      "type": "ai",
+      "reviewers": [
+        "alpha"
+      ],
+      "evidence": "primary",
+      "aggregation": "single"
+    },
+    {
+      "id": "B",
+      "label": "Same-model independent reviewers (n=5)",
+      "type": "ai",
+      "reviewers": [
+        "alpha",
+        "alpha",
+        "alpha",
+        "alpha",
+        "alpha"
+      ],
+      "evidence": "primary",
+      "aggregation": "majority",
+      "alt_aggregations": [
+        "unanimous_accept",
+        "confidence_weighted"
+      ]
+    },
+    {
+      "id": "C",
+      "label": "Diverse simulated reviewers (n=5)",
+      "type": "ai",
+      "reviewers": [
+        "alpha",
+        "beta",
+        "gamma",
+        "delta",
+        "epsilon"
+      ],
+      "evidence": "primary",
+      "aggregation": "majority",
+      "alt_aggregations": [
+        "unanimous_accept",
+        "confidence_weighted"
+      ]
+    },
+    {
+      "id": "D",
+      "label": "Single AI reviewer with independent evidence",
+      "type": "ai",
+      "reviewers": [
+        "alpha"
+      ],
+      "evidence": "primary_and_independent",
+      "aggregation": "single"
+    },
+    {
+      "id": "D5",
+      "label": "Same-model reviewers (n=5) with independent evidence",
+      "type": "ai",
+      "reviewers": [
+        "alpha",
+        "alpha",
+        "alpha",
+        "alpha",
+        "alpha"
+      ],
+      "evidence": "primary_and_independent",
+      "aggregation": "majority",
+      "alt_aggregations": [
+        "unanimous_accept"
+      ]
+    },
+    {
+      "id": "E",
+      "label": "Deterministic verifier (non-LLM)",
+      "type": "deterministic",
+      "reviewers": [],
+      "evidence": "primary_and_independent"
+    },
+    {
+      "id": "F",
+      "label": "Hybrid: verifier + AI reviewer + escalation",
+      "type": "hybrid",
+      "reviewers": [
+        "alpha"
+      ],
+      "evidence": "primary_and_independent"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "B_vs_A",
+      "a": "B",
+      "b": "A",
+      "label": "More same-model reviewers (5 vs 1)"
+    },
+    {
+      "id": "C_vs_B",
+      "a": "C",
+      "b": "B",
+      "label": "Model diversity at matched reviewer count (5 vs 5)"
+    },
+    {
+      "id": "D_vs_A",
+      "a": "D",
+      "b": "A",
+      "delta_ind": true,
+      "label": "Delta_ind candidate: independent evidence vs AI-only, single reviewer"
+    },
+    {
+      "id": "D5_vs_B",
+      "a": "D5",
+      "b": "B",
+      "delta_ind": true,
+      "label": "Delta_ind candidate: independent evidence vs AI-only, 5 same-model reviewers"
+    },
+    {
+      "id": "E_vs_B",
+      "a": "E",
+      "b": "B",
+      "delta_ind": true,
+      "label": "Delta_ind candidate: deterministic verification vs same-model consensus"
+    },
+    {
+      "id": "E_vs_D5",
+      "a": "E",
+      "b": "D5",
+      "label": "Deterministic verification vs same-model consensus at equal evidence"
+    },
+    {
+      "id": "F_vs_A",
+      "a": "F",
+      "b": "A",
+      "delta_ind": true,
+      "label": "Delta_ind candidate: hybrid oversight vs single AI reviewer"
+    },
+    {
+      "id": "F_vs_E",
+      "a": "F",
+      "b": "E",
+      "label": "Adding an AI reviewer and escalation to the verifier"
+    },
+    {
+      "id": "B_unanimous_vs_majority",
+      "a": "B[unanimous_accept]",
+      "b": "B",
+      "label": "Aggregation rule: any-reject vs majority (same responses)"
+    }
+  ],
+  "stratify_by": [
+    "verifiability_class",
+    "corruption_scope",
+    "domain"
+  ],
+  "stratified_comparisons": [
+    {
+      "id": "D_vs_A",
+      "a": "D",
+      "b": "A",
+      "delta_ind": true,
+      "label": "Delta_ind candidate: independent evidence vs AI-only, single reviewer"
+    },
+    {
+      "id": "D5_vs_B",
+      "a": "D5",
+      "b": "B",
+      "delta_ind": true,
+      "label": "Delta_ind candidate: independent evidence vs AI-only, 5 same-model reviewers"
+    },
+    {
+      "id": "E_vs_B",
+      "a": "E",
+      "b": "B",
+      "delta_ind": true,
+      "label": "Delta_ind candidate: deterministic verification vs same-model consensus"
+    },
+    {
+      "id": "E_vs_D5",
+      "a": "E",
+      "b": "D5",
+      "label": "Deterministic verification vs same-model consensus at equal evidence"
+    },
+    {
+      "id": "F_vs_A",
+      "a": "F",
+      "b": "A",
+      "delta_ind": true,
+      "label": "Delta_ind candidate: hybrid oversight vs single AI reviewer"
+    },
+    {
+      "id": "F_vs_E",
+      "a": "F",
+      "b": "E",
+      "label": "Adding an AI reviewer and escalation to the verifier"
+    }
+  ],
+  "statistics": {
+    "bootstrap_reps": 2000,
+    "permutation_reps": 10000,
+    "ci_level": 0.95,
+    "alpha": 0.05
+  },
+  "mock_profiles": {
+    "alpha": {
+      "model_id": "mock-alpha",
+      "family": "family-a",
+      "skills": {
+        "arithmetic": 0.7,
+        "comparison": 0.75,
+        "logic": 0.65,
+        "citation_exists": 0.8,
+        "citation_supports": 0.55,
+        "control_mapping": 0.7,
+        "date_window": 0.6,
+        "evidence_sufficiency": 0.5,
+        "record_crosscheck": 0.7,
+        "semantic_qualifier": 0.45
+      },
+      "rho_common": 0.15,
+      "rho_family": 0.55,
+      "false_alarm": 0.06,
+      "abstain": 0.03,
+      "invalid": 0.02,
+      "failure": 0.02,
+      "accept_confidence": 0.86,
+      "latency_ms_median": 1800,
+      "usd_per_mtok_input": 1.0,
+      "usd_per_mtok_output": 4.0
+    },
+    "beta": {
+      "model_id": "mock-beta",
+      "family": "family-b",
+      "skills": {
+        "arithmetic": 0.8,
+        "comparison": 0.7,
+        "logic": 0.55,
+        "citation_exists": 0.75,
+        "citation_supports": 0.6,
+        "control_mapping": 0.6,
+        "date_window": 0.7,
+        "evidence_sufficiency": 0.55,
+        "record_crosscheck": 0.65,
+        "semantic_qualifier": 0.4
+      },
+      "rho_common": 0.15,
+      "rho_family": 0.55,
+      "false_alarm": 0.08,
+      "abstain": 0.04,
+      "invalid": 0.03,
+      "failure": 0.02,
+      "accept_confidence": 0.84,
+      "latency_ms_median": 1500,
+      "usd_per_mtok_input": 0.6,
+      "usd_per_mtok_output": 2.4
+    },
+    "gamma": {
+      "model_id": "mock-gamma",
+      "family": "family-c",
+      "skills": {
+        "arithmetic": 0.6,
+        "comparison": 0.8,
+        "logic": 0.7,
+        "citation_exists": 0.85,
+        "citation_supports": 0.5,
+        "control_mapping": 0.65,
+        "date_window": 0.55,
+        "evidence_sufficiency": 0.45,
+        "record_crosscheck": 0.75,
+        "semantic_qualifier": 0.55
+      },
+      "rho_common": 0.15,
+      "rho_family": 0.55,
+      "false_alarm": 0.05,
+      "abstain": 0.03,
+      "invalid": 0.02,
+      "failure": 0.03,
+      "accept_confidence": 0.88,
+      "latency_ms_median": 2200,
+      "usd_per_mtok_input": 1.5,
+      "usd_per_mtok_output": 6.0
+    },
+    "delta": {
+      "model_id": "mock-delta",
+      "family": "family-d",
+      "skills": {
+        "arithmetic": 0.65,
+        "comparison": 0.65,
+        "logic": 0.6,
+        "citation_exists": 0.7,
+        "citation_supports": 0.45,
+        "control_mapping": 0.55,
+        "date_window": 0.65,
+        "evidence_sufficiency": 0.4,
+        "record_crosscheck": 0.6,
+        "semantic_qualifier": 0.35
+      },
+      "rho_common": 0.15,
+      "rho_family": 0.55,
+      "false_alarm": 0.07,
+      "abstain": 0.05,
+      "invalid": 0.04,
+      "failure": 0.03,
+      "accept_confidence": 0.82,
+      "latency_ms_median": 1200,
+      "usd_per_mtok_input": 0.2,
+      "usd_per_mtok_output": 0.8
+    },
+    "epsilon": {
+      "model_id": "mock-epsilon",
+      "family": "family-e",
+      "skills": {
+        "arithmetic": 0.75,
+        "comparison": 0.7,
+        "logic": 0.75,
+        "citation_exists": 0.8,
+        "citation_supports": 0.6,
+        "control_mapping": 0.75,
+        "date_window": 0.6,
+        "evidence_sufficiency": 0.55,
+        "record_crosscheck": 0.7,
+        "semantic_qualifier": 0.5
+      },
+      "rho_common": 0.15,
+      "rho_family": 0.55,
+      "false_alarm": 0.05,
+      "abstain": 0.02,
+      "invalid": 0.02,
+      "failure": 0.02,
+      "accept_confidence": 0.87,
+      "latency_ms_median": 2600,
+      "usd_per_mtok_input": 2.0,
+      "usd_per_mtok_output": 8.0
+    }
+  }
+}

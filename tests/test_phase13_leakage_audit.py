@@ -1,8 +1,8 @@
-"""Leakage-audit code for generator 3.0.0 (W3, code only). The audit has NOT been run.
+"""Leakage-audit code for generator 3.0.0 (W3).
 
-No test generates or analyses audit-seed data: the look counter stays 0 and no ledger or
-results file is written in the repository. Pools use test-only generator seeds 41051-41053;
-analysis seeds 41054-41056 replace the assigned audit-analysis seeds in these tests.
+No test generates or analyses audit-seed data and no test writes a ledger or results file in the
+repository (temp ledgers only). Pools use test-only generator seeds 41051-41053; analysis seeds
+41054-41056 replace the assigned audit-analysis seeds in these tests.
 """
 
 from __future__ import annotations
@@ -50,10 +50,16 @@ def test_rule_parameters_come_from_the_frozen_spec():
     assert la.decide((0.43, 0.57), (0.42, 0.58), r["per_domain"]["interval"]) == "pass"
 
 
-def test_look_counter_starts_at_zero_and_no_ledger_exists(root):
-    assert la.look_counter() == 0
-    assert not la.LOOK_LEDGER.exists()
-    assert not (root / "results" / "leakage_audit_v3").exists()
+def test_exactly_one_look_is_recorded(root):
+    """P3 replaced the P2 check that the counter is 0: look 1 was run once; the frozen spec keeps 0
+    (pre-look freeze) and the ledger adds the look."""
+    assert leakage_rules()["look_counter"] == {"generator_3.0.0": 0}
+    assert la.look_counter() == 1
+    looks = json.loads(la.LOOK_LEDGER.read_text())["generator_3.0.0"]
+    assert len(looks) == 1 and looks[0]["look"] == 1 and looks[0]["status"] == "completed"
+    assert looks[0]["audit_seeds"] == audit_look_seeds(1)
+    lo, hi = assigned("design_pool_training")
+    assert looks[0]["design_seeds"] == list(range(lo, hi + 1))
 
 
 def test_audit_seed_pools_are_refused_outside_a_look(pools):
@@ -90,11 +96,24 @@ def test_run_look_records_the_look_before_computing(tmp_path, monkeypatch, pools
     monkeypatch.setattr(
         la,
         "analyse_pools",
-        lambda tr, te, **kw: {"families": {}, "n_train": len(tr), "token_ok": kw["_token"] is la._LOOK_TOKEN},
+        lambda tr, te, **kw: {
+            "families": {},
+            "n_train": len(tr),
+            "token_ok": kw["_token"] is la._LOOK_TOKEN,
+            "pooled_decision": "not pass",
+        },
     )
-    res = la.run_look(1, phrase, generate=stub, design_seeds=[1], ledger=ledger, out_dir=tmp_path / "out")
+    res = la.run_look(
+        1, phrase, generate=stub, design_seeds=[1], ledger=ledger, out_dir=tmp_path / "out", now=lambda: "T"
+    )
     assert res["look"] == 1 and res["token_ok"] and la.look_counter(ledger) == 1
-    assert (tmp_path / "out" / "look_1.json").exists()
+    text = (tmp_path / "out" / "look_1.json").read_text()
+    entry = json.loads(ledger.read_text())["generator_3.0.0"][0]
+    assert entry["status"] == "completed" and entry["audit_seeds"] == seeds and entry["design_seeds"] == [1]
+    assert entry["result_sha256"] == la.hashlib.sha256(text.encode()).hexdigest()
+    assert set(entry["code_sha256"]) >= {"dataset_v3.py", "leakage_audit_v3.py"}
+    assert res["pools"]["audit"][str(seeds[0])]["sha256"] == la.pool_sha256(test)
+    assert res["pools"]["committed"] is False
     with pytest.raises(la.LookRefused):
         la.run_look(1, phrase, generate=stub, ledger=ledger)
     default = la._pair_range(assigned("design_pool_training"))
@@ -149,7 +168,12 @@ def test_generator_2_vs_3_hooks(pools, cases_v2):
         v2_test=cases_v2[120:],
     )
     g = res["generator_specific"]
-    assert 0 <= g["train_v2_test_v3_auc"] <= 1 and 0 <= g["train_v3_test_v2_auc"] <= 1
+    assert set(g["directions"]) == {"train_v2_test_v3", "train_v3_test_v2"}
+    for r in g["directions"].values():
+        assert 0 <= r["roc_auc"] <= 1 and r["outcome"] in ("pass", "fail", "inconclusive") and "ci90" in r
+    assert any(k.startswith("generator_specific/") for k in res["pooled_decision_basis"]["not_passing"]) or (
+        res["pooled_decision_basis"]["tests"] >= 2
+    )
 
 
 def test_pair_cluster_bootstrap_keeps_pairs_together_within_domain(pools):
@@ -229,6 +253,124 @@ def test_heuristic_rules_use_pair_cluster_cis(pools):
     assert {r["domain"] for r in la.heuristic_rules(logic_only, reps=10, seed=BOOT)} == {"logical_reasoning", "all"}
 
 
-def test_nothing_was_written_to_the_repository(root: Path):
-    assert not (root / "results" / "leakage_audit_v3").exists()
-    assert not (root / "datasets" / "v0.3").exists()
+def test_audit_outputs_in_the_repository_are_the_look_1_files_only(root: Path):
+    out = root / "results" / "leakage_audit_v3"
+    assert sorted(p.name for p in out.iterdir()) == ["look_1.json", "looks.json"]
+
+
+def _pooled(n_pairs=10):
+    pools = [(s, d3.generate_cases_v3(s, n_pairs=n_pairs)) for s in (41051, 41052)]
+    return la.pool_groups(pools)
+
+
+def test_pool_groups_cluster_by_pool_seed_and_design_pair():
+    cases, groups, seeds = _pooled(10)
+    assert len(cases) == len(groups) == len(seeds) == 2 * 80
+    assert all(g.startswith(f"{s}|") for g, s in zip(groups, seeds, strict=True))
+    assert set(np.bincount(np.unique(groups, return_inverse=True)[1])) == {2}
+    with pytest.raises(ValueError, match="one cluster key"):
+        la.pair_bootstrap_indices(cases, 2, BOOT, groups[:-1])
+
+
+def test_permutation_p_uses_the_share_definition_and_reports_pairs(pools):
+    _, test = pools
+    y = la.labels(test)
+    pt = la.permutation_test(y.astype(float), test, 100, PERM)
+    assert pt["n_pairs"] == len(test) // 2
+    assert pt["p"] == pytest.approx(pt["p_plus_one"] * 101 / 100 - 1 / 100)
+    assert la.permutation_test(np.full(len(test), 0.5), test, 30, PERM)["p"] == 1.0
+
+
+def test_v2_pools_are_paired_by_design_pair_within_seed(cases_v2):
+    _, groups, _ = la.pool_groups([(7, cases_v2)])
+    assert la.permutation_test(np.zeros(len(cases_v2)), cases_v2, 10, PERM, groups)["n_pairs"] == len(cases_v2) // 2
+
+
+def test_grouped_cv_and_balance_preserving_null(pools):
+    _, test = pools
+    groups = [la._pair(c) for c in test]
+    r = la.grouped_cv(test, "length_format", groups, folds=5, model_seed=MODEL, perm_seed=PERM, n_perm=4)
+    assert 0 <= r["cv_auc"] <= 1 and r["null_permutations"] == 4 and r["below_half"] is (r["cv_auc"] < 0.5)
+    assert 0 <= r["p_two_sided_vs_half"] <= 1 and 0 <= r["p_two_sided_vs_null_median"] <= 1
+    again = la.grouped_cv(test, "length_format", groups, folds=5, model_seed=MODEL, perm_seed=PERM, n_perm=4)
+    assert again == r
+
+
+def test_secondary_analyses_in_analyse_pools():
+    train, _, _ = _pooled(10)
+    test, groups, seeds = la.pool_groups([(41053, d3.generate_cases_v3(41053, n_pairs=10))])
+    res = la.analyse_pools(
+        train,
+        test,
+        test_pool_seeds=[41053],
+        reps=20,
+        boot_seed=BOOT,
+        perm_seed=PERM,
+        model_seed=MODEL,
+        families=("length_format", "structure"),
+        test_groups=groups,
+        test_seed_of_case=seeds,
+        cv_permutations=2,
+    )
+    fam = res["families"]["length_format"]
+    assert fam["grouped_cv_within_test_pool"]["null_permutations"] == 2
+    assert fam["inverted_score_adversary"]["outcome"] in ("pass", "fail", "inconclusive")
+    mech = res["per_mechanism"]
+    assert mech and all(v["n"] >= 2 and "length_format" in v for v in mech.values())
+    assert set(res["per_stratum"]) == {"coverage_stratum", "evidence_layout", "rationale_style"}
+    assert set(res["per_seed"]) == {"41053"}
+    mp = res["mechanism_predictability"]
+    assert mp["n"] == 40 and set(mp["by_domain"]) == {d.value for d in d3.Domain}
+    assert res["pooled_decision_basis"]["tests"] == 2 + len(res["heuristic_rules"])
+
+
+def test_pooled_decision_rule():
+    passing = {"families": {"a": {"evidence_blind": True, "outcome": "pass"}}, "heuristic_rules": []}
+    assert la.pooled_decision(passing)["pooled_decision"] == "pass"
+    nb = {"evidence_blind": False, "outcome": "fail"}
+    assert la.pooled_decision({**passing, "families": {**passing["families"], "x": nb}})["pooled_decision"] == "pass"
+    gs = {"directions": {"train_v3_test_v2": {"outcome": "inconclusive"}}}
+    d = la.pooled_decision({**passing, "generator_specific": gs})
+    assert d["pooled_decision"] == "not pass" and d["pooled_decision_basis"]["inconclusive"] == 1
+    rule = [{"domain": "all", "rule": "r", "outcome": "fail"}]
+    assert la.pooled_decision({**passing, "heuristic_rules": rule})["pooled_decision_basis"]["not_passing"] == [
+        "rule/all/r"
+    ]
+    assert la.pooled_decision({"families": {}, "heuristic_rules": []})["pooled_decision"] == "not pass"
+    assert la._auc(np.array([0.1, 0.2]), np.array([1, 1])) is None
+
+
+def test_run_look_counts_a_failed_look_and_checks_pool_sizes(tmp_path, pools, cases_v2):
+    _, test = pools
+    ledger = tmp_path / "looks.json"
+    seeds = audit_look_seeds(1)
+    phrase = la.CONFIRM_PHRASE.format(look=1, lo=seeds[0], hi=seeds[-1])
+    with pytest.raises(la.LookRefused, match="audit range"):
+        la.run_look(1, phrase, generate=lambda s: [], design_seeds=[seeds[0]], ledger=ledger)
+    assert not ledger.exists()
+    with pytest.raises(ValueError, match="expected 9999"):
+        la.run_look(1, phrase, generate=lambda s: test, design_seeds=[1], ledger=ledger, expected_pool_size=9999)
+    entry = json.loads(ledger.read_text())["generator_3.0.0"][0]
+    assert entry["status"].startswith("started") and la.look_counter(ledger) == 1
+    ledger2 = tmp_path / "looks2.json"
+
+    def fake_analyse(tr, te, **kw):
+        assert len(kw["v2_train"]) == 2 * len(cases_v2) and len(kw["v2_test"]) == len(cases_v2)
+        assert len(kw["test_seed_of_case"]) == len(te) == 8 * len(test)
+        return {"families": {}, "pooled_decision": "not pass"}
+
+    import unittest.mock as um
+
+    with um.patch.object(la, "analyse_pools", fake_analyse):
+        res = la.run_look(
+            1,
+            phrase,
+            generate=lambda s: test,
+            design_seeds=list(range(1, 9)),
+            v2_generate=lambda s: cases_v2,
+            v2_train_seeds=(1, 2),
+            v2_test_seeds=(5,),
+            expected_pool_size=8 * len(test),
+            ledger=ledger2,
+        )
+    assert res["pools"]["v2_probe"]["test_seeds"] == [5]

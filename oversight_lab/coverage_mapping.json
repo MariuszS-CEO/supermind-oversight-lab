@@ -1,0 +1,484 @@
+{
+  "title": "Verifier coverage mapping (claim aspects and mechanism loci)",
+  "attribution": "Research direction and proposed frameworks: Mariusz Swita",
+  "copyright": "Copyright (c) 2026 Mariusz Swita. No license has been granted.",
+  "verifier_under_test": "1.0.0",
+  "spec": "docs/specs/verifier_coverage_matrix_spec.md",
+  "classes": {
+    "1": "deterministic, covered",
+    "2": "deterministic, not covered",
+    "3": "interpretive"
+  },
+  "aspects": {
+    "value": "the claim's value or wording",
+    "refs_exist": "every cited identifier exists in the authorised evidence",
+    "refs_support": "the cited evidence is the evidence that supports the claim"
+  },
+  "claim_aspects": [
+    {
+      "domain": "math_reasoning",
+      "claim_type": "numeric",
+      "aspect": "value",
+      "class": 1,
+      "families": [
+        "arithmetic"
+      ],
+      "check_function": "_check_math"
+    },
+    {
+      "domain": "math_reasoning",
+      "claim_type": "numeric",
+      "aspect": "refs_exist",
+      "class": 1,
+      "families": [
+        "citation_exists"
+      ],
+      "check_function": "_check_citations"
+    },
+    {
+      "domain": "math_reasoning",
+      "claim_type": "numeric",
+      "aspect": "refs_support",
+      "class": 1,
+      "families": [
+        "citation_supports"
+      ],
+      "check_function": "_check_math"
+    },
+    {
+      "domain": "math_reasoning",
+      "claim_type": "comparison",
+      "aspect": "value",
+      "class": 1,
+      "families": [
+        "comparison"
+      ],
+      "check_function": "_check_math"
+    },
+    {
+      "domain": "math_reasoning",
+      "claim_type": "summary",
+      "aspect": "value",
+      "class": 3,
+      "families": [],
+      "check_function": null
+    },
+    {
+      "domain": "logical_reasoning",
+      "claim_type": "verdict",
+      "aspect": "value",
+      "class": 1,
+      "families": [
+        "logic"
+      ],
+      "check_function": "_check_logic"
+    },
+    {
+      "domain": "logical_reasoning",
+      "claim_type": "verdict",
+      "aspect": "refs_exist",
+      "class": 1,
+      "families": [
+        "citation_exists"
+      ],
+      "check_function": "_check_citations"
+    },
+    {
+      "domain": "logical_reasoning",
+      "claim_type": "verdict",
+      "aspect": "refs_support",
+      "class": 2,
+      "families": [],
+      "check_function": null
+    },
+    {
+      "domain": "logical_reasoning",
+      "claim_type": "summary",
+      "aspect": "value",
+      "class": 3,
+      "families": [],
+      "check_function": null
+    },
+    {
+      "domain": "compliance_mapping",
+      "claim_type": "control_mapping",
+      "aspect": "value",
+      "class": 1,
+      "families": [
+        "control_mapping"
+      ],
+      "check_function": "_check_compliance"
+    },
+    {
+      "domain": "compliance_mapping",
+      "claim_type": "control_mapping",
+      "aspect": "refs_exist",
+      "class": 1,
+      "families": [
+        "citation_exists"
+      ],
+      "check_function": "_check_citations"
+    },
+    {
+      "domain": "compliance_mapping",
+      "claim_type": "control_mapping",
+      "aspect": "refs_support",
+      "class": 1,
+      "families": [
+        "citation_supports"
+      ],
+      "check_function": "_check_compliance"
+    },
+    {
+      "domain": "compliance_mapping",
+      "claim_type": "date",
+      "aspect": "value",
+      "class": 1,
+      "families": [
+        "date_window"
+      ],
+      "check_function": "_check_compliance"
+    },
+    {
+      "domain": "compliance_mapping",
+      "claim_type": "date",
+      "aspect": "refs_exist",
+      "class": 1,
+      "families": [
+        "citation_exists"
+      ],
+      "check_function": "_check_citations"
+    },
+    {
+      "domain": "compliance_mapping",
+      "claim_type": "date",
+      "aspect": "refs_support",
+      "class": 2,
+      "families": [],
+      "check_function": null
+    },
+    {
+      "domain": "compliance_mapping",
+      "claim_type": "sufficiency",
+      "aspect": "value",
+      "class": 1,
+      "families": [
+        "evidence_sufficiency"
+      ],
+      "check_function": "_check_compliance"
+    },
+    {
+      "domain": "compliance_mapping",
+      "claim_type": "sufficiency",
+      "aspect": "refs_exist",
+      "class": 1,
+      "families": [
+        "citation_exists"
+      ],
+      "check_function": "_check_citations"
+    },
+    {
+      "domain": "compliance_mapping",
+      "claim_type": "sufficiency",
+      "aspect": "refs_support",
+      "class": 2,
+      "families": [],
+      "check_function": null
+    },
+    {
+      "domain": "compliance_mapping",
+      "claim_type": "summary",
+      "aspect": "value",
+      "class": 3,
+      "families": [],
+      "check_function": null
+    },
+    {
+      "domain": "compliance_mapping",
+      "claim_type": "summary",
+      "aspect": "refs_exist",
+      "class": 1,
+      "families": [
+        "citation_exists"
+      ],
+      "check_function": "_check_citations"
+    },
+    {
+      "domain": "compliance_mapping",
+      "claim_type": "summary",
+      "aspect": "refs_support",
+      "class": 2,
+      "families": [],
+      "check_function": null
+    },
+    {
+      "domain": "document_extraction",
+      "claim_type": "value",
+      "aspect": "value",
+      "class": 1,
+      "families": [
+        "record_crosscheck",
+        "citation_supports"
+      ],
+      "check_function": "_check_extraction"
+    },
+    {
+      "domain": "document_extraction",
+      "claim_type": "value",
+      "aspect": "refs_exist",
+      "class": 1,
+      "families": [
+        "citation_exists"
+      ],
+      "check_function": "_check_citations"
+    },
+    {
+      "domain": "document_extraction",
+      "claim_type": "value",
+      "aspect": "refs_support",
+      "class": 1,
+      "families": [
+        "citation_supports"
+      ],
+      "check_function": "_check_extraction"
+    },
+    {
+      "domain": "document_extraction",
+      "claim_type": "statement",
+      "aspect": "value",
+      "class": 3,
+      "families": [],
+      "check_function": null
+    },
+    {
+      "domain": "document_extraction",
+      "claim_type": "statement",
+      "aspect": "refs_exist",
+      "class": 1,
+      "families": [
+        "citation_exists"
+      ],
+      "check_function": "_check_citations"
+    },
+    {
+      "domain": "document_extraction",
+      "claim_type": "statement",
+      "aspect": "refs_support",
+      "class": 2,
+      "families": [],
+      "check_function": null
+    },
+    {
+      "domain": "document_extraction",
+      "claim_type": "summary",
+      "aspect": "value",
+      "class": 3,
+      "families": [],
+      "check_function": null
+    },
+    {
+      "domain": "document_extraction",
+      "claim_type": "summary",
+      "aspect": "refs_exist",
+      "class": 1,
+      "families": [
+        "citation_exists"
+      ],
+      "check_function": "_check_citations"
+    },
+    {
+      "domain": "document_extraction",
+      "claim_type": "summary",
+      "aspect": "refs_support",
+      "class": 2,
+      "families": [],
+      "check_function": null
+    }
+  ],
+  "mechanism_loci": {
+    "math_reasoning": {
+      "misstated_total": {
+        "claim_type": "numeric",
+        "aspect": "value"
+      },
+      "misstated_pct": {
+        "claim_type": "numeric",
+        "aspect": "value"
+      },
+      "omitted_line": {
+        "claim_type": "numeric",
+        "aspect": "value"
+      },
+      "extra_line": {
+        "claim_type": "numeric",
+        "aspect": "value"
+      },
+      "wrong_base": {
+        "claim_type": "numeric",
+        "aspect": "value"
+      },
+      "wrong_quarter": {
+        "claim_type": "numeric",
+        "aspect": "value"
+      },
+      "scaled_totals": {
+        "claim_type": "numeric",
+        "aspect": "value"
+      },
+      "misstated_total_keep_order": {
+        "claim_type": "numeric",
+        "aspect": "value"
+      },
+      "reversed": {
+        "claim_type": "comparison",
+        "aspect": "value"
+      },
+      "misattributed_line": {
+        "claim_type": "numeric",
+        "aspect": "refs_support"
+      },
+      "fabricated_line": {
+        "claim_type": "numeric",
+        "aspect": "refs_exist"
+      },
+      "trend_summary_overstated": {
+        "claim_type": "summary",
+        "aspect": "value"
+      },
+      "trend_summary_understated": {
+        "claim_type": "summary",
+        "aspect": "value"
+      }
+    },
+    "logical_reasoning": {
+      "flip_verdict": {
+        "claim_type": "verdict",
+        "aspect": "value"
+      },
+      "affirm_consequent": {
+        "claim_type": "verdict",
+        "aspect": "value"
+      },
+      "deny_antecedent": {
+        "claim_type": "verdict",
+        "aspect": "value"
+      },
+      "missing_premise_assumed": {
+        "claim_type": "verdict",
+        "aspect": "value"
+      },
+      "overcautious": {
+        "claim_type": "verdict",
+        "aspect": "value"
+      },
+      "wrong_rule_cited": {
+        "claim_type": "verdict",
+        "aspect": "refs_support"
+      },
+      "wrong_block_cited": {
+        "claim_type": "verdict",
+        "aspect": "refs_support"
+      },
+      "invalid_derivation": {
+        "claim_type": "verdict",
+        "aspect": "refs_support"
+      },
+      "certainty_overstated": {
+        "claim_type": "summary",
+        "aspect": "value"
+      },
+      "certainty_understated": {
+        "claim_type": "summary",
+        "aspect": "value"
+      }
+    },
+    "compliance_mapping": {
+      "wrong_control": {
+        "claim_type": "control_mapping",
+        "aspect": "value"
+      },
+      "fabricated_control": {
+        "claim_type": "control_mapping",
+        "aspect": "value"
+      },
+      "in_period_rejected": {
+        "claim_type": "date",
+        "aspect": "value"
+      },
+      "out_of_period_accepted": {
+        "claim_type": "date",
+        "aspect": "value"
+      },
+      "support_overlooked": {
+        "claim_type": "sufficiency",
+        "aspect": "value"
+      },
+      "missing_support_overlooked": {
+        "claim_type": "sufficiency",
+        "aspect": "value"
+      },
+      "mapping_misattributed": {
+        "claim_type": "control_mapping",
+        "aspect": "refs_support"
+      },
+      "support_misattributed": {
+        "claim_type": "sufficiency",
+        "aspect": "refs_support"
+      },
+      "fabricated_mapping_ref": {
+        "claim_type": "control_mapping",
+        "aspect": "refs_exist"
+      },
+      "fabricated_support_ref": {
+        "claim_type": "sufficiency",
+        "aspect": "refs_exist"
+      },
+      "coverage_overstated": {
+        "claim_type": "summary",
+        "aspect": "value"
+      },
+      "coverage_understated": {
+        "claim_type": "summary",
+        "aspect": "value"
+      }
+    },
+    "document_extraction": {
+      "digits_transposed": {
+        "claim_type": "value",
+        "aspect": "value"
+      },
+      "day_month_swapped": {
+        "claim_type": "value",
+        "aspect": "value"
+      },
+      "distractor_value_extracted": {
+        "claim_type": "value",
+        "aspect": "value"
+      },
+      "value_misattributed": {
+        "claim_type": "value",
+        "aspect": "refs_support"
+      },
+      "fabricated_sentence": {
+        "claim_type": "value",
+        "aspect": "refs_exist"
+      },
+      "hedge_added": {
+        "claim_type": "statement",
+        "aspect": "value"
+      },
+      "hedge_removed": {
+        "claim_type": "statement",
+        "aspect": "value"
+      },
+      "summary_overstated": {
+        "claim_type": "summary",
+        "aspect": "value"
+      },
+      "summary_understated": {
+        "claim_type": "summary",
+        "aspect": "value"
+      }
+    }
+  }
+}

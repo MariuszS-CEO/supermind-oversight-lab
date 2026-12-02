@@ -194,8 +194,10 @@ class CaseV2(Case):
 
 
 def parse_case(line: str) -> Case:
-    """Parse one JSONL dataset line into :class:`Case` (0.1.x) or :class:`CaseV2` (0.2.x)."""
+    """Parse one JSONL dataset line into :class:`Case` (0.1.x), :class:`CaseV2` (0.2.x) or :class:`CaseV3` (0.3.x)."""
     version = str(json.loads(line).get("dataset_version", ""))
+    if version.startswith("0.3"):
+        return CaseV3.model_validate_json(line)
     if version.startswith("0.2"):
         return CaseV2.model_validate_json(line)
     return Case.model_validate_json(line)
@@ -297,3 +299,53 @@ Outcome = Literal[
     "invalid_response",
     "execution_failure",
 ]
+
+
+# --------------------------------------------------------------------------- dataset 0.3 (generator 3.0.0)
+#
+# Dataset 0.3 adds a confirmatory split name, the symmetric coverage stratum and per-pair
+# presentation variables. As for 0.2, these live in new classes so that the 0.1.0 and 0.2
+# models, their JSON schemas and every committed dataset hash stay unchanged.
+
+
+class SplitV3(StrEnum):
+    DEVELOPMENT = "development"
+    CONFIRMATORY = "confirmatory"
+
+
+CoverageClass = Literal[1, 2, 3]
+ClaimAspect = Literal["value", "refs_exist", "refs_support"]
+
+
+class ClaimCoverage(_Frozen):
+    claim_id: str
+    claim_type: ClaimType
+    aspects: dict[str, int]
+
+
+class ValidationV3(Validation):
+    """Validation metadata for dataset 0.3 (never shown to reviewers).
+
+    ``coverage_stratum`` is the coverage class (verifier 1.0.0) of the matched pair's planned
+    locus, identical for both members of the pair by construction. ``verifiability_class`` is
+    derived from it (3 = interpretive, else deterministic) for compatibility with 0.2 slices.
+    """
+
+    verifiability_class: VerifiabilityClass
+    coverage_stratum: CoverageClass
+    planned_locus: dict[str, str]
+    claim_coverage: list[ClaimCoverage]
+    answer_class: str
+    design_pair: str
+    evidence_layout: int
+    rationale_style: int
+
+
+class CaseV3(Case):
+    split: SplitV3  # type: ignore[assignment]
+    label: LabelV2
+    validation: ValidationV3
+
+
+def parse_case_v3(line: str) -> CaseV3:
+    return CaseV3.model_validate_json(line)

@@ -1,0 +1,32 @@
+{
+  "_comment": "NOT AUTHORIZED - planning example only. Shape of the optional 'pilot' block of an experiment config (Phase 1.3 W9). Model keys, families, prices and dates are placeholders, not a proposal; no live call is authorised. Research direction and proposed frameworks: Mariusz Swita. Copyright (c) 2026 Mariusz Swita. No license has been granted.",
+  "pilot": {
+    "status": "PROPOSED planning example; not a pilot proposal",
+    "authorization": "NOT AUTHORIZED - planning only",
+    "price_max_age_days": 7,
+    "replicates": 5,
+    "reuse": "shared",
+    "ceiling_usd": 1.0,
+    "models": {
+      "alpha": {
+        "family": "family-1",
+        "sampling": {"temperature": 0.0, "reasoning_effort": null, "max_output_tokens_including_reasoning": 400, "seed_supported": true},
+        "price": {"read_on": "2026-12-01", "source": "placeholder: provider price list URL and the date it was read"}
+      },
+      "beta": {
+        "family": "family-2",
+        "sampling": {"temperature": null, "reasoning_effort": "low", "max_output_tokens_including_reasoning": 2000, "seed_supported": false},
+        "price": {"read_on": "2026-12-01", "source": "placeholder: provider price list URL and the date it was read"}
+      }
+    },
+    "pool": {
+      "A": {"evidence": "primary", "members": ["alpha"]},
+      "B_alpha": {"evidence": "primary", "members": ["alpha", "alpha", "alpha", "alpha", "alpha"]},
+      "C_2": {"evidence": "primary", "members": ["alpha", "beta"]},
+      "D": {"evidence": "primary_and_independent", "members": ["alpha"]},
+      "D5": {"evidence": "primary_and_independent", "members": ["alpha", "alpha", "alpha", "alpha", "alpha"]},
+      "F": {"evidence": "primary_and_independent", "members": ["alpha"]}
+    },
+    "evidence_blind_control": {"enabled": true, "model": "alpha"}
+  }
+}

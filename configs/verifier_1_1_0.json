@@ -1,0 +1,18 @@
+{
+  "verifier_version": "1.1.0",
+  "status": "PROPOSED; code implemented in Phase 1.3 P2; not used by any committed experiment",
+  "baseline": "verifier 1.0.0 (oversight_lab/independent_verifier.py), unchanged",
+  "checks": "identical to verifier 1.0.0 (independent_verifier.run_checks)",
+  "coverage_mapping": "oversight_lab/coverage_mapping.json",
+  "outcomes": ["reject", "accept_verified", "accept_unverified", "abstain"],
+  "scoring": {
+    "accept_verified": "acceptance (verified)",
+    "accept_unverified": "acceptance (unverified): counts as acceptance for false acceptance, never as verification",
+    "reject": "rejection",
+    "abstain": "abstention"
+  },
+  "report_coverage_next_to_edr": true,
+  "e_vs_d5_comparison_restricted_to_class": 1,
+  "attribution": "Research direction and proposed frameworks: Mariusz Swita",
+  "copyright": "Copyright (c) 2026 Mariusz Swita. No license has been granted."
+}

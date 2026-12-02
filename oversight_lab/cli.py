@@ -22,7 +22,36 @@ def _banner(simulated: bool) -> None:
 DATASET_DEFAULTS = {"0.1": ("datasets", 20261201), "0.2": ("datasets/v0.2", 20261202)}
 
 
+def cmd_generate_v3(a: argparse.Namespace) -> int:
+    """Generator 3.0.0. ``--out`` is required; ``datasets/`` is refused before step P3; the
+    confirmatory split is refused unless the freeze marker exists."""
+    from .dataset_v3 import ConfirmatoryRefused, write_dataset_v3
+
+    if not a.out:
+        print("generate-dataset --version 0.3 requires --out (Dataset 0.3 is not written into the repository in P2)")
+        return 2
+    split = a.split or "development"
+    if a.check:
+        print("--check is not available for Dataset 0.3: no committed Dataset 0.3 exists to compare against")
+        return 2
+    try:
+        m = write_dataset_v3(Path(a.out), split, a.seed)
+    except (ConfirmatoryRefused, PermissionError) as exc:
+        print(f"refused: {exc}")
+        return 2
+    print(f"wrote {m['n_cases']} {split} cases to {a.out} (seed {m['seed']})")
+    print(f"dataset hash {m['dataset_hash']}")
+    j = m["independent_label_validation"]
+    print(f"independent judge agrees with {j['label_agreement']}/{j['n_cases']} labels")
+    return 0
+
+
 def cmd_generate(a: argparse.Namespace) -> int:
+    if a.version == "0.3":
+        return cmd_generate_v3(a)
+    if getattr(a, "split", None):
+        print("--split applies to --version 0.3 only")
+        return 2
     if a.version == "0.2":
         from .dataset_v2 import write_dataset
     else:
@@ -172,15 +201,39 @@ def cmd_list(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_coverage_matrix(a: argparse.Namespace) -> int:
+    from .coverage_matrix import DOC_PATH, matrix_document
+
+    doc = matrix_document()
+    if a.check:
+        same = DOC_PATH.exists() and DOC_PATH.read_text(encoding="utf-8") == doc
+        print("MATCH" if same else f"MISMATCH: {DOC_PATH} is not what the code generates")
+        return 0 if same else 1
+    DOC_PATH.write_text(doc, encoding="utf-8")
+    print(f"wrote {DOC_PATH}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="oversight-lab", description="Supermind Oversight Lab experiment runner")
     sub = p.add_subparsers(dest="command", required=True)
     g = sub.add_parser("generate-dataset", help="generate the synthetic pilot dataset")
-    g.add_argument("--version", choices=sorted(DATASET_DEFAULTS), default="0.1", help="dataset generator version")
+    g.add_argument(
+        "--version", choices=[*sorted(DATASET_DEFAULTS), "0.3"], default="0.1", help="dataset generator version"
+    )
+    g.add_argument(
+        "--split",
+        choices=["development", "confirmatory"],
+        default=None,
+        help="0.3 only; confirmatory is refused unless datasets/v0.3/CONFIRMATORY_FREEZE.json exists",
+    )
     g.add_argument("--seed", type=int, default=None, help="default: 20261201 (0.1) or 20261202 (0.2)")
     g.add_argument("--out", default=None, help="default: datasets (0.1) or datasets/v0.2 (0.2)")
     g.add_argument("--check", action="store_true", help="regenerate in a temp dir and compare hashes")
     g.set_defaults(func=cmd_generate)
+    cm = sub.add_parser("coverage-matrix", help="write or check docs/verifier_coverage_matrix.md (verifier 1.1.0)")
+    cm.add_argument("--check", action="store_true", help="compare with the generated text; do not write")
+    cm.set_defaults(func=cmd_coverage_matrix)
     v = sub.add_parser("validate-dataset", help="confirm corruption labels against ground truth")
     v.add_argument("--dataset", default="datasets")
     v.add_argument("--independent", action="store_true", help="also run the independent evidence-based judge")

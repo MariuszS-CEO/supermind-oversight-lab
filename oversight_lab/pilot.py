@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from collections import defaultdict
 from datetime import date
 from typing import Any, Literal
@@ -82,6 +83,17 @@ class EvidenceBlindControl(BaseModel):
     purpose: str = "a model shown the candidate output without evidence (PROPOSED control)"
 
 
+class PlanningAssumptions(BaseModel):
+    """Token and retry assumptions behind a scenario's expected and upper-bound cost (planning only)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    expected_output_tokens: int = Field(gt=0, description="expected output per call, reasoning tokens included")
+    tokenizer_allowance: float = Field(ge=1.0, description="multiplier on the repo's ~4 characters/token estimate")
+    retry_allowance: float = Field(ge=0.0, description="share of extra requests allowed for retries")
+    seconds_per_call: tuple[float, float] = Field(description="sequential duration range per call (low, high)")
+
+
 class PilotConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -94,6 +106,7 @@ class PilotConfig(BaseModel):
     pool: dict[str, PoolCondition]
     evidence_blind_control: EvidenceBlindControl = EvidenceBlindControl()
     ceiling_usd: float = Field(gt=0)
+    planning: PlanningAssumptions | None = None
 
     @model_validator(mode="after")
     def _members_known(self) -> PilotConfig:
@@ -287,6 +300,82 @@ class PilotLiveProvider(LiveProvider):
         return reply
 
 
+def _prompt_tokens(cases: list[Case], evidence: str) -> list[int]:
+    from .providers.mock import estimate_tokens
+    from .reviewers import SYSTEM_PROMPT, render_user_prompt
+    from .schemas import authorized_view
+
+    def view(c: Case) -> ReviewerView:
+        return evidence_blind_view(c) if evidence == "none" else authorized_view(c, EvidenceAccess(evidence))
+
+    return [estimate_tokens(SYSTEM_PROMPT + render_user_prompt(view(c))) for c in cases]
+
+
+def scenario_plan(
+    p: PilotConfig,
+    cases: list[Case],
+    trials: int,
+    prices: dict[str, tuple[float, float]],
+    limit_usd: float | None = None,
+    limit_requests: int | None = None,
+) -> dict[str, Any]:
+    """Expected and upper-bound cost of the pooled design under ``p.planning`` (planning only).
+
+    Every unique pool slot (model, evidence, replicate) is one request per case and trial.
+    Expected cost: each case's own prompt (repo token estimate) plus ``expected_output_tokens``.
+    Upper bound: the largest prompt of that evidence view times ``tokenizer_allowance`` plus the
+    model's full output cap. Both include ``retry_allowance`` extra requests. ``prices`` maps a
+    pilot model key to (USD per 1M input, USD per 1M output).
+    """
+    if p.planning is None:
+        raise ValueError("the pilot block has no planning assumptions")
+    a = p.planning
+    asm = pool_assembly(p)
+    toks = {ev: _prompt_tokens(cases, ev) for ev in sorted({s.split("|")[1] for s in asm["unique_slots"]})}
+    per_model: dict[str, dict[str, float]] = {}
+    for s in asm["unique_slots"]:
+        m, ev, _ = s.split("|")
+        pin, pout = prices[m]
+        cap = p.models[m].sampling.max_output_tokens_including_reasoning
+        exp = sum(t * pin + a.expected_output_tokens * pout for t in toks[ev]) / 1e6
+        up = len(toks[ev]) * (max(toks[ev]) * a.tokenizer_allowance * pin + cap * pout) / 1e6
+        row = per_model.setdefault(m, {"requests": 0, "expected_usd": 0.0, "upper_usd": 0.0})
+        row["requests"] += len(cases) * trials
+        row["expected_usd"] += exp * trials * (1 + a.retry_allowance)
+        row["upper_usd"] += up * trials * (1 + a.retry_allowance)
+    planned = sum(int(r["requests"]) for r in per_model.values())
+    with_retries = math.ceil(planned * (1 + a.retry_allowance))
+    expected = round(sum(r["expected_usd"] for r in per_model.values()), 2)
+    upper = round(sum(r["upper_usd"] for r in per_model.values()), 2)
+    ceiling = min([p.ceiling_usd] + ([limit_usd] if limit_usd is not None else []))
+    lo, hi = a.seconds_per_call
+    return {
+        "status": PILOT_STATUS,
+        "n_cases": len(cases),
+        "n_corrupted": sum(not c.label.candidate_is_correct for c in cases),
+        "trials": trials,
+        "unique_pool_slots": len(asm["unique_slots"]),
+        "planned_requests": planned,
+        "requests_with_retry_allowance": with_retries,
+        "request_ceiling": limit_requests,
+        "expected_usd": expected,
+        "upper_bound_usd": upper,
+        "ceiling_usd": ceiling,
+        "within_ceilings": upper <= ceiling and (limit_requests is None or with_retries <= limit_requests),
+        "sequential_hours": [round(planned * lo / 3600, 1), round(planned * hi / 3600, 1)],
+        "prompt_tokens": {ev: {"mean": round(sum(t) / len(t), 1), "max": max(t)} for ev, t in toks.items()},
+        "per_model": {
+            m: {
+                "requests": int(r["requests"]),
+                "expected_usd": round(r["expected_usd"], 2),
+                "upper_usd": round(r["upper_usd"], 2),
+            }
+            for m, r in sorted(per_model.items())
+        },
+        "pool_assembly_sha256": asm["sha256"],
+    }
+
+
 def pilot_estimate(
     p: PilotConfig,
     cfg: dict[str, Any],
@@ -294,24 +383,28 @@ def pilot_estimate(
     models: dict[str, Any],
     reviewer_map: dict[str, str],
     limit_usd: float,
+    limit_requests: int | None = None,
 ) -> dict[str, Any]:
     """Planned-versus-ceiling estimate with each model's own output cap (reasoning included).
 
-    Per-call cost is an upper bound: the largest evidence view's prompt plus the full cap.
+    Per-call cost is an upper bound: the largest evidence view's prompt plus the full cap. With
+    planning assumptions the scenario plan (:func:`scenario_plan`) is added under ``scenario``
+    and must also fit the ceilings.
     """
     from .experiment import load_split
-    from .providers.mock import estimate_tokens
-    from .reviewers import SYSTEM_PROMPT, render_user_prompt
-    from .schemas import authorized_view
 
     cases, _, _ = load_split(cfg, base)
-    in_tok = max(
-        estimate_tokens(SYSTEM_PROMPT + render_user_prompt(authorized_view(c, EvidenceAccess.PRIMARY_AND_INDEPENDENT)))
-        for c in cases
-    )
+    in_tok = max(_prompt_tokens(cases, EvidenceAccess.PRIMARY_AND_INDEPENDENT.value))
     per_call = {}
+    prices = {}
     for key, m in p.models.items():
         price = models[reviewer_map[key]]
         cap = m.sampling.max_output_tokens_including_reasoning
         per_call[key] = (in_tok * price.usd_per_mtok_input + cap * price.usd_per_mtok_output) / 1e6
-    return planned_vs_ceiling(p, len(cases), int(cfg["trials"]), per_call, limit_usd)
+        prices[key] = (price.usd_per_mtok_input, price.usd_per_mtok_output)
+    plan = planned_vs_ceiling(p, len(cases), int(cfg["trials"]), per_call, limit_usd)
+    if p.planning is not None:
+        sc = scenario_plan(p, cases, int(cfg["trials"]), prices, limit_usd, limit_requests)
+        plan["scenario"] = sc
+        plan["within_ceiling"] = bool(plan["within_ceiling"] and sc["within_ceilings"])
+    return plan

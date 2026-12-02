@@ -125,7 +125,7 @@ def estimate(a: argparse.Namespace) -> int:
         return 2
     pilot = parse_pilot(cfg)
     if pilot is not None:
-        plan = pilot_estimate(pilot, cfg, base, models, rmap, limits.max_cost_usd)
+        plan = pilot_estimate(pilot, cfg, base, models, rmap, limits.max_cost_usd, limits.max_requests)
         print("pilot plan (NOT AUTHORIZED - planning only): " + json.dumps(plan, indent=2))
         if not plan["within_ceiling"]:
             print("PILOT PLAN EXCEEDS ITS CEILING: a live run would be refused")

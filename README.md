@@ -6,33 +6,40 @@ independent verification, or mainly adds confidence to conclusions that may be w
 **Research direction and proposed frameworks: Mariusz Swita**
 Supermind Oversight Lab — Independent Research Initiative
 
-> **Status: Phase 1.3 in progress on branch `phase-1.3` (not merged into `main`).** Phase 1.2
-> (version 0.2.0) is on branch `phase-1.2` at commit `d8f0f07` and is **not merged into `main`**;
-> `main` is Phase 1.1 at `0c92aed`. On `phase-1.3`: P0 (Experiment 002 records and Phase 1.2
-> errata), P1 (specifications written before any new data, freeze commit `d9918a1`, GitHub CI run
-> 46770687517: success) and P2 (code for the specifications, commit `f919ee9`, GitHub CI run
-> 46779735080: success). P3 adds the **Dataset 0.3 development split** (200 cases), **look 1 of the
-> pre-registered leakage audit** and a **SIMULATED experiment_003** on the development split only;
-> this text does not claim a CI result for the P3 commit. **Leakage audit look 1: pooled decision
-> "not pass"** — 18 of 19 tests pass, none fails, and one (training on generator 3.0.0, testing on
-> generator 2.0.0, 960 cases) is inconclusive; inconclusive is not a pass and not a demonstrated
-> leak, and small sub-margin signals and per-domain non-passes are reported in
-> [the audit report](docs/phase1_3_leakage_audit_look1.md). The working margins are PROPOSED
-> (founder decision F5 open). **The confirmatory split is not generated** and the confirmatory
-> sample size is **not frozen**. The pipeline runs end to end in **mock mode only**. Every result
-> in this repository is **SIMULATED**: reviewer behaviour comes from a parameterised simulator, so
-> the numbers check the software and the metrics, not real AI models. **No live model API has been
+> **Status: Phase 1.3 engineering complete, pending founder review, on branch `phase-1.3`
+> (version 0.3.0, not merged into `main`, not released).** Phase 1.2 (version 0.2.0) is on branch
+> `phase-1.2` at commit `d8f0f07` and is **not merged into `main`**; `main` is Phase 1.1 at
+> `0c92aed`. On `phase-1.3`: P0 (Experiment 002 records and Phase 1.2 errata), P1
+> (specifications, freeze commit `d9918a1`, GitHub CI run 46770687517: success), P2 (code,
+> `f919ee9`, CI run 46779735080: success) and P3 (Dataset 0.3 development split, leakage-audit
+> look 1 and SIMULATED experiment_003, `8f2a51f`, CI run 46790434782: success). P4 adds the
+> documents: a [draft confirmatory protocol](docs/confirmatory_protocol_draft.md) (DRAFT, requires
+> founder approval), an [updated power analysis](docs/power_analysis_phase1_3.md), a
+> [live-pilot proposal](docs/live_pilot_proposal.md) (preparation only, NOT AUTHORIZED), the
+> [limitations register](LIMITATIONS.md), a [reproducibility and CI report](docs/phase1_3_reproducibility_ci_report.md),
+> the [founder decision register](docs/founder_decision_register.md), a
+> [review package](docs/review_package/README.md) (not sent) and the
+> [completion report](docs/phase1_3_completion_report.md); this text does not claim a CI result
+> for the P4 commit. **Leakage audit look 1 of generator 3.0.0: pooled decision "not pass"** — 18
+> of 19 tests pass, none fails, one cross-generator test is inconclusive; per-domain logic fails
+> and the corruption mechanism is predictable far above chance ([audit report](docs/phase1_3_leakage_audit_look1.md)).
+> The confirmatory study therefore cannot run on generator 3.0.0 as it is; the working margins
+> are PROPOSED (founder decision F5 open). **The confirmatory split is not generated** and N is
+> **not frozen**. The pipeline runs end to end in **mock mode only**. Every result in this
+> repository is **SIMULATED**: reviewer behaviour comes from a parameterised simulator, so the
+> numbers check the software and the metrics, not real AI models. **No live model API has been
 > called** and no paid request has been made. No human-participant data exists and no human
 > reviewer has been recruited. No software license has been selected (see [COPYRIGHT](COPYRIGHT)).
 
-## Phase 1.3 status (in progress, branch `phase-1.3`)
+## Phase 1.3 status (engineering complete, pending founder review; branch `phase-1.3`, version 0.3.0)
 
 Phase 1.3 prepares the lab for independent validation and a possible live-model pilot. The
-plan was approved by the founder. Four steps have been done so far: preserving and correcting the
+plan was approved by the founder. All five steps are done: preserving and correcting the
 Phase 1.2 records (P0), writing the Phase 1.3 specifications before any new data existed (P1),
-code for those specifications (P2), and the development split, leakage-audit look 1 and a
-SIMULATED experiment on the development split (P3). The confirmatory split is not generated, and
-nothing from Phase 1.3 is merged into `main`:
+code for those specifications (P2), the development split, leakage-audit look 1 and a SIMULATED
+experiment on the development split (P3), and the protocol, power, pilot, register and report
+documents (P4). The work stops here for founder review. The confirmatory split is not generated,
+and nothing from Phase 1.3 is merged into `main`:
 
 | Item | Status | Evidence |
 |---|---|---|
@@ -47,7 +54,13 @@ nothing from Phase 1.3 is merged into `main`:
 | Dataset 0.3 development split (P3) | **Committed; PROPOSED; provisional.** 200 cases (100 correct / 100 corrupted, 50 per domain), generator 3.0.0 with the development seed declared in P1; JSONL sha256 `d1fd022d…ad39c` as pinned in P2; every composition rule C1–C11 holds; the independent judge agrees with 200/200 labels. `oversight-lab generate-dataset --version 0.3 --check` regenerates it bit for bit. Synthetic, single author. **The confirmatory split is not generated** | [`datasets/v0.3/`](datasets/v0.3), [`tests/test_phase13_p3.py`](tests/test_phase13_p3.py) |
 | Leakage audit, look 1 (P3) | **Run once; pooled decision NOT PASS.** Design pool 1,600 cases (design seeds) against an untouched audit pool of 1,600 cases (audit block 1); every evidence-blind family passes the pre-registered pooled rule, as do all seven heuristic rules and the generator 2.0.0 → 3.0.0 test; the generator 3.0.0 → 2.0.0 test (960 cases) is **inconclusive** (AUC 0.523, 90% CI [0.494, 0.553]), so the audit does not pass. Also reported: `all_linear` (AUC 0.532) and `length_format` pass but their 95% CIs exclude 0.5 (signals smaller than the margin); per domain, both combined classifiers **fail** in logical reasoning and identifiers are inconclusive in math; the corruption mechanism is predictable from surface features well above chance. Margins PROPOSED (F5 open); look counter 1 (ledger); generator and margins not changed after the look; pools not committed (hashes recorded). Not evidence about real models | [docs/phase1_3_leakage_audit_look1.md](docs/phase1_3_leakage_audit_look1.md), [`results/leakage_audit_v3/`](results/leakage_audit_v3) |
 | Experiment 003 (P3, mock, SIMULATED) | One mock run on the Dataset 0.3 development split only, metric definitions v3 (escalation separate and never detection; human-resolved outcomes unavailable), verifier 1.1.0 verdicts, correlated-failure baselines. Reproduces its content hashes with `oversight-lab reproduce --config configs/experiment_003.json --run …`; dashboard values match the raw records. Not a confirmatory test and not evidence about real models | [`results/mock/experiment_003-mock-20261202T010323Z-59f24ed7/`](results/mock/experiment_003-mock-20261202T010323Z-59f24ed7), `figures/exp003_mock_*.png`, [`configs/experiment_003.json`](configs/experiment_003.json) |
-| Still to come in Phase 1.3 (not started) | Founder decision on the audit result and margins (F5), draft confirmatory protocol, live-pilot proposal (preparation only), reports. No live or paid API call, confirmatory dataset or human-subject research is authorised | — |
+| GitHub CI for P3 | P3 is on `phase-1.3` at `8f2a51f`. Run 46790434782 on `phase-1.3` at `8f2a51f`: success, 5 of 5 jobs | GitHub Actions, workflow "CI" |
+| Draft confirmatory protocol (P4) | **DRAFT — requires founder approval before execution; PROPOSED.** Three primaries H1–H3 with every item of directive section 8, Holm over three, 10 pp minimum meaningful effect (PROPOSED); states that it cannot run on generator 3.0.0 as it is (look 1 not pass). H3 weights (F8) and the hypotheses (F12) open | [docs/confirmatory_protocol_draft.md](docs/confirmatory_protocol_draft.md) |
+| Updated power analysis (P4) | Generated from code (`oversight-lab phase13-docs --check`); power and MDE by N for H1–H3 from SIMULATED experiment_003 variance plus a sensitivity range; N not frozen (F7); no real-model variance | [docs/power_analysis_phase1_3.md](docs/power_analysis_phase1_3.md) |
+| Live-pilot proposal (P4) | **PREPARATION ONLY, NOT AUTHORIZED.** Smoke, economical, recommended and expanded scenarios; requests and costs computed by `oversight-lab estimate` on `configs/pilot_*.json` (prices as read on 1 Dec 2026, refused by the code after 7 days); recommends the recommended scenario after a 40-request smoke test; execution of the response pool and the evidence-blind control are not yet wired into the live runner. Any live run needs separate written founder authorisation with a spending cap (F16) | [docs/live_pilot_proposal.md](docs/live_pilot_proposal.md) |
+| Registers and reports (P4) | Limitations register (coverage 95% target **not met**, look 1, generator gaps, provenance); reproducibility and CI report (all commits and runs above); founder decision register F1–F17; review package (not sent, F13); completion report mapping all 14 directive deliverables | [LIMITATIONS.md](LIMITATIONS.md), [CI report](docs/phase1_3_reproducibility_ci_report.md), [decisions](docs/founder_decision_register.md), [review package](docs/review_package/README.md), [completion report](docs/phase1_3_completion_report.md) |
+| Version 0.3.0 | `oversight_lab.__version__`, `CITATION.cff` and `CHANGELOG.md`; branch only, not tagged or released | [CHANGELOG.md](CHANGELOG.md) |
+| Not done (needs the founder) | Founder review of Phase 1.3; F5 decision on the audit and margins; any new generator version and its single audit look; confirmatory seed, generation and execution; live pilot; human annotation; merge into `main`; license. No live or paid API call, confirmatory dataset or human-subject research is authorised | [decision register](docs/founder_decision_register.md) |
 
 ## Phase 1.2 status (version 0.2.0, branch `phase-1.2`)
 
@@ -127,6 +140,9 @@ oversight-lab reproduce --config configs/experiment_002.json \
 oversight-lab phase12-report --check     # generated sections of docs/phase1_2_report.md
 oversight-lab coverage-matrix --check    # docs/verifier_coverage_matrix.md is current (verifier 1.1.0)
 oversight-lab generate-dataset --version 0.3 --check            # Dataset 0.3 development split
+oversight-lab phase13-docs --check       # generated power analysis and pilot scenario table
+oversight-lab estimate --config configs/pilot_recommended.json \
+  --providers configs/providers.pilot_recommended.json   # planning only, no request sent; exits 2 (execution not pooled yet)
 oversight-lab reproduce --config configs/experiment_003.json \
   --run results/mock/experiment_003-mock-20261202T010323Z-59f24ed7
 oversight-lab run --output-root /tmp/sol-results --figures /tmp/sol-figures   # a fresh mock run
@@ -235,7 +251,7 @@ the escalation-as-abstention columns and an integrity indicator):
 ## Repository layout
 
 ```
-configs/            experiment_001.json, experiment_002.json, experiment_003.json (mock), providers.example.json (live template), verifier_1_1_0.json
+configs/            experiment_001.json, experiment_002.json, experiment_003.json (mock), pilot_*.json and providers.pilot_*.json (live-pilot scenarios, NOT AUTHORIZED, planning only), providers.example.json (live template), verifier_1_1_0.json
 datasets/           0.1.0-pilot: development/, evaluation/ (JSONL), schemas/, MANIFEST.json; v0.2/: dataset 0.2; v0.3/: Dataset 0.3 development split only
 oversight_lab/      research engine (provider-independent) and providers/
 experiments/        experiment_001 protocol
@@ -254,7 +270,7 @@ docs/               IDT, OIM, architecture and critical review, protocol, reprod
 
 - [RESEARCH.md](RESEARCH.md): research programme, hypotheses, portfolio review, phased plan, acceptance criteria, decisions needing founder approval
 - [METHODOLOGY.md](METHODOLOGY.md): dataset, error injection, conditions, scoring, metrics, statistics
-- [LIMITATIONS.md](LIMITATIONS.md): what this work cannot show
+- [LIMITATIONS.md](LIMITATIONS.md): what this work cannot show (Phase 1.3 register first)
 - [docs/architecture.md](docs/architecture.md): design and a critical review of weaknesses, confounds and leakage risks
 - [docs/IDT.md](docs/IDT.md), [docs/OIM.md](docs/OIM.md): the proposed frameworks and how they might be operationalised
 - [docs/research_protocol.md](docs/research_protocol.md): Experiment 001 protocol and the outline for human-participant work
@@ -262,6 +278,13 @@ docs/               IDT, OIM, architecture and critical review, protocol, reprod
 - [docs/dashboard_verification.md](docs/dashboard_verification.md): dashboard values versus raw records
 - [docs/phase1_2_report.md](docs/phase1_2_report.md): Phase 1.2 report: dataset 0.2, leakage audit, power analysis, Condition E, escalation metrics, reproducibility records
 - [docs/specs/](docs/specs/README.md): Phase 1.3 specifications (PROPOSED, written before any Phase 1.3 data): Dataset 0.3, leakage audit pre-registration, human annotation protocol, verifier coverage, correlated failure, outcomes and escalation
+- [docs/phase1_3_completion_report.md](docs/phase1_3_completion_report.md): Phase 1.3 engineering completion report (all 14 deliverables; completed, verified, simulated, proposed and unresolved work)
+- [docs/confirmatory_protocol_draft.md](docs/confirmatory_protocol_draft.md): draft confirmatory protocol H1–H3 (DRAFT; requires founder approval before execution)
+- [docs/power_analysis_phase1_3.md](docs/power_analysis_phase1_3.md): updated power analysis (generated; SIMULATED calibration; N not frozen)
+- [docs/live_pilot_proposal.md](docs/live_pilot_proposal.md): live-model development pilot proposal with budget scenarios (preparation only; NOT AUTHORIZED)
+- [docs/phase1_3_reproducibility_ci_report.md](docs/phase1_3_reproducibility_ci_report.md): commits, CI runs and local reproduction for every phase
+- [docs/founder_decision_register.md](docs/founder_decision_register.md): outstanding founder decisions F1–F17
+- [docs/review_package/README.md](docs/review_package/README.md): independent methodological review package (prepared; not sent)
 - [docs/phase1_3_leakage_audit_look1.md](docs/phase1_3_leakage_audit_look1.md): leakage audit of generator 3.0.0, look 1 (pooled decision not pass; every result, weaknesses)
 - [docs/phase1_3_p2_implementation.md](docs/phase1_3_p2_implementation.md): Phase 1.3 P2 code against the specifications, recorded gaps, test seeds (code only; no data generated)
 - [docs/verifier_coverage_matrix.md](docs/verifier_coverage_matrix.md): generated verifier 1.1.0 coverage matrix

@@ -163,7 +163,41 @@ def load_split(cfg: dict[str, Any], base: Path) -> tuple[list[Case], Path, dict[
     actual = sha256_file(path)
     if expected and expected != actual:
         raise ValueError(f"dataset hash mismatch for {path}: expected {expected}, got {actual}")
-    return load_cases(path), path, manifest
+    cases = load_cases(path)
+    subset = cfg["dataset"].get("subset")
+    if subset is not None:
+        cases = select_design_pairs(cases, int(subset["design_pairs"]))
+    return cases, path, manifest
+
+
+def select_design_pairs(cases: list[Case], n_pairs: int) -> list[Case]:
+    """Label-blind subset of whole matched pairs (both twins of every selected pair).
+
+    Pairs are ordered by ``validation.design_pair`` within each domain (the pair ids are random
+    draws of the generator, so sorted order carries no label information) and taken round-robin
+    over the domains in sorted order, so the domains differ by at most one pair. The selected
+    cases keep their file order. Used for planning subsets of the development split (live-pilot
+    scenarios); the config, and therefore its hash, records the subset.
+    """
+    pairs: dict[str, dict[str, list[Case]]] = {}
+    for c in cases:
+        dp = getattr(getattr(c, "validation", None), "design_pair", None)
+        if not dp:
+            raise ValueError(f"subset needs design pairs; case {c.case_id} has none")
+        pairs.setdefault(c.domain.value, {}).setdefault(str(dp), []).append(c)
+    if any(len(m) != 2 for d in pairs.values() for m in d.values()):
+        raise ValueError("subset needs complete matched pairs (two cases per design pair)")
+    total = sum(len(d) for d in pairs.values())
+    if not 0 < n_pairs <= total:
+        raise ValueError(f"design_pairs must be between 1 and {total}, got {n_pairs}")
+    queues = {dom: sorted(d) for dom, d in sorted(pairs.items())}
+    chosen: set[str] = set()
+    while len(chosen) < n_pairs:
+        for dom, q in queues.items():
+            if q and len(chosen) < n_pairs:
+                chosen.add(f"{dom}|{q.pop(0)}")
+    keep = {c.case_id for dom, d in pairs.items() for dp, m in d.items() if f"{dom}|{dp}" in chosen for c in m}
+    return [c for c in cases if c.case_id in keep]
 
 
 def build_mock_providers(cfg: dict[str, Any]) -> dict[str, Provider]:

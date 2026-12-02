@@ -3,6 +3,43 @@
 All notable changes are recorded here. Versions follow semantic versioning while the
 project is pre-1.0; each dataset has its own version (`0.1.0-pilot`, `0.2.0-provisional`).
 
+## [0.3.0] - 2026-12-01
+
+Phase 1.3, independent validation and experimental protocol preparation. Branch `phase-1.3`
+only; **unreleased and not merged into `main`**; no tag. Mock mode only; no live model API has
+been called and no paid request has been made. All reviewer results (experiment_003 included)
+are SIMULATED. No license change.
+
+### Added
+- P0: full SIMULATED experiment_002 records and figures; Phase 1.2 errata
+  (`docs/phase1_2_errata.md`); CI on `phase-1.3`; live-execution coverage gate raised to 99%.
+- P1 (frozen at `d9918a1`): Dataset 0.3 development specification, leakage-audit
+  pre-registration with working margins, human annotation protocol, verifier coverage matrix
+  specification, correlated-failure specification, outcome and escalation schema, hypothesis
+  notes (`docs/specs/`).
+- P2: generator 3.0.0 and judge 3.0.0 (confirmatory split refused without a freeze file),
+  leakage-audit machinery, verifier 1.1.0 and the generated coverage matrix, metric definitions
+  v3 (five outcomes; escalation never detection; B0/B1/B2 correlated-failure baselines), offline
+  annotation interface and agreement statistics (textbook fixtures only), live-pilot
+  configuration support tested with fake transports.
+- P3: Dataset 0.3 development split (`datasets/v0.3/`, 200 cases); leakage audit look 1 of
+  generator 3.0.0 (`results/leakage_audit_v3/`, pooled decision **not pass**, report
+  `docs/phase1_3_leakage_audit_look1.md`); SIMULATED experiment_003 on the development split.
+- P4: draft confirmatory protocol (`docs/confirmatory_protocol_draft.md`, DRAFT, requires founder
+  approval); updated power analysis (`docs/power_analysis_phase1_3.md`, generated); live-pilot
+  proposal (`docs/live_pilot_proposal.md`, preparation only, not authorised) with scenario
+  configs `configs/pilot_*.json` and `configs/providers.pilot_*.json`; Phase 1.3 limitations
+  register (`LIMITATIONS.md`); reproducibility and CI report; founder decision register; review
+  package (`docs/review_package/README.md`, not sent); completion report.
+- `oversight-lab phase13-docs [--check]` regenerates the power analysis and the pilot scenario
+  table; `dataset.subset.design_pairs` selects a label-blind subset of whole matched pairs;
+  pilot `planning` assumptions give expected and upper-bound scenario costs in
+  `oversight-lab estimate`.
+
+### Not done (by design)
+- No confirmatory dataset or seed, no confirmatory run, no live or paid call, no human
+  annotation, no merge into `main`, no license, no tag or release.
+
 ## [0.2.0] - 2026-12-01
 
 Phase 1.2, dataset integrity and experimental validity. Branch `phase-1.2`; not merged into

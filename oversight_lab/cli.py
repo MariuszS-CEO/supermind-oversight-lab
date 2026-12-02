@@ -236,6 +236,12 @@ def cmd_coverage_matrix(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_phase13_docs(a: argparse.Namespace) -> int:
+    from .phase13_docs import cmd_phase13_docs as run
+
+    return run(a)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="oversight-lab", description="Supermind Oversight Lab experiment runner")
     sub = p.add_subparsers(dest="command", required=True)
@@ -285,6 +291,12 @@ def build_parser() -> argparse.ArgumentParser:
     ph.add_argument("--report", default="docs/phase1_2_report.md")
     ph.add_argument("--check", action="store_true", help="recompute and compare; do not write")
     ph.set_defaults(func=cmd_phase12)
+    pd13 = sub.add_parser(
+        "phase13-docs", help="write or check the generated power analysis and live-pilot scenario table (P4)"
+    )
+    pd13.add_argument("--check", action="store_true", help="recompute and compare; do not write")
+    pd13.add_argument("--root", default=".", help=argparse.SUPPRESS)
+    pd13.set_defaults(func=cmd_phase13_docs)
     ls = sub.add_parser("list-runs", help="list recorded runs")
     ls.add_argument("--root", default="results")
     ls.set_defaults(func=cmd_list)

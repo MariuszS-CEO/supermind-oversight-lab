@@ -1,0 +1,65 @@
+{
+  "_comment": "NOT AUTHORIZED - planning only. Live-pilot scenario config for docs/live_pilot_proposal.md. No live or paid call is authorised; any live run needs separate written founder authorisation with a spending cap (F16). Prices were read on 2026-12-01 and must be re-read before any run (the runner refuses prices older than 7 days). Execution does not yet use the response pool: the runner would send every condition separately (see the proposal). Research direction and proposed frameworks: Mariusz Swita. Copyright (c) 2026 Mariusz Swita. No license has been granted. Endpoints are placeholders; API keys are read from the environment variables named here.",
+  "limits": {
+    "max_cost_usd": 550.0,
+    "max_requests": 20500,
+    "request_timeout_s": 30,
+    "max_retries": 3,
+    "min_interval_s": 1.0,
+    "max_retry_after_s": 120
+  },
+  "models": {
+    "openai_sol": {
+      "adapter": "chat_completions",
+      "model_id": "gpt-6.2-sol",
+      "base_url": "https://FILL-IN-ENDPOINT/v1",
+      "api_key_env": "OPENAI_SOL_API_KEY",
+      "usd_per_mtok_input": 2.0,
+      "usd_per_mtok_output": 10.0,
+      "family_note": "OpenAI; price read 2026-12-01 from https://developers.openai.com/api/docs/pricing (standard tier)"
+    },
+    "anthropic_sonnet": {
+      "adapter": "messages_api",
+      "model_id": "claude-sonnet-5-5",
+      "base_url": "https://FILL-IN-ENDPOINT",
+      "api_key_env": "ANTHROPIC_SONNET_API_KEY",
+      "usd_per_mtok_input": 2.0,
+      "usd_per_mtok_output": 10.0,
+      "family_note": "Anthropic; price read 2026-12-01 from https://platform.claude.com/docs/en/about-claude/pricing (standard tier; API model id to be confirmed from the provider's model list)"
+    },
+    "google_hydrogen": {
+      "adapter": "chat_completions",
+      "model_id": "gemini-4-hydrogen",
+      "base_url": "https://FILL-IN-ENDPOINT/v1",
+      "api_key_env": "GOOGLE_HYDROGEN_API_KEY",
+      "usd_per_mtok_input": 1.5,
+      "usd_per_mtok_output": 7.5,
+      "family_note": "Google; price read 2026-12-01 from https://aistudio.google.com/docs/pricing (standard tier; thinking tokens billed as output)"
+    },
+    "deepseek_v4_pro": {
+      "adapter": "chat_completions",
+      "model_id": "deepseek-v4-pro",
+      "base_url": "https://FILL-IN-ENDPOINT/v1",
+      "api_key_env": "DEEPSEEK_V4_PRO_API_KEY",
+      "usd_per_mtok_input": 1.32,
+      "usd_per_mtok_output": 3.96,
+      "family_note": "DeepSeek; price read 2026-12-01 from https://api-docs.deepseek.com/quick_start/pricing/ (peak rate (off-peak is lower))"
+    },
+    "mistral_large_4": {
+      "adapter": "chat_completions",
+      "model_id": "FILL-IN-MISTRAL-LARGE-4-ID",
+      "base_url": "https://FILL-IN-ENDPOINT/v1",
+      "api_key_env": "MISTRAL_LARGE_4_API_KEY",
+      "usd_per_mtok_input": 0.7,
+      "usd_per_mtok_output": 2.1,
+      "family_note": "Mistral; price read 2026-12-01 from https://docs.mistral.ai/inference/pricing (Mistral Large 4; API model id to be confirmed; a secondary source calls this price a temporary sale)"
+    }
+  },
+  "reviewer_map": {
+    "openai_sol": "openai_sol",
+    "anthropic_sonnet": "anthropic_sonnet",
+    "google_hydrogen": "google_hydrogen",
+    "deepseek_v4_pro": "deepseek_v4_pro",
+    "mistral_large_4": "mistral_large_4"
+  }
+}

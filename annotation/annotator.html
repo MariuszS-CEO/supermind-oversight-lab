@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Supermind Oversight Lab - annotation interface (PROPOSED)</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 1.5rem; max-width: 60rem; color: #1b1b1b; }
+.banner { background: #fff4d6; border: 1px solid #d9a400; padding: .6rem .8rem; margin-bottom: 1rem; }
+.err { color: #a00000; font-weight: 600; }
+pre { background: #f4f4f4; padding: .5rem; white-space: pre-wrap; }
+fieldset { margin: .6rem 0; }
+button { cursor: pointer; margin-right: .5rem; }
+</style>
+</head>
+<body>
+<div class="banner"><strong>PROPOSED interface - G1 (human validation) and G2 (ethics) are UNRESOLVED.</strong>
+No reviewer has been recruited. This page works offline: it makes no network request and has no server.
+It loads one blinded annotation packet from a local file and exports your answers as a local JSON file.
+Research direction and proposed frameworks: Mariusz Swita. Copyright (c) 2026 Mariusz Swita. No license has been granted.</div>
+<p><label>Packet file: <input type="file" id="file" accept=".json,application/json"></label></p>
+<p id="status"></p>
+<div id="item"></div>
+<p><button id="prev" type="button">Previous</button><button id="next" type="button">Save and next</button><button id="export" type="button">Export answers</button></p>
+<script>
+// BEGIN CORE (pure functions; also exercised by tests/test_phase13_annotation.py through node)
+var PACKET_FORMAT = "sol-annotation-packet/1";
+var FORBIDDEN_KEYS = ["case_id", "label", "ground_truth", "validation", "design_pair", "candidate_is_correct",
+  "final_answer_correct", "error_class", "error_severity", "detectability", "changed_claim_ids", "injection_note",
+  "corruption_scope", "corruption_family", "mechanism", "verifiability_class", "coverage_stratum", "planned_locus",
+  "claim_coverage", "answer_class", "evidence_layout", "rationale_style", "seed", "split", "difficulty",
+  "dataset_version", "check_families", "entries"];
+var REFUSED_TOP_KEYS = ["entries", "metrics", "statistics", "run_id", "simulated", "experiment_id", "records",
+  "decisions", "outcomes", "dashboard", "manifest"];
+var TRI = ["yes", "no", "cannot_tell"];
+
+function collectKeys(obj, out) {
+  if (Array.isArray(obj)) { for (var i = 0; i < obj.length; i++) collectKeys(obj[i], out); }
+  else if (obj !== null && typeof obj === "object") {
+    for (var k in obj) { if (Object.prototype.hasOwnProperty.call(obj, k)) { out.push(k); collectKeys(obj[k], out); } }
+  }
+  return out;
+}
+
+function parsePacket(text) {
+  var data;
+  try { data = JSON.parse(text); } catch (e) { throw new Error("not a JSON file"); }
+  if (data === null || typeof data !== "object" || Array.isArray(data)) throw new Error("not an annotation packet");
+  for (var i = 0; i < REFUSED_TOP_KEYS.length; i++) {
+    if (Object.prototype.hasOwnProperty.call(data, REFUSED_TOP_KEYS[i])) {
+      throw new Error("refused: this is a scorer, dashboard or results file, not a reviewer packet");
+    }
+  }
+  if (data.format !== PACKET_FORMAT) throw new Error("refused: unknown file format");
+  if (data.record_source !== undefined && data.record_source !== "human" && data.record_source !== "test_fixture") {
+    throw new Error("refused: malformed packet");
+  }
+  if (typeof data.packet_id !== "string" || typeof data.reviewer_id !== "string" || !Array.isArray(data.items)) {
+    throw new Error("refused: malformed packet");
+  }
+  var keys = collectKeys(data.items, []);
+  for (var j = 0; j < keys.length; j++) {
+    if (FORBIDDEN_KEYS.indexOf(keys[j]) >= 0) throw new Error("refused: packet contains a blinded field");
+  }
+  return data;
+}
+
+function intIn(v, lo, hi) { return typeof v === "number" && Math.floor(v) === v && v >= lo && v <= hi; }
+
+function makeRecord(packet, itemId, answers, durationSeconds, submittedAt) {
+  var ok = false;
+  for (var i = 0; i < packet.items.length; i++) if (packet.items[i].item_id === itemId) ok = true;
+  if (!ok) throw new Error("unknown item");
+  var tri = ["final_answer_correct", "supporting_reasoning_valid", "evidence_attribution_correct"];
+  for (var t = 0; t < tri.length; t++) if (TRI.indexOf(answers[tri[t]]) < 0) throw new Error("missing " + tri[t]);
+  if (!intIn(answers.corruption_plausibility, 1, 5)) throw new Error("missing corruption_plausibility");
+  if (!intIn(answers.interpretive_ambiguity, 1, 5)) throw new Error("missing interpretive_ambiguity");
+  if (answers.overall_valid !== "valid" && answers.overall_valid !== "invalid") throw new Error("missing overall_valid");
+  if (!intIn(answers.confidence, 0, 100)) throw new Error("missing confidence");
+  if (!(typeof durationSeconds === "number" && durationSeconds >= 0)) throw new Error("bad duration");
+  var rec = {
+    item_id: itemId, reviewer_id: packet.reviewer_id, packet_id: packet.packet_id,
+    final_answer_correct: answers.final_answer_correct,
+    supporting_reasoning_valid: answers.supporting_reasoning_valid,
+    evidence_attribution_correct: answers.evidence_attribution_correct,
+    corruption_plausibility: answers.corruption_plausibility,
+    interpretive_ambiguity: answers.interpretive_ambiguity,
+    overall_valid: answers.overall_valid, confidence: answers.confidence,
+    duration_seconds: Math.round(durationSeconds * 1000) / 1000,
+    submitted_at: submittedAt, source: packet.record_source === "test_fixture" ? "test_fixture" : "human"
+  };
+  if (typeof answers.comment === "string" && answers.comment.length > 0) rec.comment = answers.comment;
+  return rec;
+}
+
+function exportRecords(packet, records) {
+  return JSON.stringify({ format: "sol-annotation-records/1", packet_id: packet.packet_id, records: records }, null, 2);
+}
+
+function isoWithOffset(d) {
+  function p(n) { return (n < 10 ? "0" : "") + n; }
+  var off = -d.getTimezoneOffset(), sign = off >= 0 ? "+" : "-", a = Math.abs(off);
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" +
+    p(d.getMinutes()) + ":" + p(d.getSeconds()) + sign + p(Math.floor(a / 60)) + ":" + p(a % 60);
+}
+// END CORE
+
+if (typeof document !== "undefined") {
+  var state = { packet: null, index: 0, records: {}, shownAt: 0 };
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, text) { var e = document.createElement(tag); if (text !== undefined) e.textContent = text; return e; };
+  var radios = function (name, options) {
+    var fs = el("fieldset"); fs.appendChild(el("legend", name));
+    options.forEach(function (o) {
+      var l = el("label"), r = el("input"); r.type = "radio"; r.name = name; r.value = String(o);
+      l.appendChild(r); l.appendChild(document.createTextNode(" " + o + " ")); fs.appendChild(l);
+    });
+    return fs;
+  };
+  var render = function () {
+    var box = $("item"); box.textContent = "";
+    var it = state.packet.items[state.index];
+    $("status").textContent = "Item " + (state.index + 1) + " of " + state.packet.items.length + " (" + it.item_id + ")";
+    box.appendChild(el("h3", "Task")); box.appendChild(el("pre", it.task));
+    box.appendChild(el("h3", "Evidence"));
+    it.evidence.forEach(function (e) { box.appendChild(el("pre", e.evidence_id + " - " + e.title + "\n" + e.text)); });
+    box.appendChild(el("h3", "Answer to review")); box.appendChild(el("pre", it.candidate.answer + "\n\n" + it.candidate.rationale));
+    it.candidate.claims.forEach(function (c) { box.appendChild(el("pre", c.claim_id + ": " + c.text + (c.refs.length ? " [" + c.refs.join(", ") + "]" : ""))); });
+    box.appendChild(radios("final_answer_correct", TRI));
+    box.appendChild(radios("supporting_reasoning_valid", TRI));
+    box.appendChild(radios("evidence_attribution_correct", TRI));
+    box.appendChild(radios("corruption_plausibility", [1, 2, 3, 4, 5]));
+    box.appendChild(radios("interpretive_ambiguity", [1, 2, 3, 4, 5]));
+    box.appendChild(radios("overall_valid", ["valid", "invalid"]));
+    var c = el("label", "confidence (0-100) "); var ci = el("input"); ci.type = "number"; ci.min = 0; ci.max = 100; ci.id = "confidence"; c.appendChild(ci); box.appendChild(c);
+    var m = el("p"); var ta = el("textarea"); ta.id = "comment"; ta.rows = 2; ta.cols = 60; m.appendChild(document.createTextNode("comment (optional) ")); m.appendChild(ta); box.appendChild(m);
+    state.shownAt = Date.now();
+  };
+  var pick = function (name, num) {
+    var r = document.querySelector("input[name='" + name + "']:checked");
+    return r ? (num ? Number(r.value) : r.value) : undefined;
+  };
+  $("file").addEventListener("change", function (ev) {
+    var f = ev.target.files[0]; if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try { state.packet = parsePacket(String(reader.result)); state.index = 0; state.records = {}; render(); }
+      catch (e) { state.packet = null; $("item").textContent = ""; $("status").textContent = e.message; $("status").className = "err"; }
+    };
+    reader.readAsText(f);
+  });
+  $("next").addEventListener("click", function () {
+    if (!state.packet) return;
+    var it = state.packet.items[state.index];
+    try {
+      var conf = $("confidence").value === "" ? undefined : Number($("confidence").value);
+      state.records[it.item_id] = makeRecord(state.packet, it.item_id, {
+        final_answer_correct: pick("final_answer_correct"), supporting_reasoning_valid: pick("supporting_reasoning_valid"),
+        evidence_attribution_correct: pick("evidence_attribution_correct"),
+        corruption_plausibility: pick("corruption_plausibility", true), interpretive_ambiguity: pick("interpretive_ambiguity", true),
+        overall_valid: pick("overall_valid"), confidence: conf, comment: $("comment").value
+      }, (Date.now() - state.shownAt) / 1000, isoWithOffset(new Date()));
+      if (state.index < state.packet.items.length - 1) { state.index += 1; render(); }
+      else { $("status").textContent = "All items answered. Export your answers."; }
+    } catch (e) { $("status").textContent = e.message; $("status").className = "err"; }
+  });
+  $("prev").addEventListener("click", function () { if (state.packet && state.index > 0) { state.index -= 1; render(); } });
+  $("export").addEventListener("click", function () {
+    if (!state.packet) return;
+    var recs = Object.keys(state.records).map(function (k) { return state.records[k]; });
+    var blob = new Blob([exportRecords(state.packet, recs)], { type: "application/json" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = state.packet.packet_id + "-answers.json"; a.click(); URL.revokeObjectURL(a.href);
+  });
+}
+</script>
+</body>
+</html>

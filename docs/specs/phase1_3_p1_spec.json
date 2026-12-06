@@ -1,0 +1,227 @@
+{
+  "title": "Phase 1.3 P1 specifications, machine-readable part",
+  "status": "PROPOSED",
+  "attribution": "Research direction and proposed frameworks: Mariusz Swita",
+  "copyright": "Copyright (c) 2026 Mariusz Swita. No license has been granted.",
+  "note": "Specification only. Nothing described here has been generated or run.",
+  "dataset_0_3": {
+    "dataset_version_development": "0.3.0-dev",
+    "generator_version": "3.0.0",
+    "domains": [
+      "math_reasoning",
+      "logical_reasoning",
+      "compliance_mapping",
+      "document_extraction"
+    ],
+    "development_seed": 300001,
+    "confirmatory_seed": null,
+    "confirmatory_seed_procedure": "F6 (UNRESOLVED); proposed: public randomness beacon after protocol freeze",
+    "splits": {
+      "development": {
+        "n_cases": 200,
+        "n_correct": 100,
+        "n_corrupted": 100,
+        "per_domain": 50,
+        "status": "to be generated in P3 only"
+      },
+      "confirmatory": {
+        "n_cases": 600,
+        "n_correct": 300,
+        "n_corrupted": 300,
+        "per_domain": 150,
+        "status": "specified, NOT generated; must not be generated in Phase 1.3"
+      }
+    },
+    "total_design_cases": 800,
+    "n_status": "provisional",
+    "trials_per_case": 3,
+    "label_balance": 0.5,
+    "composition_minimums": {
+      "interpretive_share_of_corrupted_per_domain": 0.25,
+      "interpretive_min_domains": 3,
+      "answer_preserving_support_share_of_corrupted": 0.3,
+      "mechanisms_per_domain": 6,
+      "evidence_layouts_per_domain": 3,
+      "rationale_styles_per_domain": 3,
+      "layout_and_style_assignment": "per matched pair",
+      "nuisance_assignment": "per matched pair",
+      "verifiability_stratum": "coverage class of the pair's planned locus, identical for both members"
+    },
+    "confirmatory_guard": {
+      "command": "oversight-lab generate-dataset --version 0.3 --split confirmatory",
+      "refuses_unless_exists": "datasets/v0.3/CONFIRMATORY_FREEZE.json",
+      "implemented": false
+    }
+  },
+  "seed_registry": {
+    "checked_on": "2026-12-01",
+    "used": {
+      "dataset_official_0_1_0": [
+        20261201,
+        20261201
+      ],
+      "dataset_official_0_2": [
+        20261202,
+        20261202
+      ],
+      "generator_tests_seed_plus_1": [
+        20261202,
+        20261203
+      ],
+      "design_probe_v1_v2": [
+        1,
+        8
+      ],
+      "phase1_1_diagnostic_simulator": [
+        1,
+        40
+      ],
+      "experiment_run": [
+        1729,
+        1729
+      ],
+      "experiment_derived_seed_plus_500": [
+        2229,
+        2229
+      ],
+      "surface_audit": [
+        0,
+        0
+      ],
+      "tests_statistics": [
+        1,
+        2
+      ],
+      "per_case_seeds_in_committed_records": "440 values in [651268, 4294636492], checked individually"
+    },
+    "declared": {
+      "development": [
+        300001,
+        300001
+      ],
+      "design": [
+        310001,
+        310999
+      ],
+      "audit": [
+        320001,
+        320999
+      ],
+      "annotation_reserved_f11": [
+        330001,
+        330999
+      ],
+      "audit_analysis": [
+        340001,
+        340999
+      ]
+    },
+    "assigned": {
+      "design_pool_training": [
+        310001,
+        310008
+      ],
+      "audit_look_1": [
+        320001,
+        320008
+      ],
+      "audit_bootstrap": 340001,
+      "audit_permutation": 340002,
+      "audit_model_random_state": 340003
+    },
+    "audit_block_rule": "look k uses 320000 + 10*(k-1) + j for j = 1..8",
+    "ranges_are_inclusive": true
+  },
+  "leakage_audit": {
+    "margins_status": "working margins from the founder-approved plan; F5 open; may be revised before P3",
+    "pooled": {
+      "metric": "roc_auc",
+      "margin": 0.05,
+      "interval": [
+        0.45,
+        0.55
+      ],
+      "test": "TOST",
+      "alpha_each_side": 0.05,
+      "ci_level": 0.9,
+      "role": "primary"
+    },
+    "per_domain": {
+      "metric": "roc_auc",
+      "margin": 0.08,
+      "interval": [
+        0.42,
+        0.58
+      ],
+      "ci_level": 0.9,
+      "role": "secondary"
+    },
+    "evidence_blind_rules": {
+      "metric": "balanced_accuracy",
+      "margin": 0.05,
+      "interval": [
+        0.45,
+        0.55
+      ],
+      "ci_level": 0.9
+    },
+    "sidedness": "two-sided",
+    "outcomes": {
+      "pass": "90% CI inside the margin interval",
+      "fail": "95% CI excludes 0.5 and not pass",
+      "inconclusive": "neither"
+    },
+    "pool_cases": {
+      "design_training": 1600,
+      "audit_test": 1600
+    },
+    "bootstrap": {
+      "kind": "pair-cluster, stratified by domain",
+      "replicates": 2000
+    },
+    "permutation": {
+      "kind": "label swap within matched pairs",
+      "replicates": 2000,
+      "sidedness": "two-sided"
+    },
+    "look_counter": {
+      "generator_3.0.0": 0
+    },
+    "run": false
+  },
+  "verifier": {
+    "1.0.0": {
+      "status": "preserved unchanged",
+      "module": "oversight_lab/independent_verifier.py"
+    },
+    "1.1.0": {
+      "status": "PROPOSED, not implemented",
+      "outcomes": [
+        "reject",
+        "accept_verified",
+        "accept_unverified",
+        "abstain"
+      ],
+      "accept_unverified_counts_as_acceptance_for_fa": true,
+      "checks": "identical to 1.0.0"
+    },
+    "coverage_classes": {
+      "1": "deterministic, covered",
+      "2": "deterministic, not covered",
+      "3": "interpretive"
+    }
+  },
+  "outcomes_v3": {
+    "categories": [
+      "acceptance",
+      "rejection",
+      "escalation",
+      "abstention",
+      "invalid_failed"
+    ],
+    "mutually_exclusive": true,
+    "escalation_counts_as_detection": false,
+    "human_resolution_separate": true,
+    "human_resolved_available": false
+  }
+}

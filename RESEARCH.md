@@ -129,12 +129,12 @@ points that most affect how results should be read:
 | Labels confirmed by an independent evidence-only judge (Phase 1.2) | `validate-dataset --independent`; `tests/test_dataset.py` | 0.2: 240/240; 0.1.0: 200/200 (same author as generator) |
 | Surface features do not predict correctness | cross-validated AUC in `datasets/MANIFEST.json` below 0.65 | Passing (0.557 overall; compliance 0.63 is the highest domain) |
 | Verifier accepts all correct cases and works only from views | `tests/test_verifier.py` | Passing |
-| Pipeline runs end to end and the mock run reproduces bit for bit | `oversight-lab reproduce`; `test_committed_mock_run_reproduces`; CI | Passing locally on CPython 3.11, 3.12 and 3.13 (Phase 1 failed on 3.11; fixed in 0.1.1) |
+| Pipeline runs end to end and the mock run reproduces bit for bit | `oversight-lab reproduce`; `test_committed_mock_run_reproduces`; CI | Passing on CPython 3.11, 3.12 and 3.13, locally and on GitHub CI (run 46710918954 on `main` at `0c92aed`; run 46728546226 on `phase-1.2` at `d8f0f07`). Phase 1 failed on 3.11; fixed in 0.1.1 |
 | Mock output labelled simulated everywhere | `test_run_is_labelled_simulated`; figure titles; dashboard banner | Passing |
 | Completed runs cannot be overwritten; live and mock paths separate | `test_completed_runs_are_never_overwritten`, `test_live_and_mock_paths_are_separate` | Passing |
-| Live mode cannot start without explicit authorisation and priced budgets, and never on CI | `tests/test_providers.py`, `tests/test_live_runner.py` (fake transports only, no network); 90% branch-coverage gate in CI | Passing (99% statement-and-branch coverage of both live modules) |
+| Live mode cannot start without explicit authorisation and priced budgets, and never on CI | `tests/test_providers.py`, `tests/test_live_runner.py` (fake transports only, no network); branch-coverage gate in CI (90% through Phase 1.2, 99% from Phase 1.3) | Passing (99% statement-and-branch coverage of both live modules) |
 | Dashboard shows the recorded values and refuses unfinished runs | `scripts/verify_dashboard.py`, `tests/test_dashboard.py` | Passing (297 of 297 values) |
-| Lint, type-check, tests clean | `ruff`, `mypy`, `pytest` in CI | Passing locally on 3.11, 3.12 and 3.13; not yet confirmed on GitHub CI for 0.1.1 |
+| Lint, type-check, tests clean | `ruff`, `mypy`, `pytest` in CI | Passing on 3.11, 3.12 and 3.13: GitHub CI run 46710918954 (0.1.1, `main` at `0c92aed`, 5 of 5 jobs) and run 46728546226 (0.2.0, `phase-1.2` at `d8f0f07`, 5 of 5 jobs). Corrected in Phase 1.3; see [docs/phase1_2_errata.md](docs/phase1_2_errata.md), D2 |
 
 ## Decisions requiring founder approval
 
@@ -162,4 +162,5 @@ points that most affect how results should be read:
    section 12): confirmatory N and development share; the size of the confirmatory comparison
    family; the proposed stratified Condition E comparison; enlarging the interpretive stratum;
    human annotation of a label sample; a once-only confirmatory seed; whether full
-   experiment_002 records should be committed.
+   experiment_002 records should be committed (decided for Phase 1.3: committed, see
+   [docs/phase1_2_errata.md](docs/phase1_2_errata.md)).

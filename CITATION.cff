@@ -8,12 +8,15 @@ abstract: >-
   injection, oversight conditions, an independent scoring engine and a simulated
   (mock-mode) pipeline. Phase 1.2 adds a provisional dataset 0.2 with corrected
   answer-class balance, a label-blind leakage audit, a power analysis and separated
-  escalation metrics. It contains no live model results.
+  escalation metrics. Phase 1.3 (version 0.3.0, branch only) adds a Dataset 0.3
+  development split, a pre-registered leakage audit (look 1: not pass), a draft
+  confirmatory protocol and a live-pilot proposal (not authorised). It contains no live
+  model results.
   Copyright (c) 2026 Mariusz Swita. All original Project Supermind research frameworks,
   software, datasets, documentation and graphics in this repository are research and
   development by Mariusz Swita. No license has been granted.
 type: software
-version: 0.2.0
+version: 0.3.0
 authors:
   - family-names: Swita
     given-names: Mariusz

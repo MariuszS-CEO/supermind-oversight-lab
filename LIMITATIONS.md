@@ -1,11 +1,60 @@
 # Limitations
 
-Read these before interpreting any number in this repository. Updated in Phase 1.2
-(version 0.2.0). The section "Phase 1.2: dataset 0.2 and new analyses" comes first; the
+Read these before interpreting any number in this repository. Updated in Phase 1.3
+(version 0.3.0, branch `phase-1.3`, not merged): the section "Phase 1.3 register" comes first and
+is the current limitations register. It was updated in Phase 1.2 (version 0.2.0); the
+experiment_002 records row was corrected in Phase 1.3 (see
+[docs/phase1_2_errata.md](docs/phase1_2_errata.md)). The section "Phase 1.2: dataset 0.2 and new analyses" comes next; the
 sections after it describe the 0.1.0 pilot and the recorded experiment_001 run and are kept as
 written in Phase 1.1, with corrections marked. Numbers come from SIMULATED runs, from the
 datasets themselves, from [docs/phase1_1_diagnostics.md](docs/phase1_1_diagnostics.md) or from
 [docs/phase1_2_report.md](docs/phase1_2_report.md).
+
+## Phase 1.3 register (version 0.3.0)
+
+Status words: SIMULATED (mock reviewers), PROPOSED (not approved), UNRESOLVED (needs a founder
+decision, humans or live data). Founder decisions are in the
+[decision register](docs/founder_decision_register.md); reproducibility evidence is in the
+[reproducibility and CI report](docs/phase1_3_reproducibility_ci_report.md).
+
+### Leakage and dataset
+
+| Limitation | Consequence |
+|---|---|
+| **Leakage audit look 1 of generator 3.0.0: pooled decision "not pass"** ([report](docs/phase1_3_leakage_audit_look1.md)) | 18 of 19 tests pass and none fails, but the cross-generator test (train on 3.0.0, test on 2.0.0; 960 cases) is inconclusive (AUC 0.523, 90% CI [0.494, 0.553]) and the pooled rule needs every test to pass. Generator 3.0.0 is not cleared for confirmatory use. The founder must decide under F5; a new generator version would get one look on the next audit block. The look counter for 3.0.0 is 1 and the result is not re-run |
+| Per-domain non-passes in look 1 (secondary, margin ±0.08) | Both combined classifiers fail in logical reasoning (`all_forest` 0.558, `all_linear` 0.560); identifiers are inconclusive in math reasoning (0.467). Logic cases carry a surface signal |
+| Mechanism predictability (exploratory) | The corruption mechanism is predictable from evidence-blind surface features (accuracy 0.4575 over 43 mechanisms; majority-class chance 0.06); large mirrored per-mechanism signals cancel in the pooled AUC |
+| Conservative fail rule vs small signals | `all_linear` (AUC 0.532, 95% CI [0.511, 0.552]) and `length_format` pass under rule 5 (90% CI inside the ±0.05 margin) although their 95% CIs exclude 0.5. The P1 note on "fail-level signal" and rule 5's precedence disagree; how to read this is part of F5. "Pass" means a signal smaller than the margin, not no signal |
+| CV AUC below 0.5 | `all_forest` 0.499 and `identifiers` 0.482 are below 0.5 in grouped CV but do not differ from the balance-preserving null (p 0.865 and 0.295): consistent with the balance artefact, now tested rather than assumed |
+| Embeddings omitted | No frozen local sentence-embedding model could be installed offline, so the embedding feature family of the pre-registration was not run (stated in the audit) |
+| Generator 3.0.0 specification gaps ([P2 record](docs/phase1_3_p2_implementation.md)) | The scope-overgeneralised / scope-overreach mechanisms are implemented as paired understated twins so both twins share a surface form; entity draws are redrawn across truth classes (shared only within one truth class); interpretive math summaries stay self-checkable, so verifier 1.1.0 reaches `accept_verified` only in math |
+| `generate_cases_v3` hangs with `n_pairs=3` | Very small generation requests do not terminate; tests use `n_pairs=10`. Not fixed because the generator is pinned by the look-1 ledger (`code_sha256`); any fix belongs to the next generator version |
+| Public labels and contamination (G6, UNRESOLVED) | Every committed dataset, including the 0.3 development split, carries labels in public files. Human annotation items and the confirmatory split must not be public before use (F11, F6); the public repository can contaminate future model training data |
+| Single author, synthetic, template-based | The judge and the generator share an author and vocabulary; only human annotation can check label validity |
+| Second-source evidence is not independently sourced | It is a second rendering of the same generated scenario; H2 is worded accordingly |
+
+### Human validation, live models and statistics
+
+| Limitation | Consequence |
+|---|---|
+| Human validation (G1) and ethics and consent route (G2): UNRESOLVED | The annotation protocol and interface exist and are tested on textbook fixtures only; no human reviewer has been recruited and no human result exists (F9, F10) |
+| No real-model variance (G3) | Every variance in the [power update](docs/power_analysis_phase1_3.md) is SIMULATED; N is a table, not frozen (F7) |
+| Family independence (G5) | Providers and families are not assumed independent; measured only once live data exist |
+| H3 weights open (F8) | The H3 loss SD in the power update uses illustrative weights |
+| Correlated-failure baseline B1 vs the plan (W6) | The plan named a random-effects (case difficulty) model as the primary adjustment; the implementation follows the frozen P1 specification instead: B1 is a per-case shared difficulty estimated leave-pair-out from reviewers outside the pair, and is not estimable (reported as such) when fewer than three outside reviewers exist; k-of-n under B1 likewise |
+| Pilot execution is not pooled | The live runner sends every condition separately; the pooled plan in the [pilot proposal](docs/live_pilot_proposal.md) needs a code change before any run; the evidence-blind control is not wired into execution; request order is recorded, not randomised (W10) |
+
+### Engineering and provenance
+
+| Limitation | Consequence |
+|---|---|
+| Overall coverage 93.72% vs the 95% target (directive section 13: **not met**) | Measured on Python 3.11, 3.12 and 3.13 in the local P4 acceptance runs (93.72% on each). Uncovered code is concentrated in `reporting.py` (58%; the Phase 1.2 report-section generators, exercised by `phase12-report --check` and the CI reproducibility job but not under coverage), `cli.py` (77%; command bodies run in the reproducibility job), `statistics.py` (80%; `power_analysis` behind the Phase 1.2 report), `label_audit.py` (86%; pooled probe and audit markdown), `dataset_v2.py` (96%) and `__main__.py` (0%). No `pragma: no cover` and no assertion-free tests were added to raise the number. Risk: a regression in those report paths is caught by the reproducibility checks (MATCH/MISMATCH), not by unit tests |
+| Live-execution gate | `live_runner.py` and `providers/live.py`: 99% branch coverage, gate 99% met |
+| experiment_003 manifest provenance | `source.commit` is `not-a-git-checkout` (the run was made in a working copy without git), and its package-tree hash predates the `reporting.py` report section added afterwards; the four content hashes reproduce with the committed code |
+| experiment_002 pinned manifest | Names commit `54be92b`, which is not on GitHub (errata D3/D4); the content hashes reproduce |
+| `reproduce` without `--config` | Uses the experiment_001 config; on the experiment_002 run it reports MISMATCH (exit 1). This is the documented negative control, not a defect |
+| Python versions (F15, open) | `requires-python = ">=3.11"` claims versions CI does not test (3.14 and later); CI tests 3.11–3.13 |
+| CI for the P4 commit | Not claimed in any committed file; it can only be reported after the commit runs |
 
 ## Phase 1.2: dataset 0.2 and new analyses
 
@@ -21,7 +70,8 @@ datasets themselves, from [docs/phase1_1_diagnostics.md](docs/phase1_1_diagnosti
 | Power analysis rests on simulated variance | SDs from the SIMULATED experiment_001 run plus a sensitivity range; real reviewer variance and abstention are unknown. N is not frozen |
 | Exploratory stratified comparisons | Unadjusted p-values within strata; not confirmatory |
 | Human resolution of escalations does not exist | `human_resolved` is a placeholder (`available: false`); the escalation-as-detection value is an upper bound only |
-| experiment_002 records are not committed | Only the content-hash manifest is in `results/pinned/`; the full records are regenerated in CI and compared bit for bit. If the generator, simulator or dependency versions change, the pinned hashes stop matching and the check fails |
+| experiment_002 records (corrected in Phase 1.3) | Phase 1.2 committed only the content-hash manifest. Phase 1.3 commits the full SIMULATED records and figures in `results/mock/experiment_002-mock-20261201T190003Z-717d5ef9/` (the rebuildable `audit.sqlite` index excepted); the pinned manifest is kept. CI re-runs the config against both. If the generator, simulator or dependency versions change, the hashes stop matching and the check fails |
+| experiment_002 provenance | Its manifest names `source.commit` `54be92b`, a local commit that was never published on GitHub, and a package tree hash (`962796ee…`) that differs from the published Phase 1.2 code (`22489156…` at `d8f0f07`). The four content hashes reproduce with the published code; the manifest is a historical record and is not edited ([errata](docs/phase1_2_errata.md), D3 and D4) |
 | Cross-validated AUCs below 0.5 | An artefact of exactly balanced designs (report section 5.1), not a signal; the dev-to-eval protocol is primary |
 
 ## Summary of what the recorded mock run can and cannot show

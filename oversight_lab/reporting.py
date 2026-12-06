@@ -112,6 +112,8 @@ def markdown_report(run: dict[str, Any]) -> str:
                 f"{_frac(v['escalation_rate_correct'])} | {_frac(v['abstention_rate'])} | "
                 f"{_frac(v['escalation_as_detection_upper_bound'])} |"
             )
+    if "v3" in met:
+        lines += _v3_section(met["v3"])
     lines += [
         "",
         "## Paired comparisons (unit = case; cluster bootstrap CI; Holm-adjusted)",
@@ -162,6 +164,59 @@ def markdown_report(run: dict[str, Any]) -> str:
         ]
     lines += ["", f"_{ATTRIBUTION}. {INITIATIVE}._", "", f"_{COPYRIGHT_NOTICE}_", ""]
     return "\n".join(lines)
+
+
+def _v3_section(v3: dict[str, Any]) -> list[str]:
+    """Metric definitions v3 (Phase 1.3): five outcomes, verified acceptance and the B0/B1/B2
+    correlated-failure baselines. Escalation is never detection; human-resolved outcomes are
+    unavailable because no human resolution exists."""
+    lines = [
+        "",
+        "## Metric definitions v3: five outcomes (PROPOSED; escalation is never detection)",
+        "",
+        "Shares of corrupted (detection, false acceptance) and correct (false rejection) observations. "
+        "Human-resolved outcomes are **unavailable**: no human resolution records exist.",
+        "",
+        "| Condition | EDR (automated) | False acceptance | False rejection | Escalation (corrupted) | "
+        "Abstention | Invalid/failed | Verified share of acceptances | Human-resolved |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for cid in PRIMARY_ORDER:
+        block = v3["outcomes"]["conditions"].get(cid)
+        if not block:
+            continue
+        a = block["automated"]
+        human = "available" if block["human_resolved"].get("available") else "unavailable"
+        lines.append(
+            f"| {cid} | {_pct(a['edr'])} | {_pct(a['fa'])} | {_pct(a['fr'])} | "
+            f"{_pct(a['escalation_rate_corrupted'])} | {_pct(a['abstention_rate'])} | "
+            f"{_pct(a['invalid_failed_rate'])} | {_pct(a['verified_acceptance_share'])} | {human} |"
+        )
+    cf = v3.get("correlated_failure", {})
+    if cf:
+        lines += [
+            "",
+            "### Joint misses on corrupted cases against three baselines (descriptive)",
+            "",
+            "Mean pairwise excess of the observed joint-miss rate over B0 (marginal independence), "
+            "B1 (difficulty-adjusted, leave-pair-out; primary) and B2 (cross-trial).",
+            "",
+            "| Condition | Joint miss (obs.) | Excess over B0 | Excess over B1 | Excess over B2 | Mean phi |",
+            "|---|---|---|---|---|---|",
+        ]
+        for cid, block in cf.items():
+            sm = block["false_acceptance"]["summary"]
+            lines.append(
+                f"| {cid} | {_num(sm['mean_joint_observed'], signed=False)} | {_num(sm['mean_b0_excess'])} | "
+                f"{_num(sm['mean_b1_excess'])} | {_num(sm['mean_b2_excess'])} | {_num(sm['mean_phi'])} |"
+            )
+    return lines
+
+
+def _num(x: Any, signed: bool = True) -> str:
+    if x is None:
+        return "n/a"
+    return f"{x:+.3f}" if signed else f"{x:.3f}"
 
 
 # --------------------------------------------------------------------------- PNG hygiene

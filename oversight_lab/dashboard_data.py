@@ -263,3 +263,49 @@ def stratified_rows(run: dict[str, Any], by: str) -> list[dict[str, Any]]:
         for stratum, rows in strat["strata"].items()
         for r in rows
     ]
+
+
+def is_v3(run: dict[str, Any]) -> bool:
+    return "v3" in run["metrics"]["metrics"]
+
+
+def overview_rows_v3(run: dict[str, Any]) -> list[dict[str, Any]]:
+    """Five-outcome metrics (metric definitions v3; only runs that recorded them)."""
+    if not is_v3(run):
+        return []
+    v3 = run["metrics"]["metrics"]["v3"]["outcomes"]["conditions"]
+    rows = []
+    for c in primary_conditions(run):
+        if c not in v3:
+            continue
+        a = v3[c]["automated"]
+        rows.append(
+            {
+                "condition": c,
+                "EDR (v3)": a["edr"],
+                "FA (v3)": a["fa"],
+                "FR (v3)": a["fr"],
+                "escalation rate": a["escalation_rate"],
+                "abstention rate": a["abstention_rate"],
+                "invalid/failed rate": a["invalid_failed_rate"],
+                "human-resolved": "available"
+                if v3[c]["human_resolved"]["available"]
+                else "unavailable (no human records)",
+            }
+        )
+    return rows
+
+
+def correlated_rows_v3(run: dict[str, Any]) -> list[dict[str, Any]]:
+    """W6 consensus metrics on corrupted cases (metric definitions v3)."""
+    if not is_v3(run):
+        return []
+    return [
+        {
+            "condition": c,
+            "false consensus (v3)": v["false_acceptance"].get("false_consensus"),
+            "disagreement share (v3)": v["false_acceptance"].get("disagreement_share"),
+            "observations (v3)": v["false_acceptance"].get("n_observations"),
+        }
+        for c, v in run["metrics"]["metrics"]["v3"]["correlated_failure"].items()
+    ]

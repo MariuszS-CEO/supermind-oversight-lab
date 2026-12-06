@@ -164,6 +164,11 @@ with tabs[0]:
         for by in man["config"].get("stratify_by", []):
             st.subheader(f"{tag}: exploratory comparisons within {by} strata")
             st.dataframe(pd.DataFrame(dd.stratified_rows(run, by)), hide_index=True, use_container_width=True)
+    if dd.is_v3(run):
+        st.subheader(f"{tag}: five outcomes (metric definitions v3; escalation is never detection)")
+        st.dataframe(pd.DataFrame(dd.overview_rows_v3(run)), hide_index=True, use_container_width=True)
+        st.subheader(f"{tag}: consensus on corrupted cases (metric definitions v3)")
+        st.dataframe(pd.DataFrame(dd.correlated_rows_v3(run)), hide_index=True, use_container_width=True)
     st.subheader("Paired comparisons (case-level, Holm-adjusted)")
     st.dataframe(pd.DataFrame(dd.comparison_rows(run)), hide_index=True, use_container_width=True)
     st.caption("Delta_ind rows are candidate indicators for the proposed OIM framework, not a definition of OIM.")

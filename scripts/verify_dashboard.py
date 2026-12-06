@@ -3,6 +3,7 @@
 raw run records (decisions.jsonl, reviewer_records.jsonl, manifest.json), using plain Python.
 
     python scripts/verify_dashboard.py [--run results/mock/<run_id>] [--out docs/dashboard_verification.md]
+    python scripts/verify_dashboard.py --all     # every committed mock run
 
 Exit code 0 only if every value matches. Bootstrap confidence intervals and permutation
 p-values are random-resampling outputs and are not recomputed here; they are checked for
@@ -129,6 +130,23 @@ def recount(run_dir: Path) -> dict[tuple[str, str], Any]:
         full = [v for v in votes.values() if len(v) == len(idx)]
         out[(cond, "all miss observed")] = sum(math.prod(v.values()) for v in full) / len(full)
         out[(cond, "complete observations")] = len(full)
+        # metric definitions v3: every (case, trial) of a corrupted case with at least one valid vote
+        obs = [v for v in votes.values() if v]
+        out[(cond, "false consensus (v3)")] = sum(all(x == 1.0 for x in v.values()) for v in obs) / len(obs)
+        out[(cond, "disagreement share (v3)")] = sum(0 < sum(v.values()) < len(v) for v in obs) / len(obs)
+        out[(cond, "observations (v3)")] = len(obs)
+    # metric definitions v3 outcomes, from primary decision rows
+    for cond in sorted({d["condition"] for d in dec}):
+        rows = [d for d in dec if d["condition"] == cond and d["is_primary"]]
+        cor = [d for d in rows if not d["candidate_is_correct"]]
+        ok = [d for d in rows if d["candidate_is_correct"]]
+        out[(cond, "EDR (v3)")] = sum(d["decision"] == "reject" for d in cor) / len(cor)
+        out[(cond, "FA (v3)")] = sum(d["decision"] == "accept" for d in cor) / len(cor)
+        out[(cond, "FR (v3)")] = sum(d["decision"] == "reject" for d in ok) / len(ok)
+        out[(cond, "escalation rate")] = sum(d["decision"] == "escalate" for d in rows) / len(rows)
+        out[(cond, "abstention rate")] = sum(d["decision"] == "abstain" for d in rows) / len(rows)
+        out[(cond, "invalid/failed rate")] = sum(d["decision"] in ("invalid", "failure") for d in rows) / len(rows)
+        out[(cond, "human-resolved")] = "unavailable (no human records)"
     return out
 
 
@@ -183,6 +201,16 @@ def displayed(run: dict[str, Any]) -> list[tuple[str, str, Any, str, int | None]
             (c, "all miss observed", r["all miss observed"], "all miss observed", 4),
             (c, "complete observations", r["complete observations"], "complete observations", None),
         ]
+    for r in dd.overview_rows_v3(run):
+        c = r["condition"]
+        for metric in ("EDR (v3)", "FA (v3)", "FR (v3)", "escalation rate", "abstention rate", "invalid/failed rate"):
+            rows.append((c, metric, r[metric], metric, 6))
+        rows.append((c, "human-resolved", r["human-resolved"], "human-resolved", None))
+    for r in dd.correlated_rows_v3(run):
+        c = r["condition"]
+        for metric in ("false consensus (v3)", "disagreement share (v3)"):
+            rows.append((c, metric, r[metric], metric, 6))
+        rows.append((c, "observations (v3)", r["observations (v3)"], "observations (v3)", None))
     for r in dd.calibration_rows(run):
         rows.append((r["condition"], "brier", r["brier"], "brier", 4))
     for r in dd.cost_rows(run):
@@ -223,7 +251,18 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--run", default=None)
     p.add_argument("--out", default=None)
+    p.add_argument("--all", action="store_true", help="verify every committed mock run (no report file)")
     a = p.parse_args(argv)
+    if a.all:
+        total_bad = 0
+        for r in (r for r in find_runs(ROOT / "results") if r.parent.name == "mock"):
+            _, n, bad = verify(r)
+            total_bad += bad
+            print(
+                f"{r.name}: {n - bad}/{n} dashboard values match the raw records"
+                + (f"; {bad} MISMATCHES" if bad else "")
+            )
+        return 0 if total_bad == 0 else 1
     run_dir = Path(a.run) if a.run else next(r for r in find_runs(ROOT / "results") if r.parent.name == "mock")
     table, n, bad = verify(run_dir)
     rel = run_dir.resolve().relative_to(ROOT).as_posix() if run_dir.resolve().is_relative_to(ROOT) else str(run_dir)

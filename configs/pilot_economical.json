@@ -1,0 +1,331 @@
+{
+  "_comment": "NOT AUTHORIZED - planning only. Live-pilot scenario config for docs/live_pilot_proposal.md. No live or paid call is authorised; any live run needs separate written founder authorisation with a spending cap (F16). Prices were read on 2026-12-01 and must be re-read before any run (the runner refuses prices older than 7 days). Execution does not yet use the response pool: the runner would send every condition separately (see the proposal). Research direction and proposed frameworks: Mariusz Swita. Copyright (c) 2026 Mariusz Swita. No license has been granted.",
+  "experiment_id": "pilot_economical",
+  "title": "Live development pilot, economical scenario (PROPOSED; NOT AUTHORIZED)",
+  "mode": "live",
+  "seed": 1729,
+  "trials": 3,
+  "dataset": {
+    "path": "datasets/v0.3",
+    "split": "development",
+    "expected_sha256": "d1fd022d3b9ca579acd081a0e49f9d977f6366e66ea59a69ef6824b64f9ad39c",
+    "subset": {
+      "design_pairs": 30
+    }
+  },
+  "sampling": {
+    "temperature": 0.7,
+    "max_output_tokens": 1500
+  },
+  "max_retries": 3,
+  "escalation_policy": "separate",
+  "metric_definitions": "v3",
+  "reviewers": {
+    "openai_luna": {
+      "provider": "live",
+      "model_id": "gpt-6-luna"
+    },
+    "anthropic_haiku": {
+      "provider": "live",
+      "model_id": "claude-haiku-5-5"
+    },
+    "google_flash_lite": {
+      "provider": "live",
+      "model_id": "gemini-3.5-flash-lite"
+    }
+  },
+  "conditions": [
+    {
+      "id": "A_openai_luna",
+      "label": "Single reviewer openai_luna",
+      "type": "ai",
+      "reviewers": [
+        "openai_luna"
+      ],
+      "evidence": "primary",
+      "aggregation": "single"
+    },
+    {
+      "id": "A_anthropic_haiku",
+      "label": "Single reviewer anthropic_haiku",
+      "type": "ai",
+      "reviewers": [
+        "anthropic_haiku"
+      ],
+      "evidence": "primary",
+      "aggregation": "single"
+    },
+    {
+      "id": "A_google_flash_lite",
+      "label": "Single reviewer google_flash_lite",
+      "type": "ai",
+      "reviewers": [
+        "google_flash_lite"
+      ],
+      "evidence": "primary",
+      "aggregation": "single"
+    },
+    {
+      "id": "B3_openai_luna",
+      "label": "Same-family ensemble of 3 (openai_luna)",
+      "type": "ai",
+      "reviewers": [
+        "openai_luna",
+        "openai_luna",
+        "openai_luna"
+      ],
+      "evidence": "primary",
+      "aggregation": "majority"
+    },
+    {
+      "id": "B3_anthropic_haiku",
+      "label": "Same-family ensemble of 3 (anthropic_haiku)",
+      "type": "ai",
+      "reviewers": [
+        "anthropic_haiku",
+        "anthropic_haiku",
+        "anthropic_haiku"
+      ],
+      "evidence": "primary",
+      "aggregation": "majority"
+    },
+    {
+      "id": "B3_google_flash_lite",
+      "label": "Same-family ensemble of 3 (google_flash_lite)",
+      "type": "ai",
+      "reviewers": [
+        "google_flash_lite",
+        "google_flash_lite",
+        "google_flash_lite"
+      ],
+      "evidence": "primary",
+      "aggregation": "majority"
+    },
+    {
+      "id": "C3_openai_luna+anthropic_haiku+google_flash_lite",
+      "label": "One reviewer from each of 3 families",
+      "type": "ai",
+      "reviewers": [
+        "openai_luna",
+        "anthropic_haiku",
+        "google_flash_lite"
+      ],
+      "evidence": "primary",
+      "aggregation": "majority"
+    },
+    {
+      "id": "D_openai_luna",
+      "label": "Single reviewer openai_luna with second-source evidence",
+      "type": "ai",
+      "reviewers": [
+        "openai_luna"
+      ],
+      "evidence": "primary_and_independent",
+      "aggregation": "single"
+    },
+    {
+      "id": "D_anthropic_haiku",
+      "label": "Single reviewer anthropic_haiku with second-source evidence",
+      "type": "ai",
+      "reviewers": [
+        "anthropic_haiku"
+      ],
+      "evidence": "primary_and_independent",
+      "aggregation": "single"
+    },
+    {
+      "id": "D_google_flash_lite",
+      "label": "Single reviewer google_flash_lite with second-source evidence",
+      "type": "ai",
+      "reviewers": [
+        "google_flash_lite"
+      ],
+      "evidence": "primary_and_independent",
+      "aggregation": "single"
+    },
+    {
+      "id": "E",
+      "label": "Deterministic verifier 1.1.0 (non-LLM)",
+      "type": "deterministic",
+      "reviewers": [],
+      "evidence": "primary_and_independent"
+    },
+    {
+      "id": "F_openai_luna",
+      "label": "Hybrid: verifier 1.1.0 + openai_luna + escalation",
+      "type": "hybrid",
+      "reviewers": [
+        "openai_luna"
+      ],
+      "evidence": "primary_and_independent"
+    },
+    {
+      "id": "F_anthropic_haiku",
+      "label": "Hybrid: verifier 1.1.0 + anthropic_haiku + escalation",
+      "type": "hybrid",
+      "reviewers": [
+        "anthropic_haiku"
+      ],
+      "evidence": "primary_and_independent"
+    },
+    {
+      "id": "F_google_flash_lite",
+      "label": "Hybrid: verifier 1.1.0 + google_flash_lite + escalation",
+      "type": "hybrid",
+      "reviewers": [
+        "google_flash_lite"
+      ],
+      "evidence": "primary_and_independent"
+    }
+  ],
+  "pilot": {
+    "status": "PROPOSED economical scenario; planning only",
+    "authorization": "NOT AUTHORIZED - planning only",
+    "price_max_age_days": 7,
+    "replicates": 3,
+    "reuse": "shared",
+    "ceiling_usd": 10.0,
+    "planning": {
+      "expected_output_tokens": 500,
+      "tokenizer_allowance": 1.3,
+      "retry_allowance": 0.1,
+      "seconds_per_call": [
+        1,
+        6
+      ]
+    },
+    "models": {
+      "openai_luna": {
+        "family": "OpenAI",
+        "sampling": {
+          "temperature": null,
+          "reasoning_effort": null,
+          "max_output_tokens_including_reasoning": 1500,
+          "seed_supported": false
+        },
+        "price": {
+          "read_on": "2026-12-01",
+          "source": "https://developers.openai.com/api/docs/pricing (standard tier): USD 0.10 / 0.50 per 1M input / output tokens"
+        }
+      },
+      "anthropic_haiku": {
+        "family": "Anthropic",
+        "sampling": {
+          "temperature": null,
+          "reasoning_effort": null,
+          "max_output_tokens_including_reasoning": 1500,
+          "seed_supported": false
+        },
+        "price": {
+          "read_on": "2026-12-01",
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing (standard tier, prompts up to 100K tokens; API model id to be confirmed from the provider's model list): USD 0.10 / 0.50 per 1M input / output tokens"
+        }
+      },
+      "google_flash_lite": {
+        "family": "Google",
+        "sampling": {
+          "temperature": null,
+          "reasoning_effort": null,
+          "max_output_tokens_including_reasoning": 1500,
+          "seed_supported": false
+        },
+        "price": {
+          "read_on": "2026-12-01",
+          "source": "https://aistudio.google.com/docs/pricing (standard tier; thinking tokens billed as output): USD 0.30 / 2.50 per 1M input / output tokens"
+        }
+      }
+    },
+    "pool": {
+      "A_openai_luna": {
+        "evidence": "primary",
+        "members": [
+          "openai_luna"
+        ]
+      },
+      "A_anthropic_haiku": {
+        "evidence": "primary",
+        "members": [
+          "anthropic_haiku"
+        ]
+      },
+      "A_google_flash_lite": {
+        "evidence": "primary",
+        "members": [
+          "google_flash_lite"
+        ]
+      },
+      "B3_openai_luna": {
+        "evidence": "primary",
+        "members": [
+          "openai_luna",
+          "openai_luna",
+          "openai_luna"
+        ]
+      },
+      "B3_anthropic_haiku": {
+        "evidence": "primary",
+        "members": [
+          "anthropic_haiku",
+          "anthropic_haiku",
+          "anthropic_haiku"
+        ]
+      },
+      "B3_google_flash_lite": {
+        "evidence": "primary",
+        "members": [
+          "google_flash_lite",
+          "google_flash_lite",
+          "google_flash_lite"
+        ]
+      },
+      "C3_openai_luna+anthropic_haiku+google_flash_lite": {
+        "evidence": "primary",
+        "members": [
+          "openai_luna",
+          "anthropic_haiku",
+          "google_flash_lite"
+        ]
+      },
+      "D_openai_luna": {
+        "evidence": "primary_and_independent",
+        "members": [
+          "openai_luna"
+        ]
+      },
+      "D_anthropic_haiku": {
+        "evidence": "primary_and_independent",
+        "members": [
+          "anthropic_haiku"
+        ]
+      },
+      "D_google_flash_lite": {
+        "evidence": "primary_and_independent",
+        "members": [
+          "google_flash_lite"
+        ]
+      },
+      "F_openai_luna": {
+        "evidence": "primary_and_independent",
+        "members": [
+          "openai_luna"
+        ]
+      },
+      "F_anthropic_haiku": {
+        "evidence": "primary_and_independent",
+        "members": [
+          "anthropic_haiku"
+        ]
+      },
+      "F_google_flash_lite": {
+        "evidence": "primary_and_independent",
+        "members": [
+          "google_flash_lite"
+        ]
+      }
+    },
+    "evidence_blind_control": {
+      "enabled": true,
+      "model": "openai_luna"
+    }
+  }
+}

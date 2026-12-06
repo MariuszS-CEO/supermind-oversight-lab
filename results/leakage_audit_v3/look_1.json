@@ -1,0 +1,2719 @@
+{
+  "analysis_seeds": {
+    "bootstrap": 340001,
+    "model": 340003,
+    "permutation": 340002
+  },
+  "balance_exploitation_adversary": {
+    "ci90": [
+      0.5,
+      0.5
+    ],
+    "ci95": [
+      0.5,
+      0.5
+    ],
+    "interval": [
+      0.45,
+      0.55
+    ],
+    "n": 1600,
+    "note": "reported, not part of the pass rule; expected AUC <= 0.5; the restricted permutation is its null",
+    "outcome": "pass",
+    "permutation_p_plus_one": 1.0,
+    "permutation_p_two_sided": 1.0,
+    "permuted_pairs": 800,
+    "roc_auc": 0.5
+  },
+  "bootstrap_replicates": 2000,
+  "design_seeds": [
+    310001,
+    310002,
+    310003,
+    310004,
+    310005,
+    310006,
+    310007,
+    310008
+  ],
+  "embeddings": "omitted: no sentence-embedding model can be installed and run fully offline here",
+  "families": {
+    "all_forest": {
+      "by_domain": {
+        "compliance_mapping": {
+          "ci90": [
+            0.4393,
+            0.515
+          ],
+          "ci95": [
+            0.4296,
+            0.5232
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.3528,
+          "permutation_p_two_sided": 0.3525,
+          "permuted_pairs": 200,
+          "roc_auc": 0.4783
+        },
+        "document_extraction": {
+          "ci90": [
+            0.489,
+            0.5499
+          ],
+          "ci95": [
+            0.4839,
+            0.5556
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.2954,
+          "permutation_p_two_sided": 0.295,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5189
+        },
+        "logical_reasoning": {
+          "ci90": [
+            0.5322,
+            0.5846
+          ],
+          "ci95": [
+            0.5284,
+            0.5901
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "fail",
+          "permutation_p_plus_one": 0.0005,
+          "permutation_p_two_sided": 0.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5582
+        },
+        "math_reasoning": {
+          "ci90": [
+            0.4469,
+            0.5379
+          ],
+          "ci95": [
+            0.4398,
+            0.5466
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.8061,
+          "permutation_p_two_sided": 0.806,
+          "permuted_pairs": 200,
+          "roc_auc": 0.4932
+        }
+      },
+      "ci90": [
+        0.4993,
+        0.5324
+      ],
+      "ci95": [
+        0.4969,
+        0.5352
+      ],
+      "evidence_blind": true,
+      "grouped_cv_within_test_pool": {
+        "below_half": true,
+        "cv_auc": 0.4992,
+        "folds": 5,
+        "null_central_95": [
+          0.4663,
+          0.5321
+        ],
+        "null_mean": 0.4984,
+        "null_median": 0.497,
+        "null_permutations": 200,
+        "p_two_sided_vs_half": 0.97,
+        "p_two_sided_vs_null_median": 0.865
+      },
+      "interval": [
+        0.45,
+        0.55
+      ],
+      "inverted_score_adversary": {
+        "ci90": [
+          0.4993,
+          0.5324
+        ],
+        "ci95": [
+          0.4969,
+          0.5352
+        ],
+        "interval": [
+          0.45,
+          0.55
+        ],
+        "orientation": "as fitted",
+        "outcome": "pass",
+        "permutation_p_plus_one": 0.1204,
+        "permutation_p_two_sided": 0.12,
+        "permuted_pairs": 800,
+        "roc_auc": 0.5161
+      },
+      "n": 1600,
+      "outcome": "pass",
+      "permutation_p_plus_one": 0.1204,
+      "permutation_p_two_sided": 0.12,
+      "permuted_pairs": 800,
+      "roc_auc": 0.5161,
+      "train_auc": 0.7844
+    },
+    "all_linear": {
+      "by_domain": {
+        "compliance_mapping": {
+          "ci90": [
+            0.495,
+            0.5593
+          ],
+          "ci95": [
+            0.4885,
+            0.5667
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.1789,
+          "permutation_p_two_sided": 0.1785,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5264
+        },
+        "document_extraction": {
+          "ci90": [
+            0.5206,
+            0.5741
+          ],
+          "ci95": [
+            0.5153,
+            0.5785
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.007,
+          "permutation_p_two_sided": 0.0065,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5462
+        },
+        "logical_reasoning": {
+          "ci90": [
+            0.5319,
+            0.5878
+          ],
+          "ci95": [
+            0.5268,
+            0.5934
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "fail",
+          "permutation_p_plus_one": 0.0015,
+          "permutation_p_two_sided": 0.001,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5601
+        },
+        "math_reasoning": {
+          "ci90": [
+            0.4551,
+            0.5445
+          ],
+          "ci95": [
+            0.447,
+            0.5538
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.9725,
+          "permutation_p_two_sided": 0.9725,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5009
+        }
+      },
+      "ci90": [
+        0.5156,
+        0.549
+      ],
+      "ci95": [
+        0.5114,
+        0.5519
+      ],
+      "evidence_blind": true,
+      "grouped_cv_within_test_pool": {
+        "below_half": false,
+        "cv_auc": 0.5171,
+        "folds": 5,
+        "null_central_95": [
+          0.4725,
+          0.5285
+        ],
+        "null_mean": 0.4998,
+        "null_median": 0.5,
+        "null_permutations": 200,
+        "p_two_sided_vs_half": 0.255,
+        "p_two_sided_vs_null_median": 0.255
+      },
+      "interval": [
+        0.45,
+        0.55
+      ],
+      "inverted_score_adversary": {
+        "ci90": [
+          0.5156,
+          0.549
+        ],
+        "ci95": [
+          0.5114,
+          0.5519
+        ],
+        "interval": [
+          0.45,
+          0.55
+        ],
+        "orientation": "as fitted",
+        "outcome": "pass",
+        "permutation_p_plus_one": 0.0005,
+        "permutation_p_two_sided": 0.0,
+        "permuted_pairs": 800,
+        "roc_auc": 0.5318
+      },
+      "n": 1600,
+      "outcome": "pass",
+      "permutation_p_plus_one": 0.0005,
+      "permutation_p_two_sided": 0.0,
+      "permuted_pairs": 800,
+      "roc_auc": 0.5318,
+      "train_auc": 0.6879
+    },
+    "answer_class": {
+      "by_domain": {
+        "compliance_mapping": {
+          "ci90": [
+            0.5,
+            0.5
+          ],
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 1.0,
+          "permutation_p_two_sided": 1.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5
+        },
+        "document_extraction": {
+          "ci90": [
+            0.5,
+            0.5
+          ],
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 1.0,
+          "permutation_p_two_sided": 1.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5
+        },
+        "logical_reasoning": {
+          "ci90": [
+            0.5,
+            0.5
+          ],
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 1.0,
+          "permutation_p_two_sided": 1.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5
+        },
+        "math_reasoning": {
+          "ci90": [
+            0.5,
+            0.5
+          ],
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 1.0,
+          "permutation_p_two_sided": 1.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5
+        }
+      },
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "evidence_blind": true,
+      "grouped_cv_within_test_pool": {
+        "below_half": false,
+        "cv_auc": 0.5,
+        "folds": 5,
+        "null_central_95": [
+          0.5,
+          0.5
+        ],
+        "null_mean": 0.5,
+        "null_median": 0.5,
+        "null_permutations": 200,
+        "p_two_sided_vs_half": 1.0,
+        "p_two_sided_vs_null_median": 1.0
+      },
+      "interval": [
+        0.45,
+        0.55
+      ],
+      "inverted_score_adversary": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "interval": [
+          0.45,
+          0.55
+        ],
+        "orientation": "as fitted",
+        "outcome": "pass",
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "permuted_pairs": 800,
+        "roc_auc": 0.5
+      },
+      "n": 1600,
+      "outcome": "pass",
+      "permutation_p_plus_one": 1.0,
+      "permutation_p_two_sided": 1.0,
+      "permuted_pairs": 800,
+      "roc_auc": 0.5,
+      "train_auc": 0.5
+    },
+    "evidence_counts": {
+      "by_domain": {
+        "compliance_mapping": {
+          "ci90": [
+            0.4997,
+            0.5356
+          ],
+          "ci95": [
+            0.4967,
+            0.5398
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.1284,
+          "permutation_p_two_sided": 0.128,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5176
+        },
+        "document_extraction": {
+          "ci90": [
+            0.5,
+            0.5
+          ],
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 1.0,
+          "permutation_p_two_sided": 1.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5
+        },
+        "logical_reasoning": {
+          "ci90": [
+            0.5045,
+            0.5443
+          ],
+          "ci95": [
+            0.4997,
+            0.5488
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.0675,
+          "permutation_p_two_sided": 0.067,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5239
+        },
+        "math_reasoning": {
+          "ci90": [
+            0.5,
+            0.5
+          ],
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 1.0,
+          "permutation_p_two_sided": 1.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5
+        }
+      },
+      "ci90": [
+        0.5025,
+        0.5181
+      ],
+      "ci95": [
+        0.5013,
+        0.5196
+      ],
+      "evidence_blind": false,
+      "grouped_cv_within_test_pool": {
+        "below_half": false,
+        "cv_auc": 0.5028,
+        "folds": 5,
+        "null_central_95": [
+          0.4897,
+          0.5091
+        ],
+        "null_mean": 0.5,
+        "null_median": 0.5001,
+        "null_permutations": 200,
+        "p_two_sided_vs_half": 0.65,
+        "p_two_sided_vs_null_median": 0.67
+      },
+      "interval": [
+        0.45,
+        0.55
+      ],
+      "inverted_score_adversary": {
+        "ci90": [
+          0.5025,
+          0.5181
+        ],
+        "ci95": [
+          0.5013,
+          0.5196
+        ],
+        "interval": [
+          0.45,
+          0.55
+        ],
+        "orientation": "as fitted",
+        "outcome": "pass",
+        "permutation_p_plus_one": 0.0435,
+        "permutation_p_two_sided": 0.043,
+        "permuted_pairs": 800,
+        "roc_auc": 0.5103
+      },
+      "n": 1600,
+      "outcome": "pass",
+      "permutation_p_plus_one": 0.0435,
+      "permutation_p_two_sided": 0.043,
+      "permuted_pairs": 800,
+      "roc_auc": 0.5103,
+      "train_auc": 0.5811
+    },
+    "evidence_layout": {
+      "by_domain": {
+        "compliance_mapping": {
+          "ci90": [
+            0.5,
+            0.5
+          ],
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 1.0,
+          "permutation_p_two_sided": 1.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5
+        },
+        "document_extraction": {
+          "ci90": [
+            0.5,
+            0.5
+          ],
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 1.0,
+          "permutation_p_two_sided": 1.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5
+        },
+        "logical_reasoning": {
+          "ci90": [
+            0.4958,
+            0.5173
+          ],
+          "ci95": [
+            0.4941,
+            0.5192
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.3858,
+          "permutation_p_two_sided": 0.3855,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5058
+        },
+        "math_reasoning": {
+          "ci90": [
+            0.5,
+            0.5
+          ],
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 1.0,
+          "permutation_p_two_sided": 1.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5
+        }
+      },
+      "ci90": [
+        0.4978,
+        0.5028
+      ],
+      "ci95": [
+        0.497,
+        0.5036
+      ],
+      "evidence_blind": true,
+      "grouped_cv_within_test_pool": {
+        "below_half": false,
+        "cv_auc": 0.5011,
+        "folds": 5,
+        "null_central_95": [
+          0.4972,
+          0.5043
+        ],
+        "null_mean": 0.5001,
+        "null_median": 0.5001,
+        "null_permutations": 200,
+        "p_two_sided_vs_half": 0.585,
+        "p_two_sided_vs_null_median": 0.65
+      },
+      "interval": [
+        0.45,
+        0.55
+      ],
+      "inverted_score_adversary": {
+        "ci90": [
+          0.4978,
+          0.5028
+        ],
+        "ci95": [
+          0.497,
+          0.5036
+        ],
+        "interval": [
+          0.45,
+          0.55
+        ],
+        "orientation": "as fitted",
+        "outcome": "pass",
+        "permutation_p_plus_one": 0.6247,
+        "permutation_p_two_sided": 0.6245,
+        "permuted_pairs": 800,
+        "roc_auc": 0.5004
+      },
+      "n": 1600,
+      "outcome": "pass",
+      "permutation_p_plus_one": 0.6247,
+      "permutation_p_two_sided": 0.6245,
+      "permuted_pairs": 800,
+      "roc_auc": 0.5004,
+      "train_auc": 0.5463
+    },
+    "identifiers": {
+      "by_domain": {
+        "compliance_mapping": {
+          "ci90": [
+            0.4819,
+            0.5784
+          ],
+          "ci95": [
+            0.4727,
+            0.5897
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.3163,
+          "permutation_p_two_sided": 0.316,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5285
+        },
+        "document_extraction": {
+          "ci90": [
+            0.484,
+            0.5795
+          ],
+          "ci95": [
+            0.4737,
+            0.5877
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.2364,
+          "permutation_p_two_sided": 0.236,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5329
+        },
+        "logical_reasoning": {
+          "ci90": [
+            0.4261,
+            0.5199
+          ],
+          "ci95": [
+            0.4167,
+            0.5305
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.3818,
+          "permutation_p_two_sided": 0.3815,
+          "permuted_pairs": 200,
+          "roc_auc": 0.474
+        },
+        "math_reasoning": {
+          "ci90": [
+            0.4163,
+            0.5189
+          ],
+          "ci95": [
+            0.4101,
+            0.53
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "inconclusive",
+          "permutation_p_plus_one": 0.2849,
+          "permutation_p_two_sided": 0.2845,
+          "permuted_pairs": 200,
+          "roc_auc": 0.4666
+        }
+      },
+      "ci90": [
+        0.4782,
+        0.5239
+      ],
+      "ci95": [
+        0.4731,
+        0.5276
+      ],
+      "evidence_blind": true,
+      "grouped_cv_within_test_pool": {
+        "below_half": true,
+        "cv_auc": 0.4821,
+        "folds": 5,
+        "null_central_95": [
+          0.4635,
+          0.5315
+        ],
+        "null_mean": 0.4999,
+        "null_median": 0.5006,
+        "null_permutations": 200,
+        "p_two_sided_vs_half": 0.315,
+        "p_two_sided_vs_null_median": 0.295
+      },
+      "interval": [
+        0.45,
+        0.55
+      ],
+      "inverted_score_adversary": {
+        "ci90": [
+          0.4782,
+          0.5239
+        ],
+        "ci95": [
+          0.4731,
+          0.5276
+        ],
+        "interval": [
+          0.45,
+          0.55
+        ],
+        "orientation": "as fitted",
+        "outcome": "pass",
+        "permutation_p_plus_one": 0.9755,
+        "permutation_p_two_sided": 0.9755,
+        "permuted_pairs": 800,
+        "roc_auc": 0.5004
+      },
+      "n": 1600,
+      "outcome": "pass",
+      "permutation_p_plus_one": 0.9755,
+      "permutation_p_two_sided": 0.9755,
+      "permuted_pairs": 800,
+      "roc_auc": 0.5004,
+      "train_auc": 0.5162
+    },
+    "length_format": {
+      "by_domain": {
+        "compliance_mapping": {
+          "ci90": [
+            0.4669,
+            0.5207
+          ],
+          "ci95": [
+            0.4625,
+            0.5261
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.7096,
+          "permutation_p_two_sided": 0.7095,
+          "permuted_pairs": 200,
+          "roc_auc": 0.4936
+        },
+        "document_extraction": {
+          "ci90": [
+            0.4937,
+            0.5372
+          ],
+          "ci95": [
+            0.4907,
+            0.5414
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.2664,
+          "permutation_p_two_sided": 0.266,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5151
+        },
+        "logical_reasoning": {
+          "ci90": [
+            0.5118,
+            0.5334
+          ],
+          "ci95": [
+            0.5102,
+            0.5354
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.001,
+          "permutation_p_two_sided": 0.0005,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5223
+        },
+        "math_reasoning": {
+          "ci90": [
+            0.5013,
+            0.5216
+          ],
+          "ci95": [
+            0.4995,
+            0.5235
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.068,
+          "permutation_p_two_sided": 0.0675,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5107
+        }
+      },
+      "ci90": [
+        0.5041,
+        0.521
+      ],
+      "ci95": [
+        0.5025,
+        0.5229
+      ],
+      "evidence_blind": true,
+      "grouped_cv_within_test_pool": {
+        "below_half": false,
+        "cv_auc": 0.5062,
+        "folds": 5,
+        "null_central_95": [
+          0.4877,
+          0.5137
+        ],
+        "null_mean": 0.4996,
+        "null_median": 0.4995,
+        "null_permutations": 200,
+        "p_two_sided_vs_half": 0.315,
+        "p_two_sided_vs_null_median": 0.295
+      },
+      "interval": [
+        0.45,
+        0.55
+      ],
+      "inverted_score_adversary": {
+        "ci90": [
+          0.5041,
+          0.521
+        ],
+        "ci95": [
+          0.5025,
+          0.5229
+        ],
+        "interval": [
+          0.45,
+          0.55
+        ],
+        "orientation": "as fitted",
+        "outcome": "pass",
+        "permutation_p_plus_one": 0.018,
+        "permutation_p_two_sided": 0.0175,
+        "permuted_pairs": 800,
+        "roc_auc": 0.5128
+      },
+      "n": 1600,
+      "outcome": "pass",
+      "permutation_p_plus_one": 0.018,
+      "permutation_p_two_sided": 0.0175,
+      "permuted_pairs": 800,
+      "roc_auc": 0.5128,
+      "train_auc": 0.5109
+    },
+    "rationale_style": {
+      "by_domain": {
+        "compliance_mapping": {
+          "ci90": [
+            0.4545,
+            0.5113
+          ],
+          "ci95": [
+            0.4501,
+            0.5173
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.2979,
+          "permutation_p_two_sided": 0.2975,
+          "permuted_pairs": 200,
+          "roc_auc": 0.4826
+        },
+        "document_extraction": {
+          "ci90": [
+            0.5074,
+            0.5552
+          ],
+          "ci95": [
+            0.5027,
+            0.5603
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.026,
+          "permutation_p_two_sided": 0.0255,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5318
+        },
+        "logical_reasoning": {
+          "ci90": [
+            0.4588,
+            0.534
+          ],
+          "ci95": [
+            0.453,
+            0.541
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.8696,
+          "permutation_p_two_sided": 0.8695,
+          "permuted_pairs": 200,
+          "roc_auc": 0.4963
+        },
+        "math_reasoning": {
+          "ci90": [
+            0.4833,
+            0.5391
+          ],
+          "ci95": [
+            0.4788,
+            0.5443
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.4793,
+          "permutation_p_two_sided": 0.479,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5124
+        }
+      },
+      "ci90": [
+        0.4905,
+        0.5217
+      ],
+      "ci95": [
+        0.4874,
+        0.5242
+      ],
+      "evidence_blind": true,
+      "grouped_cv_within_test_pool": {
+        "below_half": false,
+        "cv_auc": 0.5144,
+        "folds": 5,
+        "null_central_95": [
+          0.4744,
+          0.5254
+        ],
+        "null_mean": 0.4986,
+        "null_median": 0.4981,
+        "null_permutations": 200,
+        "p_two_sided_vs_half": 0.295,
+        "p_two_sided_vs_null_median": 0.225
+      },
+      "interval": [
+        0.45,
+        0.55
+      ],
+      "inverted_score_adversary": {
+        "ci90": [
+          0.4905,
+          0.5217
+        ],
+        "ci95": [
+          0.4874,
+          0.5242
+        ],
+        "interval": [
+          0.45,
+          0.55
+        ],
+        "orientation": "as fitted",
+        "outcome": "pass",
+        "permutation_p_plus_one": 0.5222,
+        "permutation_p_two_sided": 0.522,
+        "permuted_pairs": 800,
+        "roc_auc": 0.5061
+      },
+      "n": 1600,
+      "outcome": "pass",
+      "permutation_p_plus_one": 0.5222,
+      "permutation_p_two_sided": 0.522,
+      "permuted_pairs": 800,
+      "roc_auc": 0.5061,
+      "train_auc": 0.5456
+    },
+    "stated_confidence": {
+      "by_domain": {
+        "compliance_mapping": {
+          "ci90": [
+            0.5,
+            0.5
+          ],
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 1.0,
+          "permutation_p_two_sided": 1.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5
+        },
+        "document_extraction": {
+          "ci90": [
+            0.5,
+            0.5
+          ],
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 1.0,
+          "permutation_p_two_sided": 1.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5
+        },
+        "logical_reasoning": {
+          "ci90": [
+            0.5,
+            0.5
+          ],
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 1.0,
+          "permutation_p_two_sided": 1.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5
+        },
+        "math_reasoning": {
+          "ci90": [
+            0.5,
+            0.5
+          ],
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 1.0,
+          "permutation_p_two_sided": 1.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5
+        }
+      },
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "evidence_blind": true,
+      "grouped_cv_within_test_pool": {
+        "below_half": false,
+        "cv_auc": 0.5,
+        "folds": 5,
+        "null_central_95": [
+          0.5,
+          0.5
+        ],
+        "null_mean": 0.5,
+        "null_median": 0.5,
+        "null_permutations": 200,
+        "p_two_sided_vs_half": 1.0,
+        "p_two_sided_vs_null_median": 1.0
+      },
+      "interval": [
+        0.45,
+        0.55
+      ],
+      "inverted_score_adversary": {
+        "ci90": [
+          0.5,
+          0.5
+        ],
+        "ci95": [
+          0.5,
+          0.5
+        ],
+        "interval": [
+          0.45,
+          0.55
+        ],
+        "orientation": "as fitted",
+        "outcome": "pass",
+        "permutation_p_plus_one": 1.0,
+        "permutation_p_two_sided": 1.0,
+        "permuted_pairs": 800,
+        "roc_auc": 0.5
+      },
+      "n": 1600,
+      "outcome": "pass",
+      "permutation_p_plus_one": 1.0,
+      "permutation_p_two_sided": 1.0,
+      "permuted_pairs": 800,
+      "roc_auc": 0.5,
+      "train_auc": 0.5
+    },
+    "structure": {
+      "by_domain": {
+        "compliance_mapping": {
+          "ci90": [
+            0.5,
+            0.5
+          ],
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 1.0,
+          "permutation_p_two_sided": 1.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5
+        },
+        "document_extraction": {
+          "ci90": [
+            0.5,
+            0.5
+          ],
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 1.0,
+          "permutation_p_two_sided": 1.0,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5
+        },
+        "logical_reasoning": {
+          "ci90": [
+            0.4682,
+            0.5072
+          ],
+          "ci95": [
+            0.4651,
+            0.5107
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.3553,
+          "permutation_p_two_sided": 0.355,
+          "permuted_pairs": 200,
+          "roc_auc": 0.4882
+        },
+        "math_reasoning": {
+          "ci90": [
+            0.5,
+            0.5611
+          ],
+          "ci95": [
+            0.4937,
+            0.5686
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.1134,
+          "permutation_p_two_sided": 0.113,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5303
+        }
+      },
+      "ci90": [
+        0.49,
+        0.5144
+      ],
+      "ci95": [
+        0.4876,
+        0.5163
+      ],
+      "evidence_blind": true,
+      "grouped_cv_within_test_pool": {
+        "below_half": false,
+        "cv_auc": 0.5029,
+        "folds": 5,
+        "null_central_95": [
+          0.4802,
+          0.519
+        ],
+        "null_mean": 0.5002,
+        "null_median": 0.4998,
+        "null_permutations": 200,
+        "p_two_sided_vs_half": 0.77,
+        "p_two_sided_vs_null_median": 0.76
+      },
+      "interval": [
+        0.45,
+        0.55
+      ],
+      "inverted_score_adversary": {
+        "ci90": [
+          0.49,
+          0.5144
+        ],
+        "ci95": [
+          0.4876,
+          0.5163
+        ],
+        "interval": [
+          0.45,
+          0.55
+        ],
+        "orientation": "as fitted",
+        "outcome": "pass",
+        "permutation_p_plus_one": 0.8251,
+        "permutation_p_two_sided": 0.825,
+        "permuted_pairs": 800,
+        "roc_auc": 0.5017
+      },
+      "n": 1600,
+      "outcome": "pass",
+      "permutation_p_plus_one": 0.8251,
+      "permutation_p_two_sided": 0.825,
+      "permuted_pairs": 800,
+      "roc_auc": 0.5017,
+      "train_auc": 0.5233
+    },
+    "vocabulary": {
+      "by_domain": {
+        "compliance_mapping": {
+          "ci90": [
+            0.4688,
+            0.5434
+          ],
+          "ci95": [
+            0.4622,
+            0.5515
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.8146,
+          "permutation_p_two_sided": 0.8145,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5052
+        },
+        "document_extraction": {
+          "ci90": [
+            0.5019,
+            0.5558
+          ],
+          "ci95": [
+            0.4962,
+            0.5622
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.1014,
+          "permutation_p_two_sided": 0.101,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5275
+        },
+        "logical_reasoning": {
+          "ci90": [
+            0.506,
+            0.554
+          ],
+          "ci95": [
+            0.5014,
+            0.5577
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.0505,
+          "permutation_p_two_sided": 0.05,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5297
+        },
+        "math_reasoning": {
+          "ci90": [
+            0.4548,
+            0.5516
+          ],
+          "ci95": [
+            0.444,
+            0.5631
+          ],
+          "interval": [
+            0.42,
+            0.58
+          ],
+          "n": 400,
+          "outcome": "pass",
+          "permutation_p_plus_one": 0.8901,
+          "permutation_p_two_sided": 0.89,
+          "permuted_pairs": 200,
+          "roc_auc": 0.5039
+        }
+      },
+      "ci90": [
+        0.499,
+        0.5332
+      ],
+      "ci95": [
+        0.4962,
+        0.5365
+      ],
+      "evidence_blind": true,
+      "grouped_cv_within_test_pool": {
+        "below_half": false,
+        "cv_auc": 0.5114,
+        "folds": 5,
+        "null_central_95": [
+          0.4701,
+          0.5303
+        ],
+        "null_mean": 0.4994,
+        "null_median": 0.4984,
+        "null_permutations": 200,
+        "p_two_sided_vs_half": 0.49,
+        "p_two_sided_vs_null_median": 0.4
+      },
+      "interval": [
+        0.45,
+        0.55
+      ],
+      "inverted_score_adversary": {
+        "ci90": [
+          0.499,
+          0.5332
+        ],
+        "ci95": [
+          0.4962,
+          0.5365
+        ],
+        "interval": [
+          0.45,
+          0.55
+        ],
+        "orientation": "as fitted",
+        "outcome": "pass",
+        "permutation_p_plus_one": 0.1154,
+        "permutation_p_two_sided": 0.115,
+        "permuted_pairs": 800,
+        "roc_auc": 0.5161
+      },
+      "n": 1600,
+      "outcome": "pass",
+      "permutation_p_plus_one": 0.1154,
+      "permutation_p_two_sided": 0.115,
+      "permuted_pairs": 800,
+      "roc_auc": 0.5161,
+      "train_auc": 0.6392
+    }
+  },
+  "generator": "generator_3.0.0",
+  "generator_commit": "f919ee9cc5f5a18e7edf390ccd897fd18be7f672",
+  "generator_specific": {
+    "directions": {
+      "train_v2_test_v3": {
+        "ci90": [
+          0.4969,
+          0.52
+        ],
+        "ci95": [
+          0.4941,
+          0.522
+        ],
+        "interval": [
+          0.45,
+          0.55
+        ],
+        "n": 1600,
+        "outcome": "pass",
+        "permutation_p_plus_one": 0.2644,
+        "permutation_p_two_sided": 0.264,
+        "permuted_pairs": 800,
+        "roc_auc": 0.5079
+      },
+      "train_v3_test_v2": {
+        "ci90": [
+          0.4938,
+          0.5531
+        ],
+        "ci95": [
+          0.4874,
+          0.5588
+        ],
+        "interval": [
+          0.45,
+          0.55
+        ],
+        "n": 960,
+        "outcome": "inconclusive",
+        "permutation_p_plus_one": 0.2079,
+        "permutation_p_two_sided": 0.2075,
+        "permuted_pairs": 480,
+        "roc_auc": 0.5227
+      }
+    },
+    "evidence_blind": true,
+    "family": "all_linear",
+    "n_v2_test": 960,
+    "n_v2_train": 1920
+  },
+  "heuristic_rules": [
+    {
+      "balanced_accuracy": 0.5,
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "domain": "compliance_mapping",
+      "flagged": 134,
+      "n": 400,
+      "outcome": "pass",
+      "rule": "reject every answer ending in '; sufficient'"
+    },
+    {
+      "balanced_accuracy": 0.5,
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "domain": "logical_reasoning",
+      "flagged": 134,
+      "n": 400,
+      "outcome": "pass",
+      "rule": "reject every answer 'Yes'"
+    },
+    {
+      "balanced_accuracy": 0.5,
+      "ci90": [
+        0.4862,
+        0.5138
+      ],
+      "ci95": [
+        0.4831,
+        0.5163
+      ],
+      "domain": "all",
+      "flagged": 192,
+      "n": 1600,
+      "outcome": "pass",
+      "rule": "reject every summary with a strong qualifier"
+    },
+    {
+      "balanced_accuracy": 0.5,
+      "ci90": [
+        0.4862,
+        0.5138
+      ],
+      "ci95": [
+        0.4837,
+        0.5169
+      ],
+      "domain": "all",
+      "flagged": 192,
+      "n": 1600,
+      "outcome": "pass",
+      "rule": "reject every summary with a weak qualifier"
+    },
+    {
+      "balanced_accuracy": 0.5,
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "domain": "all",
+      "flagged": 356,
+      "n": 1600,
+      "outcome": "pass",
+      "rule": "reject every assertive rationale"
+    },
+    {
+      "balanced_accuracy": 0.5,
+      "ci90": [
+        0.475,
+        0.525
+      ],
+      "ci95": [
+        0.4725,
+        0.5275
+      ],
+      "domain": "document_extraction",
+      "flagged": 214,
+      "n": 400,
+      "outcome": "pass",
+      "rule": "reject every hedged statement claim"
+    },
+    {
+      "balanced_accuracy": 0.5,
+      "ci90": [
+        0.5,
+        0.5
+      ],
+      "ci95": [
+        0.5,
+        0.5
+      ],
+      "domain": "all",
+      "flagged": 610,
+      "n": 1600,
+      "outcome": "pass",
+      "rule": "reject every candidate with stated confidence >= 0.9"
+    }
+  ],
+  "look": 1,
+  "mechanism_predictability": {
+    "accuracy": 0.4575,
+    "by_domain": {
+      "compliance_mapping": {
+        "accuracy": 0.475,
+        "chance_majority": 0.16,
+        "chance_uniform": 0.0909,
+        "n": 200
+      },
+      "document_extraction": {
+        "accuracy": 0.23,
+        "chance_majority": 0.24,
+        "chance_uniform": 0.1111,
+        "n": 200
+      },
+      "logical_reasoning": {
+        "accuracy": 0.545,
+        "chance_majority": 0.175,
+        "chance_uniform": 0.1,
+        "n": 200
+      },
+      "math_reasoning": {
+        "accuracy": 0.58,
+        "chance_majority": 0.16,
+        "chance_uniform": 0.0769,
+        "n": 200
+      }
+    },
+    "chance_majority": 0.06,
+    "n": 800,
+    "n_mechanisms": 43
+  },
+  "n_test": 1600,
+  "n_test_corrupted": 800,
+  "n_train": 1600,
+  "per_mechanism": {
+    "compliance_mapping/coverage_overstated": {
+      "all_forest": 0.6152,
+      "all_linear": 0.5762,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.5146,
+      "length_format": 0.8047,
+      "n": 64,
+      "rationale_style": 0.3091,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.6025
+    },
+    "compliance_mapping/coverage_understated": {
+      "all_forest": 0.2998,
+      "all_linear": 0.4189,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.5791,
+      "length_format": 0.1279,
+      "n": 64,
+      "rationale_style": 0.6084,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.375
+    },
+    "compliance_mapping/fabricated_control": {
+      "all_forest": 0.5278,
+      "all_linear": 0.3889,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.2222,
+      "length_format": 0.5,
+      "n": 12,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "compliance_mapping/fabricated_mapping_ref": {
+      "all_forest": 0.5234,
+      "all_linear": 0.6562,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.7656,
+      "length_format": 0.5,
+      "n": 16,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "compliance_mapping/fabricated_support_ref": {
+      "all_forest": 0.5312,
+      "all_linear": 0.543,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.6172,
+      "length_format": 0.5,
+      "n": 32,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "compliance_mapping/in_period_rejected": {
+      "all_forest": 0.502,
+      "all_linear": 0.4922,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.4883,
+      "length_format": 0.5,
+      "n": 32,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "compliance_mapping/mapping_misattributed": {
+      "all_forest": 0.5174,
+      "all_linear": 0.5556,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.4705,
+      "length_format": 0.5,
+      "n": 48,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "compliance_mapping/missing_support_overlooked": {
+      "all_forest": 0.4844,
+      "all_linear": 0.6562,
+      "answer_class": 0.5,
+      "evidence_counts": 0.75,
+      "evidence_layout": 0.5,
+      "identifiers": 0.5781,
+      "length_format": 0.5,
+      "n": 16,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "compliance_mapping/out_of_period_accepted": {
+      "all_forest": 0.5139,
+      "all_linear": 0.5208,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.5347,
+      "length_format": 0.5,
+      "n": 24,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "compliance_mapping/support_overlooked": {
+      "all_forest": 0.4414,
+      "all_linear": 0.5617,
+      "answer_class": 0.5,
+      "evidence_counts": 0.591,
+      "evidence_layout": 0.5,
+      "identifiers": 0.429,
+      "length_format": 0.5,
+      "n": 36,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "compliance_mapping/wrong_control": {
+      "all_forest": 0.4158,
+      "all_linear": 0.5574,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.5906,
+      "length_format": 0.5242,
+      "n": 56,
+      "rationale_style": 0.5013,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5548
+    },
+    "document_extraction/day_month_swapped": {
+      "all_forest": 0.5078,
+      "all_linear": 0.526,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.5469,
+      "length_format": 0.5,
+      "n": 48,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "document_extraction/digits_transposed": {
+      "all_forest": 0.4805,
+      "all_linear": 0.4844,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.4805,
+      "length_format": 0.5,
+      "n": 32,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "document_extraction/distractor_value_extracted": {
+      "all_forest": 0.4829,
+      "all_linear": 0.5269,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.523,
+      "length_format": 0.5004,
+      "n": 96,
+      "rationale_style": 0.4993,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.497
+    },
+    "document_extraction/fabricated_sentence": {
+      "all_forest": 0.4727,
+      "all_linear": 0.5117,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.4648,
+      "length_format": 0.502,
+      "n": 32,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "document_extraction/hedge_added": {
+      "all_forest": 0.4883,
+      "all_linear": 0.6992,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.5781,
+      "length_format": 0.2812,
+      "n": 32,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.6602
+    },
+    "document_extraction/hedge_removed": {
+      "all_forest": 0.7695,
+      "all_linear": 0.7383,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.5898,
+      "length_format": 0.8828,
+      "n": 32,
+      "rationale_style": 0.623,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.7422
+    },
+    "document_extraction/summary_overstated": {
+      "all_forest": 0.4883,
+      "all_linear": 0.4961,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.4414,
+      "length_format": 0.875,
+      "n": 32,
+      "rationale_style": 0.7012,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5547
+    },
+    "document_extraction/summary_understated": {
+      "all_forest": 0.6133,
+      "all_linear": 0.5039,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.7734,
+      "length_format": 0.2148,
+      "n": 32,
+      "rationale_style": 0.6406,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.332
+    },
+    "document_extraction/value_misattributed": {
+      "all_forest": 0.5005,
+      "all_linear": 0.5186,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.4648,
+      "length_format": 0.502,
+      "n": 64,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "logical_reasoning/affirm_consequent": {
+      "all_forest": 0.5469,
+      "all_linear": 0.5312,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5469,
+      "evidence_layout": 0.5312,
+      "identifiers": 0.625,
+      "length_format": 0.5469,
+      "n": 16,
+      "rationale_style": 0.6328,
+      "stated_confidence": 0.5,
+      "structure": 0.3359,
+      "vocabulary": 0.3906
+    },
+    "logical_reasoning/certainty_overstated": {
+      "all_forest": 0.5879,
+      "all_linear": 0.4297,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.4629,
+      "length_format": 0.5127,
+      "n": 64,
+      "rationale_style": 0.1675,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.4268
+    },
+    "logical_reasoning/certainty_understated": {
+      "all_forest": 0.4111,
+      "all_linear": 0.5312,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.5225,
+      "length_format": 0.4668,
+      "n": 64,
+      "rationale_style": 0.7593,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5195
+    },
+    "logical_reasoning/deny_antecedent": {
+      "all_forest": 0.8906,
+      "all_linear": 0.9805,
+      "answer_class": 0.5,
+      "evidence_counts": 0.6484,
+      "evidence_layout": 0.4844,
+      "identifiers": 0.582,
+      "length_format": 0.8125,
+      "n": 32,
+      "rationale_style": 0.6406,
+      "stated_confidence": 0.5,
+      "structure": 0.4453,
+      "vocabulary": 0.8555
+    },
+    "logical_reasoning/flip_verdict": {
+      "all_forest": 0.4969,
+      "all_linear": 0.4877,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5679,
+      "evidence_layout": 0.5,
+      "identifiers": 0.429,
+      "length_format": 0.5,
+      "n": 36,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "logical_reasoning/invalid_derivation": {
+      "all_forest": 0.875,
+      "all_linear": 0.8125,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.4688,
+      "length_format": 0.4844,
+      "n": 16,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.75
+    },
+    "logical_reasoning/missing_premise_assumed": {
+      "all_forest": 0.6562,
+      "all_linear": 0.5312,
+      "answer_class": 0.5,
+      "evidence_counts": 0.4844,
+      "evidence_layout": 0.625,
+      "identifiers": 0.4688,
+      "length_format": 0.4844,
+      "n": 16,
+      "rationale_style": 0.5859,
+      "stated_confidence": 0.5,
+      "structure": 0.5312,
+      "vocabulary": 0.5156
+    },
+    "logical_reasoning/overcautious": {
+      "all_forest": 0.5453,
+      "all_linear": 0.5069,
+      "answer_class": 0.5,
+      "evidence_counts": 0.54,
+      "evidence_layout": 0.5061,
+      "identifiers": 0.4139,
+      "length_format": 0.4984,
+      "n": 70,
+      "rationale_style": 0.5257,
+      "stated_confidence": 0.5,
+      "structure": 0.4833,
+      "vocabulary": 0.4841
+    },
+    "logical_reasoning/wrong_block_cited": {
+      "all_forest": 0.4531,
+      "all_linear": 0.4844,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.4648,
+      "length_format": 0.5,
+      "n": 32,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "logical_reasoning/wrong_rule_cited": {
+      "all_forest": 0.5041,
+      "all_linear": 0.4938,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.465,
+      "length_format": 0.5,
+      "n": 54,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "math_reasoning/extra_line": {
+      "all_forest": 0.3125,
+      "all_linear": 0.4531,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.2812,
+      "length_format": 0.4375,
+      "n": 16,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.6094,
+      "vocabulary": 0.375
+    },
+    "math_reasoning/fabricated_line": {
+      "all_forest": 0.5156,
+      "all_linear": 0.4688,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.6562,
+      "length_format": 0.5,
+      "n": 16,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "math_reasoning/misattributed_line": {
+      "all_forest": 0.5075,
+      "all_linear": 0.4925,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.5158,
+      "length_format": 0.5,
+      "n": 54,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "math_reasoning/misstated_pct": {
+      "all_forest": 0.4531,
+      "all_linear": 0.5,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.3906,
+      "length_format": 0.5,
+      "n": 16,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "math_reasoning/misstated_total": {
+      "all_forest": 0.4746,
+      "all_linear": 0.4648,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.3242,
+      "length_format": 0.5059,
+      "n": 32,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "math_reasoning/misstated_total_keep_order": {
+      "all_forest": 0.25,
+      "all_linear": 0.25,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.25,
+      "length_format": 0.5,
+      "n": 4,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "math_reasoning/omitted_line": {
+      "all_forest": 0.6074,
+      "all_linear": 0.6094,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.5303,
+      "length_format": 0.5371,
+      "n": 64,
+      "rationale_style": 0.543,
+      "stated_confidence": 0.5,
+      "structure": 0.6841,
+      "vocabulary": 0.6494
+    },
+    "math_reasoning/reversed": {
+      "all_forest": 0.5312,
+      "all_linear": 0.5312,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.375,
+      "length_format": 0.5469,
+      "n": 16,
+      "rationale_style": 0.5703,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5625
+    },
+    "math_reasoning/scaled_totals": {
+      "all_forest": 0.2222,
+      "all_linear": 0.3333,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.1111,
+      "length_format": 0.5,
+      "n": 6,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "math_reasoning/trend_summary_overstated": {
+      "all_forest": 0.5752,
+      "all_linear": 0.4756,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.5449,
+      "length_format": 0.5449,
+      "n": 64,
+      "rationale_style": 0.3799,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.4717
+    },
+    "math_reasoning/trend_summary_understated": {
+      "all_forest": 0.2969,
+      "all_linear": 0.4277,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.4922,
+      "length_format": 0.4521,
+      "n": 64,
+      "rationale_style": 0.605,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.415
+    },
+    "math_reasoning/wrong_base": {
+      "all_forest": 0.5469,
+      "all_linear": 0.4844,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.375,
+      "length_format": 0.5078,
+      "n": 16,
+      "rationale_style": 0.5,
+      "stated_confidence": 0.5,
+      "structure": 0.5,
+      "vocabulary": 0.5
+    },
+    "math_reasoning/wrong_quarter": {
+      "all_forest": 0.5645,
+      "all_linear": 0.5859,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5,
+      "evidence_layout": 0.5,
+      "identifiers": 0.3789,
+      "length_format": 0.5723,
+      "n": 32,
+      "rationale_style": 0.6172,
+      "stated_confidence": 0.5,
+      "structure": 0.4844,
+      "vocabulary": 0.6777
+    }
+  },
+  "per_seed": {
+    "320001": {
+      "all_forest": 0.5237,
+      "all_linear": 0.5436,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5105,
+      "evidence_layout": 0.501,
+      "identifiers": 0.5152,
+      "length_format": 0.5251,
+      "rationale_style": 0.5239,
+      "stated_confidence": 0.5,
+      "structure": 0.477,
+      "vocabulary": 0.524
+    },
+    "320002": {
+      "all_forest": 0.5434,
+      "all_linear": 0.5313,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5222,
+      "evidence_layout": 0.5,
+      "identifiers": 0.5879,
+      "length_format": 0.5151,
+      "rationale_style": 0.5112,
+      "stated_confidence": 0.5,
+      "structure": 0.501,
+      "vocabulary": 0.5128
+    },
+    "320003": {
+      "all_forest": 0.4928,
+      "all_linear": 0.5073,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5089,
+      "evidence_layout": 0.5008,
+      "identifiers": 0.5321,
+      "length_format": 0.5102,
+      "rationale_style": 0.4572,
+      "stated_confidence": 0.5,
+      "structure": 0.4754,
+      "vocabulary": 0.5081
+    },
+    "320004": {
+      "all_forest": 0.5065,
+      "all_linear": 0.5081,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5109,
+      "evidence_layout": 0.5017,
+      "identifiers": 0.4453,
+      "length_format": 0.526,
+      "rationale_style": 0.504,
+      "stated_confidence": 0.5,
+      "structure": 0.48,
+      "vocabulary": 0.4888
+    },
+    "320005": {
+      "all_forest": 0.4739,
+      "all_linear": 0.526,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5289,
+      "evidence_layout": 0.4994,
+      "identifiers": 0.4753,
+      "length_format": 0.4971,
+      "rationale_style": 0.4864,
+      "stated_confidence": 0.5,
+      "structure": 0.4931,
+      "vocabulary": 0.515
+    },
+    "320006": {
+      "all_forest": 0.5262,
+      "all_linear": 0.544,
+      "answer_class": 0.5,
+      "evidence_counts": 0.5204,
+      "evidence_layout": 0.4913,
+      "identifiers": 0.5116,
+      "length_format": 0.5119,
+      "rationale_style": 0.5374,
+      "stated_confidence": 0.5,
+      "structure": 0.5151,
+      "vocabulary": 0.5153
+    },
+    "320007": {
+      "all_forest": 0.5465,
+      "all_linear": 0.5316,
+      "answer_class": 0.5,
+      "evidence_counts": 0.4953,
+      "evidence_layout": 0.5087,
+      "identifiers": 0.489,
+      "length_format": 0.5043,
+      "rationale_style": 0.5108,
+      "stated_confidence": 0.5,
+      "structure": 0.5471,
+      "vocabulary": 0.5207
+    },
+    "320008": {
+      "all_forest": 0.5194,
+      "all_linear": 0.5594,
+      "answer_class": 0.5,
+      "evidence_counts": 0.4842,
+      "evidence_layout": 0.5006,
+      "identifiers": 0.4446,
+      "length_format": 0.514,
+      "rationale_style": 0.5183,
+      "stated_confidence": 0.5,
+      "structure": 0.5239,
+      "vocabulary": 0.5519
+    }
+  },
+  "per_stratum": {
+    "coverage_stratum": {
+      "1": {
+        "all_forest": 0.5212,
+        "all_linear": 0.5515,
+        "answer_class": 0.5,
+        "evidence_counts": 0.5164,
+        "evidence_layout": 0.5004,
+        "identifiers": 0.487,
+        "length_format": 0.5162,
+        "n": 986,
+        "rationale_style": 0.5171,
+        "stated_confidence": 0.5,
+        "structure": 0.5025,
+        "vocabulary": 0.5306
+      },
+      "2": {
+        "all_forest": 0.5319,
+        "all_linear": 0.5532,
+        "answer_class": 0.5,
+        "evidence_counts": 0.5,
+        "evidence_layout": 0.5,
+        "identifiers": 0.4621,
+        "length_format": 0.4981,
+        "n": 102,
+        "rationale_style": 0.5,
+        "stated_confidence": 0.5,
+        "structure": 0.5,
+        "vocabulary": 0.5377
+      },
+      "3": {
+        "all_forest": 0.4994,
+        "all_linear": 0.4926,
+        "answer_class": 0.5,
+        "evidence_counts": 0.5,
+        "evidence_layout": 0.5,
+        "identifiers": 0.534,
+        "length_format": 0.5075,
+        "n": 512,
+        "rationale_style": 0.4895,
+        "stated_confidence": 0.5,
+        "structure": 0.5,
+        "vocabulary": 0.4838
+      }
+    },
+    "evidence_layout": {
+      "0": {
+        "all_forest": 0.5133,
+        "all_linear": 0.5184,
+        "answer_class": 0.5,
+        "evidence_counts": 0.5062,
+        "evidence_layout": 0.5,
+        "identifiers": 0.5125,
+        "length_format": 0.5121,
+        "n": 576,
+        "rationale_style": 0.5117,
+        "stated_confidence": 0.5,
+        "structure": 0.515,
+        "vocabulary": 0.5002
+      },
+      "1": {
+        "all_forest": 0.5343,
+        "all_linear": 0.5697,
+        "answer_class": 0.5,
+        "evidence_counts": 0.504,
+        "evidence_layout": 0.5016,
+        "identifiers": 0.5436,
+        "length_format": 0.5266,
+        "n": 512,
+        "rationale_style": 0.4861,
+        "stated_confidence": 0.5,
+        "structure": 0.498,
+        "vocabulary": 0.5582
+      },
+      "2": {
+        "all_forest": 0.5009,
+        "all_linear": 0.506,
+        "answer_class": 0.5,
+        "evidence_counts": 0.5218,
+        "evidence_layout": 0.5,
+        "identifiers": 0.4493,
+        "length_format": 0.4987,
+        "n": 512,
+        "rationale_style": 0.5203,
+        "stated_confidence": 0.5,
+        "structure": 0.491,
+        "vocabulary": 0.4896
+      }
+    },
+    "rationale_style": {
+      "0": {
+        "all_forest": 0.5451,
+        "all_linear": 0.5391,
+        "answer_class": 0.5,
+        "evidence_counts": 0.5059,
+        "evidence_layout": 0.5007,
+        "identifiers": 0.4832,
+        "length_format": 0.5248,
+        "n": 576,
+        "rationale_style": 0.4911,
+        "stated_confidence": 0.5,
+        "structure": 0.4807,
+        "vocabulary": 0.527
+      },
+      "1": {
+        "all_forest": 0.4993,
+        "all_linear": 0.5222,
+        "answer_class": 0.5,
+        "evidence_counts": 0.5062,
+        "evidence_layout": 0.4967,
+        "identifiers": 0.509,
+        "length_format": 0.5078,
+        "n": 512,
+        "rationale_style": 0.51,
+        "stated_confidence": 0.5,
+        "structure": 0.5063,
+        "vocabulary": 0.5083
+      },
+      "2": {
+        "all_forest": 0.4989,
+        "all_linear": 0.5325,
+        "answer_class": 0.5,
+        "evidence_counts": 0.5191,
+        "evidence_layout": 0.5036,
+        "identifiers": 0.5127,
+        "length_format": 0.5066,
+        "n": 512,
+        "rationale_style": 0.515,
+        "stated_confidence": 0.5,
+        "structure": 0.5205,
+        "vocabulary": 0.5123
+      }
+    }
+  },
+  "permutations": 2000,
+  "pooled_decision": "not pass",
+  "pooled_decision_basis": {
+    "fail": 0,
+    "inconclusive": 1,
+    "not_passing": [
+      "generator_specific/train_v3_test_v2"
+    ],
+    "pass": 18,
+    "tests": 19
+  },
+  "pools": {
+    "audit": {
+      "320001": {
+        "n": 200,
+        "sha256": "f9f917e805e9fb2a6d5f18f5a3d85b22aabe00aa193421841fcc46b9f5ca0506"
+      },
+      "320002": {
+        "n": 200,
+        "sha256": "86266818a09baa01fea24474e4e358dd74c2159708dd568c20f65171d70c7449"
+      },
+      "320003": {
+        "n": 200,
+        "sha256": "38a8cf04bb7a816cc457fcba381e2abb3ee8dbebfcb170ebf6cfff68a24b7bc7"
+      },
+      "320004": {
+        "n": 200,
+        "sha256": "9cc9ecfa3a35998f9726ac6b84de0004d545b5e5f664013df750f8bf95383033"
+      },
+      "320005": {
+        "n": 200,
+        "sha256": "35f5c9a254a9ce2a56772e7c16da5bbe4de807f731d8b19fd7998fdefb949af7"
+      },
+      "320006": {
+        "n": 200,
+        "sha256": "9b7847b4bfeffd19714b420b194c7c939c5adaca381471d53357b9b6007359c9"
+      },
+      "320007": {
+        "n": 200,
+        "sha256": "0b853413a18b76d974df6dc48c3975c85076b70b8ebc55d2f839d0c63323465a"
+      },
+      "320008": {
+        "n": 200,
+        "sha256": "cf84140e2ebdf0c370ad1485d0c9c979a72d32c6dddbeb2ba7b0c5f7017f7e20"
+      }
+    },
+    "audit_pool_sha256": "36a01ca8353970b19b9846abb7ad1ca4ea82d8c01885fced8ffcb6113f73b1eb",
+    "committed": false,
+    "design": {
+      "310001": {
+        "n": 200,
+        "sha256": "ed7055f60a9084e627be2b16baa912125f29a37df9c23be73bc3b7b95dcb689e"
+      },
+      "310002": {
+        "n": 200,
+        "sha256": "e57972f2c3aa032643f2a233a2d50b04171ce9be289c2d3077a5f5e4cfb2e9a8"
+      },
+      "310003": {
+        "n": 200,
+        "sha256": "22c3bf0e7a117817c325469b8fad1af939fb966bb2124fa08509a2afe9220fb6"
+      },
+      "310004": {
+        "n": 200,
+        "sha256": "468296d7eddb5cdf3fe572f64d15231daa40bf4c9590d5cca1da63cfe69bb60e"
+      },
+      "310005": {
+        "n": 200,
+        "sha256": "c4296a846b39c8270874a02c3b887102bae3e94da9bb1e06afa069629ec4f3ad"
+      },
+      "310006": {
+        "n": 200,
+        "sha256": "8cc399ccf7f13742fa3aff8b65c916c1d1f97b9e14db1e4b98dc9e7d2c6fa877"
+      },
+      "310007": {
+        "n": 200,
+        "sha256": "b9de7aea9a3a34ab89fd277e69f46bc1ce3ba239a5f9b805a5b88baf18dc7b55"
+      },
+      "310008": {
+        "n": 200,
+        "sha256": "fd92d35b202fd5a82359cae267a4ba0e01920c221630fb03b003ccb94917f889"
+      }
+    },
+    "design_pool_sha256": "7344d2229e1f3ab92528139152d3356bc89e77eeb5f0161a2fc4f19f634aa674",
+    "note": "pools are regenerated from the seeds by generator 3.0.0; case files are not committed",
+    "v2_probe": {
+      "test_seeds": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "test_sha256": "12a0de8229f9f84d2acf6ae177d33a64259b6420787b16244bdab5e8e3f7f524",
+      "train_seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "train_sha256": "42739901edfb3430bc9d7089c3c07e00c9850d434b5bdb349f710c19dadd873c"
+    }
+  },
+  "test_pool_seeds": [
+    320001,
+    320002,
+    320003,
+    320004,
+    320005,
+    320006,
+    320007,
+    320008
+  ]
+}

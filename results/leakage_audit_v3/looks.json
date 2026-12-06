@@ -1,0 +1,42 @@
+{
+  "generator_3.0.0": [
+    {
+      "audit_seeds": [
+        320001,
+        320002,
+        320003,
+        320004,
+        320005,
+        320006,
+        320007,
+        320008
+      ],
+      "code_sha256": {
+        "dataset_v2.py": "a19e4d301bec957a753903c534cd454aad0387772543b392b95162690c78fc87",
+        "dataset_v3.py": "fe992813c648d2517da7173e6a7c28a9bbbe5f6725189b9f271efcc3f90f99ae",
+        "label_audit.py": "fd0f6e9455d2cdb5b3f93d65c4e965b3909ddb38380fc3ab8fb738b9e6a710e1",
+        "leakage_audit_v3.py": "990edd6e2b7904eda04f457bf1140e398743fdba14fd7d34fc30be8fab6a49f0",
+        "schemas.py": "24b5d21aef99889ad97e847285d7b354c5b318628cbf86372d3ae6bceef0cf72",
+        "spec_p13.py": "aad9a399960d34ebe5bdbcbc0b4f8a5d30e3ee82ed46b19a5c60e7f81825a91e"
+      },
+      "completed_at": "2026-12-02T01:23:56+00:00",
+      "confirmation": "I confirm audit look 1 of generator 3.0.0 on seeds 320001-320008",
+      "design_seeds": [
+        310001,
+        310002,
+        310003,
+        310004,
+        310005,
+        310006,
+        310007,
+        310008
+      ],
+      "generator_commit": "f919ee9cc5f5a18e7edf390ccd897fd18be7f672",
+      "look": 1,
+      "pooled_decision": "not pass",
+      "result_sha256": "6ab8709904b2fcfa1892d01ccaa1812ea8922b61f783d925fc88425ec250de26",
+      "started_at": "2026-12-02T01:02:38+00:00",
+      "status": "completed"
+    }
+  ]
+}

@@ -26,12 +26,13 @@ import json
 import os
 import socket
 from collections.abc import Mapping
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from types import TracebackType
 from typing import Any
 
 from .experiment import load_config, load_split, run_experiment
+from .pilot import PilotConfig, PilotLiveProvider, StalePrices, check_price_freshness, parse_pilot, pilot_estimate
 from .providers.base import Provider, ProviderError, ProviderReply, ProviderRequest
 from .providers.live import (
     BudgetExceeded,
@@ -122,6 +123,13 @@ def estimate(a: argparse.Namespace) -> int:
     if est["unpriced_models"]:
         print(f"PRICES MISSING for {est['unpriced_models']}: a live run would be refused")
         return 2
+    pilot = parse_pilot(cfg)
+    if pilot is not None:
+        plan = pilot_estimate(pilot, cfg, base, models, rmap, limits.max_cost_usd, limits.max_requests)
+        print("pilot plan (NOT AUTHORIZED - planning only): " + json.dumps(plan, indent=2))
+        if not plan["within_ceiling"]:
+            print("PILOT PLAN EXCEEDS ITS CEILING: a live run would be refused")
+            return 2
     if est["usd_upper_bound"] > limits.max_cost_usd or est["calls"] > limits.max_requests:
         print("ESTIMATE EXCEEDS LIMITS: a live run would be refused")
         return 2
@@ -280,6 +288,30 @@ class CheckpointingProvider:
         return reply
 
 
+def _pilot_preflight(pilot: PilotConfig, cfg: dict[str, Any], today: date) -> dict[str, Any] | str:
+    """Freshness of prices and sampling coverage for a pilot config: the freshness record, or a refusal."""
+    missing = sorted(k for k in cfg["reviewers"] if k not in pilot.models)
+    if missing:
+        return f"reviewers without pilot sampling settings: {missing}"
+    try:
+        return check_price_freshness(pilot, today)
+    except StalePrices as exc:
+        return str(exc)
+
+
+def _make_provider(
+    key: str,
+    m: LiveModelConfig,
+    guard: LiveGuard,
+    transport: Transport,
+    env: Mapping[str, str],
+    pilot: PilotConfig | None,
+) -> LiveProvider:
+    if pilot is not None:
+        return PilotLiveProvider(m, guard, transport, env, sampling=pilot.models[key].sampling)
+    return LiveProvider(m, guard, transport, env)
+
+
 def _write_identity(run_dir: Path, identity: dict[str, Any]) -> None:
     tmp = run_dir / (IDENTITY_NAME + ".tmp")
     tmp.write_text(json.dumps(identity, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -292,6 +324,7 @@ def run_live(
     transport: Transport = urllib_transport,
     env: Mapping[str, str] | None = None,
     guard_factory: Any = None,
+    today: date | None = None,
 ) -> int:
     """Start or resume a live run. ``transport``/``env``/``guard_factory`` exist for tests only.
 
@@ -309,6 +342,20 @@ def run_live(
     if missing:
         print(f"refusing to start: reviewers without a model in the providers file: {missing}")
         return 2
+    pilot = parse_pilot(cfg)
+    freshness: dict[str, Any] | None = None
+    if pilot is not None:
+        pre = _pilot_preflight(pilot, cfg, today or datetime.now(UTC).date())
+        if isinstance(pre, str):
+            print(f"refusing to start: {pre}")
+            return 2
+        freshness = pre
+        plan = pilot_estimate(pilot, cfg, base, models, rmap, limits.max_cost_usd)
+        planned, ceiling = plan["planned_usd_upper_bound"], plan["ceiling_usd"]
+        print(f"pilot plan: {plan['planned_calls']} calls, ${planned:.2f} of ${ceiling:.2f}")
+        if not plan["within_ceiling"]:
+            print("refusing to start: pilot plan exceeds its ceiling")
+            return 2
     est = cost_estimate(cfg, base, models, rmap)
     print(f"LIVE MODE. Estimated upper bound: {est['calls']} calls, ${est['usd_upper_bound']:.2f}")
     if est["unpriced_models"]:
@@ -348,9 +395,9 @@ def run_live(
         guard = (guard_factory or LiveGuard)(limits=limits, stop_file=run_dir / "STOP", env=env)
         guard.resume_from(*checkpoint.totals)
         restore = guard.install_signal_handler()
+        inner = {key: _make_provider(key, models[rmap[key]], guard, transport, env, pilot) for key in cfg["reviewers"]}
         providers: dict[str, Provider] = {
-            key: CheckpointingProvider(LiveProvider(models[rmap[key]], guard, transport, env), checkpoint, guard)
-            for key in cfg["reviewers"]
+            key: CheckpointingProvider(inner[key], checkpoint, guard) for key in cfg["reviewers"]
         }
         _write_identity(run_dir, {**identity, "status": "running"})
         try:
@@ -365,6 +412,17 @@ def run_live(
                     "live_spent_usd_charged": round(guard.spent_usd, 6),
                     "live_requests_sent": guard.requests,
                     "test_transport": identity["test_transport"],
+                    **(
+                        {
+                            "pilot_live": {
+                                "price_freshness": freshness,
+                                "request_log": {k: getattr(v, "request_log", []) for k, v in sorted(inner.items())},
+                                "note": "requests replayed from a checkpoint on resume are not re-logged",
+                            }
+                        }
+                        if pilot is not None
+                        else {}
+                    ),
                 },
             )
         except (EmergencyStop, BudgetExceeded) as exc:

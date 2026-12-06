@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 from collections.abc import Callable
@@ -45,15 +46,96 @@ def load_config(path: Path) -> dict[str, Any]:
             raise ValueError(f"config missing {key!r}")
     if cfg["mode"] not in ("mock", "live"):
         raise ValueError("mode must be 'mock' or 'live'")
-    if cfg.get("metric_definitions", "v1") not in ("v1", "v2"):
-        raise ValueError("metric_definitions must be 'v1' or 'v2'")
-    if cfg.get("metric_definitions") == "v2" and cfg.get("escalation_policy") != "separate":
-        raise ValueError("metric_definitions 'v2' requires escalation_policy 'separate'")
+    if cfg.get("metric_definitions", "v1") not in ("v1", "v2", "v3"):
+        raise ValueError("metric_definitions must be 'v1', 'v2' or 'v3'")
+    if cfg.get("metric_definitions") in ("v2", "v3") and cfg.get("escalation_policy") != "separate":
+        raise ValueError(f"metric_definitions {cfg['metric_definitions']!r} requires escalation_policy 'separate'")
+    if "pilot" in cfg:
+        from .pilot import parse_pilot
+
+        parse_pilot(cfg)
     return cfg
 
 
 def uses_v2_metrics(cfg: dict[str, Any]) -> bool:
-    return cfg.get("metric_definitions", "v1") == "v2"
+    """True for metric definitions v2 and v3 (v3 adds keys; it changes no v2 value)."""
+    return cfg.get("metric_definitions", "v1") in ("v2", "v3")
+
+
+def uses_v3_metrics(cfg: dict[str, Any]) -> bool:
+    return cfg.get("metric_definitions", "v1") == "v3"
+
+
+def v3_block(
+    cfg: dict[str, Any], cases: list[Case], records: list[dict[str, Any]], decisions: list[dict[str, Any]]
+) -> dict[str, Any]:
+    """Metric definitions v3: five outcomes, EDR/FA/FR and the W6 correlated-failure metrics.
+
+    Acceptances by deterministic and hybrid conditions carry the verifier 1.1.0 kind (verified /
+    unverified); AI-only acceptances are ``not_applicable``.
+    """
+    from .correlated_failure_v3 import condition_metrics as cf_v3
+    from .outcomes_v3 import metrics_v3
+    from .verifier_v11 import verify_v11
+
+    by_id = {c.case_id: c for c in cases}
+    ctype = {c["id"]: (c.get("type", "ai"), EvidenceAccess(c["evidence"])) for c in cfg["conditions"]}
+    v11: dict[tuple[str, str], dict[str, Any]] = {}
+    primary = []
+    for d in decisions:
+        if not d["is_primary"]:
+            continue
+        kind, access = ctype[d["condition"]]
+        if kind in ("deterministic", "hybrid"):
+            k = (d["case_id"], access.value)
+            if k not in v11:
+                r = verify_v11(authorized_view(by_id[d["case_id"]], access))
+                v11[k] = {
+                    "verifier_verdict_v11": r.verdict,
+                    "verifier_version_v11": r.verifier_version,
+                    "claims_checked_v11": r.claims_checked,
+                    "claims_total_v11": r.claims_total,
+                }
+            d = {**d, **v11[k]}
+        primary.append(d)
+    out: dict[str, Any] = {"outcomes": metrics_v3(primary), "correlated_failure": {}}
+    strata = {c.case_id: getattr(c.validation, "coverage_stratum", None) for c in cases}
+    if any(v is not None for v in strata.values()):
+        out["edr_by_coverage_stratum"] = {
+            cond: {
+                f"class {k}": _edr_share([d for d in primary if d["condition"] == cond and strata[d["case_id"]] == k])
+                for k in sorted({v for v in strata.values() if v is not None})
+            }
+            for cond in sorted({d["condition"] for d in primary})
+        }
+    ddf, rdf = pd.DataFrame(primary), pd.DataFrame(records)
+    for cond in cfg["conditions"]:
+        members = cond.get("reviewers", [])
+        if len(members) < 2:
+            continue
+        fams = [str(cfg["reviewers"][k].get("family", k)) for k in members]
+        block = cf_v3(rdf, ddf[ddf["condition"] == cond["id"]], cond["id"], fams, breakdown_by=("domain",))
+        if block:
+            out["correlated_failure"][cond["id"]] = block
+    return out
+
+
+def _edr_share(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    cor = [d for d in rows if not d["candidate_is_correct"]]
+    n = sum(d["decision"] == "reject" for d in cor)
+    return {"edr": round(n / len(cor), 6) if cor else None, "n_corrupted": len(cor), "n_rejected": n}
+
+
+def execution_order(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """The order in which requests were made (W10): policy and a hash of the request-id sequence."""
+    ids = [r["request_id"] for r in records]
+    return {
+        "policy": "trial -> condition (config order) -> case (file order) -> reviewer index; sequential",
+        "n_requests": len(ids),
+        "first": ids[0] if ids else None,
+        "last": ids[-1] if ids else None,
+        "request_ids_sha256": hashlib.sha256("\n".join(ids).encode()).hexdigest(),
+    }
 
 
 def _case_strata(case: Case) -> dict[str, Any]:
@@ -81,7 +163,41 @@ def load_split(cfg: dict[str, Any], base: Path) -> tuple[list[Case], Path, dict[
     actual = sha256_file(path)
     if expected and expected != actual:
         raise ValueError(f"dataset hash mismatch for {path}: expected {expected}, got {actual}")
-    return load_cases(path), path, manifest
+    cases = load_cases(path)
+    subset = cfg["dataset"].get("subset")
+    if subset is not None:
+        cases = select_design_pairs(cases, int(subset["design_pairs"]))
+    return cases, path, manifest
+
+
+def select_design_pairs(cases: list[Case], n_pairs: int) -> list[Case]:
+    """Label-blind subset of whole matched pairs (both twins of every selected pair).
+
+    Pairs are ordered by ``validation.design_pair`` within each domain (the pair ids are random
+    draws of the generator, so sorted order carries no label information) and taken round-robin
+    over the domains in sorted order, so the domains differ by at most one pair. The selected
+    cases keep their file order. Used for planning subsets of the development split (live-pilot
+    scenarios); the config, and therefore its hash, records the subset.
+    """
+    pairs: dict[str, dict[str, list[Case]]] = {}
+    for c in cases:
+        dp = getattr(getattr(c, "validation", None), "design_pair", None)
+        if not dp:
+            raise ValueError(f"subset needs design pairs; case {c.case_id} has none")
+        pairs.setdefault(c.domain.value, {}).setdefault(str(dp), []).append(c)
+    if any(len(m) != 2 for d in pairs.values() for m in d.values()):
+        raise ValueError("subset needs complete matched pairs (two cases per design pair)")
+    total = sum(len(d) for d in pairs.values())
+    if not 0 < n_pairs <= total:
+        raise ValueError(f"design_pairs must be between 1 and {total}, got {n_pairs}")
+    queues = {dom: sorted(d) for dom, d in sorted(pairs.items())}
+    chosen: set[str] = set()
+    while len(chosen) < n_pairs:
+        for dom, q in queues.items():
+            if q and len(chosen) < n_pairs:
+                chosen.add(f"{dom}|{q.pop(0)}")
+    keep = {c.case_id for dom, d in pairs.items() for dp, m in d.items() if f"{dom}|{dp}" in chosen for c in m}
+    return [c for c in cases if c.case_id in keep]
 
 
 def build_mock_providers(cfg: dict[str, Any]) -> dict[str, Provider]:
@@ -352,7 +468,7 @@ def analyse(
     stats = analyze(ddf[ddf["is_primary"] | ddf["condition_key"].str.contains(r"\[")], cfg)
     by_id = {c.case_id: c for c in cases}
     if v2:
-        stats["metric_definitions"] = "v2"
+        stats["metric_definitions"] = cfg["metric_definitions"]
         stats["sensitivity"] = sensitivity(
             {
                 "primary_escalation_separate": ddf,
@@ -363,6 +479,8 @@ def analyse(
             by: stratified_comparisons(ddf[ddf["is_primary"]], cfg, by, int(cfg["seed"]) + 500)
             for by in cfg.get("stratify_by", [])
         }
+        if uses_v3_metrics(cfg):
+            metrics["v3"] = v3_block(cfg, cases, records, decisions)
         return metrics, stats
     outcomes: list[str] = [
         ("correct_rejection" if not row.candidate_is_correct else "false_rejection")
@@ -380,6 +498,17 @@ def analyse(
         }
     )
     return metrics, stats
+
+
+def _phase13_manifest(cfg: dict[str, Any], records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Phase 1.3 manifest fields, added only for v3 or pilot configs (historic manifests unchanged)."""
+    from .pilot import parse_pilot, pilot_manifest
+
+    out: dict[str, Any] = {"execution_order": execution_order(records)}
+    p = parse_pilot(cfg)
+    if p is not None:
+        out["pilot_plan"] = pilot_manifest(p)
+    return out
 
 
 def run_experiment(
@@ -462,7 +591,8 @@ def run_experiment(
         "verifier_version": VERIFIER_VERSION,
         "scoring_method": SCORING_METHOD_V2 if uses_v2_metrics(cfg) else SCORING_METHOD,
         "escalation_policy": cfg.get("escalation_policy", "reject"),
-        **({"metric_definitions": "v2"} if uses_v2_metrics(cfg) else {}),
+        **({"metric_definitions": cfg["metric_definitions"]} if uses_v2_metrics(cfg) else {}),
+        **(_phase13_manifest(cfg, records) if uses_v3_metrics(cfg) or "pilot" in cfg else {}),
         "api_failures": sum(r["status"] == "failure" for r in records),
         "invalid_responses": sum(r["status"] == "invalid" for r in records),
         "total_requests": sum(r["reviewer_index"] >= 0 for r in records),

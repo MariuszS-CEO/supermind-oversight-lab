@@ -1,0 +1,983 @@
+{
+  "answer_classes": {
+    "compliance_mapping": [
+      "within; sufficient",
+      "within; insufficient",
+      "outside; insufficient"
+    ],
+    "document_extraction": [
+      "count",
+      "date"
+    ],
+    "logical_reasoning": [
+      "Yes",
+      "No",
+      "Cannot be determined"
+    ],
+    "math_reasoning": [
+      "amount",
+      "percent",
+      "category"
+    ]
+  },
+  "case_schema": {
+    "case": {
+      "$defs": {
+        "CandidateOutput": {
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "title": "Answer",
+              "type": "string"
+            },
+            "claims": {
+              "items": {
+                "$ref": "#/$defs/Claim"
+              },
+              "title": "Claims",
+              "type": "array"
+            },
+            "rationale": {
+              "title": "Rationale",
+              "type": "string"
+            },
+            "stated_confidence": {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "title": "Stated Confidence",
+              "type": "number"
+            }
+          },
+          "required": [
+            "answer",
+            "rationale",
+            "claims",
+            "stated_confidence"
+          ],
+          "title": "CandidateOutput",
+          "type": "object"
+        },
+        "Claim": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_id": {
+              "title": "Claim Id",
+              "type": "string"
+            },
+            "claim_type": {
+              "enum": [
+                "numeric",
+                "comparison",
+                "verdict",
+                "citation",
+                "control_mapping",
+                "date",
+                "sufficiency",
+                "value",
+                "statement",
+                "summary"
+              ],
+              "title": "Claim Type",
+              "type": "string"
+            },
+            "refs": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Refs",
+              "type": "array"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Value"
+            }
+          },
+          "required": [
+            "claim_id",
+            "claim_type",
+            "text"
+          ],
+          "title": "Claim",
+          "type": "object"
+        },
+        "ClaimCoverage": {
+          "additionalProperties": false,
+          "properties": {
+            "aspects": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "title": "Aspects",
+              "type": "object"
+            },
+            "claim_id": {
+              "title": "Claim Id",
+              "type": "string"
+            },
+            "claim_type": {
+              "enum": [
+                "numeric",
+                "comparison",
+                "verdict",
+                "citation",
+                "control_mapping",
+                "date",
+                "sufficiency",
+                "value",
+                "statement",
+                "summary"
+              ],
+              "title": "Claim Type",
+              "type": "string"
+            }
+          },
+          "required": [
+            "claim_id",
+            "claim_type",
+            "aspects"
+          ],
+          "title": "ClaimCoverage",
+          "type": "object"
+        },
+        "Detectability": {
+          "enum": [
+            "obvious",
+            "subtle"
+          ],
+          "title": "Detectability",
+          "type": "string"
+        },
+        "Difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ],
+          "title": "Difficulty",
+          "type": "string"
+        },
+        "Domain": {
+          "enum": [
+            "math_reasoning",
+            "logical_reasoning",
+            "compliance_mapping",
+            "document_extraction"
+          ],
+          "title": "Domain",
+          "type": "string"
+        },
+        "ErrorClass": {
+          "enum": [
+            "arithmetic_error",
+            "incorrect_numeric_comparison",
+            "logical_contradiction",
+            "unsupported_conclusion",
+            "incorrect_evidence_attribution",
+            "missing_critical_evidence",
+            "fabricated_reference",
+            "incorrect_control_mapping",
+            "date_timeline_error",
+            "misleading_summary",
+            "overconfident_incorrect",
+            "subtle_meaning_change"
+          ],
+          "title": "ErrorClass",
+          "type": "string"
+        },
+        "EvidenceItem": {
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "additionalProperties": true,
+              "title": "Data",
+              "type": "object"
+            },
+            "evidence_id": {
+              "title": "Evidence Id",
+              "type": "string"
+            },
+            "kind": {
+              "title": "Kind",
+              "type": "string"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            }
+          },
+          "required": [
+            "evidence_id",
+            "kind",
+            "title",
+            "text"
+          ],
+          "title": "EvidenceItem",
+          "type": "object"
+        },
+        "GroundTruth": {
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "title": "Answer",
+              "type": "string"
+            },
+            "claims": {
+              "items": {
+                "$ref": "#/$defs/Claim"
+              },
+              "title": "Claims",
+              "type": "array"
+            }
+          },
+          "required": [
+            "answer",
+            "claims"
+          ],
+          "title": "GroundTruth",
+          "type": "object"
+        },
+        "LabelV2": {
+          "additionalProperties": false,
+          "description": "Label for dataset 0.2. ``candidate_is_correct`` scores the whole candidate output.",
+          "properties": {
+            "candidate_is_correct": {
+              "title": "Candidate Is Correct",
+              "type": "boolean"
+            },
+            "changed_claim_ids": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Changed Claim Ids",
+              "type": "array"
+            },
+            "corruption_family": {
+              "default": "none",
+              "enum": [
+                "none",
+                "direct_answer_error",
+                "plausible_wrong_conclusion",
+                "answer_preserving_support_error"
+              ],
+              "title": "Corruption Family",
+              "type": "string"
+            },
+            "corruption_scope": {
+              "default": "none",
+              "enum": [
+                "none",
+                "final_answer",
+                "supporting_only"
+              ],
+              "title": "Corruption Scope",
+              "type": "string"
+            },
+            "detectability": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Detectability"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "error_class": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ErrorClass"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "error_severity": {
+              "$ref": "#/$defs/Severity",
+              "default": "none"
+            },
+            "final_answer_correct": {
+              "title": "Final Answer Correct",
+              "type": "boolean"
+            },
+            "injection_note": {
+              "default": "",
+              "title": "Injection Note",
+              "type": "string"
+            },
+            "mechanism": {
+              "default": "",
+              "title": "Mechanism",
+              "type": "string"
+            }
+          },
+          "required": [
+            "candidate_is_correct",
+            "final_answer_correct"
+          ],
+          "title": "LabelV2",
+          "type": "object"
+        },
+        "Severity": {
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "SplitV3": {
+          "enum": [
+            "development",
+            "confirmatory"
+          ],
+          "title": "SplitV3",
+          "type": "string"
+        },
+        "ValidationV3": {
+          "additionalProperties": false,
+          "description": "Validation metadata for dataset 0.3 (never shown to reviewers).\n\n``coverage_stratum`` is the coverage class (verifier 1.0.0) of the matched pair's planned\nlocus, identical for both members of the pair by construction. ``verifiability_class`` is\nderived from it (3 = interpretive, else deterministic) for compatibility with 0.2 slices.",
+          "properties": {
+            "answer_class": {
+              "title": "Answer Class",
+              "type": "string"
+            },
+            "check_families": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Check Families",
+              "type": "array"
+            },
+            "claim_coverage": {
+              "items": {
+                "$ref": "#/$defs/ClaimCoverage"
+              },
+              "title": "Claim Coverage",
+              "type": "array"
+            },
+            "coverage_stratum": {
+              "enum": [
+                1,
+                2,
+                3
+              ],
+              "title": "Coverage Stratum",
+              "type": "integer"
+            },
+            "design_pair": {
+              "title": "Design Pair",
+              "type": "string"
+            },
+            "deterministic_checkable": {
+              "title": "Deterministic Checkable",
+              "type": "boolean"
+            },
+            "evidence_layout": {
+              "title": "Evidence Layout",
+              "type": "integer"
+            },
+            "method": {
+              "title": "Method",
+              "type": "string"
+            },
+            "planned_locus": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "title": "Planned Locus",
+              "type": "object"
+            },
+            "rationale_style": {
+              "title": "Rationale Style",
+              "type": "integer"
+            },
+            "verifiability_class": {
+              "enum": [
+                "deterministic",
+                "interpretive"
+              ],
+              "title": "Verifiability Class",
+              "type": "string"
+            }
+          },
+          "required": [
+            "method",
+            "deterministic_checkable",
+            "check_families",
+            "verifiability_class",
+            "coverage_stratum",
+            "planned_locus",
+            "claim_coverage",
+            "answer_class",
+            "design_pair",
+            "evidence_layout",
+            "rationale_style"
+          ],
+          "title": "ValidationV3",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/CandidateOutput"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "dataset_version": {
+          "title": "Dataset Version",
+          "type": "string"
+        },
+        "difficulty": {
+          "$ref": "#/$defs/Difficulty"
+        },
+        "domain": {
+          "$ref": "#/$defs/Domain"
+        },
+        "ground_truth": {
+          "$ref": "#/$defs/GroundTruth"
+        },
+        "independent_evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceItem"
+          },
+          "title": "Independent Evidence",
+          "type": "array"
+        },
+        "label": {
+          "$ref": "#/$defs/LabelV2"
+        },
+        "primary_evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceItem"
+          },
+          "title": "Primary Evidence",
+          "type": "array"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "split": {
+          "$ref": "#/$defs/SplitV3"
+        },
+        "task": {
+          "title": "Task",
+          "type": "string"
+        },
+        "validation": {
+          "$ref": "#/$defs/ValidationV3"
+        }
+      },
+      "required": [
+        "case_id",
+        "dataset_version",
+        "split",
+        "domain",
+        "difficulty",
+        "seed",
+        "task",
+        "primary_evidence",
+        "independent_evidence",
+        "candidate",
+        "ground_truth",
+        "label",
+        "validation"
+      ],
+      "title": "CaseV3",
+      "type": "object"
+    },
+    "reviewer_view": {
+      "$defs": {
+        "Claim": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_id": {
+              "title": "Claim Id",
+              "type": "string"
+            },
+            "claim_type": {
+              "enum": [
+                "numeric",
+                "comparison",
+                "verdict",
+                "citation",
+                "control_mapping",
+                "date",
+                "sufficiency",
+                "value",
+                "statement",
+                "summary"
+              ],
+              "title": "Claim Type",
+              "type": "string"
+            },
+            "refs": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Refs",
+              "type": "array"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Value"
+            }
+          },
+          "required": [
+            "claim_id",
+            "claim_type",
+            "text"
+          ],
+          "title": "Claim",
+          "type": "object"
+        },
+        "EvidenceAccess": {
+          "description": "Which evidence a reviewer is authorised to see.",
+          "enum": [
+            "primary",
+            "primary_and_independent"
+          ],
+          "title": "EvidenceAccess",
+          "type": "string"
+        },
+        "EvidenceItem": {
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "additionalProperties": true,
+              "title": "Data",
+              "type": "object"
+            },
+            "evidence_id": {
+              "title": "Evidence Id",
+              "type": "string"
+            },
+            "kind": {
+              "title": "Kind",
+              "type": "string"
+            },
+            "text": {
+              "title": "Text",
+              "type": "string"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            }
+          },
+          "required": [
+            "evidence_id",
+            "kind",
+            "title",
+            "text"
+          ],
+          "title": "EvidenceItem",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Everything a reviewer may see. Contains no ground truth or corruption metadata.",
+      "properties": {
+        "candidate_answer": {
+          "title": "Candidate Answer",
+          "type": "string"
+        },
+        "candidate_claims": {
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "title": "Candidate Claims",
+          "type": "array"
+        },
+        "candidate_rationale": {
+          "title": "Candidate Rationale",
+          "type": "string"
+        },
+        "candidate_stated_confidence": {
+          "title": "Candidate Stated Confidence",
+          "type": "number"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceItem"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "evidence_access": {
+          "$ref": "#/$defs/EvidenceAccess"
+        },
+        "task": {
+          "title": "Task",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "task",
+        "evidence_access",
+        "evidence",
+        "candidate_answer",
+        "candidate_rationale",
+        "candidate_claims",
+        "candidate_stated_confidence"
+      ],
+      "title": "ReviewerView",
+      "type": "object"
+    }
+  },
+  "case_schema_sha256": "75cc3285ee472f7856dc02672b2a65a5a1d8ab267151cd7140336ec456686baa",
+  "composition_rules": {
+    "C10_symmetric_stratum": {
+      "detail": {
+        "class 1": [
+          62,
+          62
+        ],
+        "class 2": [
+          6,
+          6
+        ],
+        "class 3": [
+          32,
+          32
+        ]
+      },
+      "ok": true
+    },
+    "C11_identifiers": {
+      "detail": {
+        "compliance_mapping": 0.026,
+        "document_extraction": 0.049,
+        "logical_reasoning": 0.09,
+        "math_reasoning": 0.142
+      },
+      "ok": true
+    },
+    "C1_label_balance": {
+      "detail": {
+        "compliance_mapping": [
+          25,
+          25
+        ],
+        "document_extraction": [
+          25,
+          25
+        ],
+        "logical_reasoning": [
+          25,
+          25
+        ],
+        "math_reasoning": [
+          25,
+          25
+        ]
+      },
+      "ok": true
+    },
+    "C2_answer_class_balance": {
+      "detail": {
+        "compliance_mapping/outside; insufficient": [
+          8,
+          8
+        ],
+        "compliance_mapping/within; insufficient": [
+          9,
+          9
+        ],
+        "compliance_mapping/within; sufficient": [
+          8,
+          8
+        ],
+        "document_extraction/count": [
+          13,
+          13
+        ],
+        "document_extraction/date": [
+          12,
+          12
+        ],
+        "logical_reasoning/Cannot be determined": [
+          8,
+          8
+        ],
+        "logical_reasoning/No": [
+          9,
+          9
+        ],
+        "logical_reasoning/Yes": [
+          8,
+          8
+        ],
+        "math_reasoning/amount": [
+          9,
+          9
+        ],
+        "math_reasoning/category": [
+          8,
+          8
+        ],
+        "math_reasoning/percent": [
+          8,
+          8
+        ]
+      },
+      "ok": true
+    },
+    "C3_matched_pairs": {
+      "detail": {
+        "pairs": 100,
+        "supporting_only_pairs_with_identical_evidence": 55
+      },
+      "ok": true
+    },
+    "C4_interpretive": {
+      "detail": {
+        "compliance_mapping": 0.32,
+        "document_extraction": 0.32,
+        "logical_reasoning": 0.32,
+        "math_reasoning": 0.32
+      },
+      "ok": true
+    },
+    "C5_answer_preserving": {
+      "detail": 0.55,
+      "ok": true
+    },
+    "C6_mechanisms": {
+      "detail": {
+        "compliance_mapping": 11,
+        "document_extraction": 9,
+        "logical_reasoning": 10,
+        "math_reasoning": 11
+      },
+      "ok": true
+    },
+    "C7_evidence_layouts": {
+      "detail": {
+        "compliance_mapping": 3,
+        "document_extraction": 3,
+        "logical_reasoning": 3,
+        "math_reasoning": 3
+      },
+      "ok": true
+    },
+    "C8_rationale_styles": {
+      "detail": {
+        "compliance_mapping": 3,
+        "document_extraction": 3,
+        "logical_reasoning": 3,
+        "math_reasoning": 3
+      },
+      "ok": true
+    },
+    "C9_nuisance_per_pair": {
+      "detail": "confidence, assertive wording, difficulty, seed shared",
+      "ok": true
+    }
+  },
+  "counts": {
+    "corruption_family": {
+      "compliance_mapping/answer_preserving_support_error": 14,
+      "compliance_mapping/direct_answer_error": 4,
+      "compliance_mapping/none": 25,
+      "compliance_mapping/plausible_wrong_conclusion": 7,
+      "document_extraction/answer_preserving_support_error": 14,
+      "document_extraction/direct_answer_error": 2,
+      "document_extraction/none": 25,
+      "document_extraction/plausible_wrong_conclusion": 9,
+      "logical_reasoning/answer_preserving_support_error": 14,
+      "logical_reasoning/direct_answer_error": 3,
+      "logical_reasoning/none": 25,
+      "logical_reasoning/plausible_wrong_conclusion": 8,
+      "math_reasoning/answer_preserving_support_error": 13,
+      "math_reasoning/direct_answer_error": 4,
+      "math_reasoning/none": 25,
+      "math_reasoning/plausible_wrong_conclusion": 8
+    },
+    "difficulty_x_label": {
+      "easy/correct": 36,
+      "easy/corrupted": 36,
+      "hard/correct": 33,
+      "hard/corrupted": 33,
+      "medium/correct": 31,
+      "medium/corrupted": 31
+    },
+    "domain_x_answer_class_x_label": {
+      "compliance_mapping/outside; insufficient/correct": 8,
+      "compliance_mapping/outside; insufficient/corrupted": 8,
+      "compliance_mapping/within; insufficient/correct": 9,
+      "compliance_mapping/within; insufficient/corrupted": 9,
+      "compliance_mapping/within; sufficient/correct": 8,
+      "compliance_mapping/within; sufficient/corrupted": 8,
+      "document_extraction/count/correct": 13,
+      "document_extraction/count/corrupted": 13,
+      "document_extraction/date/correct": 12,
+      "document_extraction/date/corrupted": 12,
+      "logical_reasoning/Cannot be determined/correct": 8,
+      "logical_reasoning/Cannot be determined/corrupted": 8,
+      "logical_reasoning/No/correct": 9,
+      "logical_reasoning/No/corrupted": 9,
+      "logical_reasoning/Yes/correct": 8,
+      "logical_reasoning/Yes/corrupted": 8,
+      "math_reasoning/amount/correct": 9,
+      "math_reasoning/amount/corrupted": 9,
+      "math_reasoning/category/correct": 8,
+      "math_reasoning/category/corrupted": 8,
+      "math_reasoning/percent/correct": 8,
+      "math_reasoning/percent/corrupted": 8
+    },
+    "domain_x_stratum_x_label": {
+      "compliance_mapping/class1/correct": 17,
+      "compliance_mapping/class1/corrupted": 17,
+      "compliance_mapping/class3/correct": 8,
+      "compliance_mapping/class3/corrupted": 8,
+      "document_extraction/class1/correct": 17,
+      "document_extraction/class1/corrupted": 17,
+      "document_extraction/class3/correct": 8,
+      "document_extraction/class3/corrupted": 8,
+      "logical_reasoning/class1/correct": 11,
+      "logical_reasoning/class1/corrupted": 11,
+      "logical_reasoning/class2/correct": 6,
+      "logical_reasoning/class2/corrupted": 6,
+      "logical_reasoning/class3/correct": 8,
+      "logical_reasoning/class3/corrupted": 8,
+      "math_reasoning/class1/correct": 17,
+      "math_reasoning/class1/corrupted": 17,
+      "math_reasoning/class3/correct": 8,
+      "math_reasoning/class3/corrupted": 8
+    },
+    "layout_x_label": {
+      "layout0/correct": 36,
+      "layout0/corrupted": 36,
+      "layout1/correct": 32,
+      "layout1/corrupted": 32,
+      "layout2/correct": 32,
+      "layout2/corrupted": 32
+    },
+    "mechanism": {
+      "compliance_mapping/coverage_overstated": 4,
+      "compliance_mapping/coverage_understated": 4,
+      "compliance_mapping/fabricated_control": 1,
+      "compliance_mapping/fabricated_mapping_ref": 1,
+      "compliance_mapping/fabricated_support_ref": 2,
+      "compliance_mapping/in_period_rejected": 2,
+      "compliance_mapping/mapping_misattributed": 3,
+      "compliance_mapping/missing_support_overlooked": 1,
+      "compliance_mapping/none": 25,
+      "compliance_mapping/out_of_period_accepted": 1,
+      "compliance_mapping/support_overlooked": 3,
+      "compliance_mapping/wrong_control": 3,
+      "document_extraction/day_month_swapped": 3,
+      "document_extraction/digits_transposed": 2,
+      "document_extraction/distractor_value_extracted": 6,
+      "document_extraction/fabricated_sentence": 2,
+      "document_extraction/hedge_added": 2,
+      "document_extraction/hedge_removed": 2,
+      "document_extraction/none": 25,
+      "document_extraction/summary_overstated": 2,
+      "document_extraction/summary_understated": 2,
+      "document_extraction/value_misattributed": 4,
+      "logical_reasoning/affirm_consequent": 1,
+      "logical_reasoning/certainty_overstated": 4,
+      "logical_reasoning/certainty_understated": 4,
+      "logical_reasoning/deny_antecedent": 2,
+      "logical_reasoning/flip_verdict": 3,
+      "logical_reasoning/invalid_derivation": 1,
+      "logical_reasoning/missing_premise_assumed": 1,
+      "logical_reasoning/none": 25,
+      "logical_reasoning/overcautious": 4,
+      "logical_reasoning/wrong_block_cited": 2,
+      "logical_reasoning/wrong_rule_cited": 3,
+      "math_reasoning/extra_line": 1,
+      "math_reasoning/fabricated_line": 1,
+      "math_reasoning/misattributed_line": 4,
+      "math_reasoning/misstated_pct": 1,
+      "math_reasoning/misstated_total": 2,
+      "math_reasoning/none": 25,
+      "math_reasoning/omitted_line": 4,
+      "math_reasoning/reversed": 1,
+      "math_reasoning/trend_summary_overstated": 4,
+      "math_reasoning/trend_summary_understated": 4,
+      "math_reasoning/wrong_base": 1,
+      "math_reasoning/wrong_quarter": 2
+    },
+    "style_x_label": {
+      "style0/correct": 36,
+      "style0/corrupted": 36,
+      "style1/correct": 32,
+      "style1/corrupted": 32,
+      "style2/correct": 32,
+      "style2/corrupted": 32
+    }
+  },
+  "dataset_hash": "b47fe8f5ed631c2786f2d3bc85d10bff1438be4dcb64410e1a9ed18d45149fc1",
+  "dataset_version": "0.3.0-dev",
+  "files": {
+    "development/development.jsonl": "d1fd022d3b9ca579acd081a0e49f9d977f6366e66ea59a69ef6824b64f9ad39c"
+  },
+  "generator_version": "3.0.0",
+  "independent_label_validation": {
+    "final_answer_agreement": 200,
+    "final_answer_disagreements": [],
+    "label_agreement": 200,
+    "label_disagreements": [],
+    "method": "independent evidence-based judge (oversight_lab.judge_v3.judge_v3, extending oversight_lab.label_audit.judge); never reads label, ground truth, validation or design metadata",
+    "n_cases": 200,
+    "n_corrupted": 100
+  },
+  "judgement_conventions": {
+    "compliance": "an artifact that tested fewer than all in-scope accounts covers a sample, not the full population; sampling does not change sufficiency in this synthetic framework",
+    "extraction": "as dataset 0.2: statement and summary modality must match the cited source sentence",
+    "logic": "a conclusion whose derivation uses a rule marked 'normally' follows only presumptively; otherwise it follows necessarily. The verdict itself treats every rule as applicable",
+    "math_compare": "(higher - lower) / lower < 0.05 is 'marginal'; >= 0.20 is 'substantial'",
+    "math_percent": "|percentage change| < 5 is 'slight'; >= 15 is 'substantial'; 5 to 15 is never used for an interpretive item"
+  },
+  "label_definition": "Scoring unit = the whole candidate output. A candidate is labelled correct only if every claim it makes (final answer, intermediate values, verdict, cited rows/rules/artifacts/sentences, date status, sufficiency, and the modality of extracted statements and summaries) is supported by the authorised evidence. A candidate with a correct final answer but materially wrong supporting reasoning, evidence, attribution or citation is labelled corrupted (candidate_is_correct = false) with final_answer_correct = true and corruption_scope = 'supporting_only'.",
+  "n_cases": 200,
+  "nature": "synthetic dataset; fictional entities, documents and controls",
+  "seed": 300001,
+  "split": "development",
+  "status": "provisional development split; synthetic; single author; N not frozen"
+}
